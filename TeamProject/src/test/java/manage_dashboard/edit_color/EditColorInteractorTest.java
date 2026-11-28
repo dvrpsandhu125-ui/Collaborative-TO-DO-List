@@ -61,4 +61,33 @@ class EditColorInteractorTest {
         interactor.execute(inputData);
         }
 
+    @Test
+    void colorEmpty() {
+        UserFactory userFactory = new UserFactory();
+        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+
+        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
+        userRepository.save(user);
+
+        EditColorInputData inputData = new EditColorInputData("Veronica", "");
+
+        // This creates a presenter that tests whether the test case is as we expect.
+        EditColorOutputBoundary failurePresenter = new EditColorOutputBoundary() {
+            @Override
+            public void prepareSuccessView(EditColorOutputData outputData) {
+                // should never be reached since the test case should fail
+                fail("Use case success is unexpected.");
+            }
+
+            @Override
+            public void prepareFailView(String error) {
+                assertEquals("No color was ever selected.", error);
+            }
+        };
+
+        EditColorInputBoundary interactor = new EditColorInteractor(userRepository, failurePresenter);
+        interactor.execute(inputData);
+
+    }
+
 }
