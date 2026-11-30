@@ -26,4 +26,12 @@ public class Task {
         this.assignedMembers = new ArrayList<>();
         this.is_deleted = false;
     }
+
+    public boolean isDeleted() {
+        return is_deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.is_deleted = deleted;
+    }
 }
