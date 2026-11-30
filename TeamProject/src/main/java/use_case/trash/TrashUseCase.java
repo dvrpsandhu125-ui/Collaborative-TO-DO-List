@@ -17,4 +17,13 @@ public class TrashUseCase {
         task.setDeleted(true);
         dataAccess.saveTask(task);
     }
+
+    public void restore(int taskId) {
+        Task task = dataAccess.getTask(taskId);
+        if (task == null){
+            throw new IllegalArgumentException("Task not found: " + taskId);
+        }
+        task.setDeleted(false);
+        dataAccess.saveTask(task);
+    }
 }
