@@ -23,5 +23,5 @@ public interface EditColorUserDataAccessInterface {
      * @param user the user whose color are to be updated/edited.
      */
 
-    void saveColor(User user);
+    void updateColor(User user);
 }

@@ -16,6 +16,6 @@ public interface EditPasswordUserDataAccessInterface {
      *
      * @param user the user whose password is to be updated/edited.
      */
-    void savePassword(User user);
+    void updatePassword(User user);
 
 }

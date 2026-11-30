@@ -32,7 +32,7 @@ public class InMemoryUserDataAccessObject implements
     }
 
     @Override
-    public void saveColor(User user) {
+    public void updateColor(User user) {
         users.put(user.getName(), user);
     }
 
@@ -43,12 +43,14 @@ public class InMemoryUserDataAccessObject implements
 
     @Override
     public void updateUsername(String oldUsername, User user) {
+        // Removes the entry under the old username and stores the user under their new one.
+        // Afterward, get(oldUsername) returns null.
         users.remove(oldUsername);
         users.put(user.getName(), user);
     }
 
     @Override
-    public void savePassword(User user) {
+    public void updatePassword(User user) {
         users.put(user.getName(), user);
     }
 }

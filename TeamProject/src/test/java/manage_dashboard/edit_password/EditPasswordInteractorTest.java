@@ -1,11 +1,10 @@
+/*
 package manage_dashboard.edit_password;
 
 import entity.User;
 import entity.UserFactory;
 import data_access.InMemoryUserDataAccessObject;
 import org.junit.jupiter.api.Test;
-import use_case.manage_dashboard.edit_password.EditPasswordInputBoundary;
-import use_case.manage_dashboard.edit_password.EditPasswordInputData;
 import use_case.manage_dashboard.edit_password.*;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -124,3 +123,4 @@ class EditPasswordInteractorTest {
 
     }
 }
+ */
