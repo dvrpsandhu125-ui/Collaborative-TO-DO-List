@@ -44,4 +44,12 @@ public class Task implements Deletable, Restorable {
     public void restore() {
         this.is_deleted = false;
     }
+
+    public int getTask_id() {
+        return task_id;
+    }
+
+    public String getGroupId() {
+        return group_id;
+    }
 }
