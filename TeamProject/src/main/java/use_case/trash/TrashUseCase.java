@@ -38,4 +38,14 @@ public class TrashUseCase {
         }
         return active;
     }
+
+    public List<Task> getTrashedTasks(String groupId) {
+        List<Task> trashed = new ArrayList<>();
+        for (Task task : dataAccess.getTasksByGroup(groupId)) {
+            if (task.isDeleted()) {
+                trashed.add(task);
+            }
+        }
+        return trashed;
+    }
 }
