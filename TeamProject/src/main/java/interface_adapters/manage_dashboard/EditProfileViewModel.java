@@ -1,4 +1,49 @@
 package interface_adapters.manage_dashboard;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class EditProfileViewModel {
+
+    private final List<EditProfileViewModelListener> listeners = new ArrayList<>();
+
+    public static final String VIEW_NAME = "editing profile";
+
+    private EditProfileState state = new EditProfileState();
+
+    public EditProfileState getState() {
+        return this.state;
+    }
+
+    public void setState(EditProfileState state) {
+        this.state = state;
+    }
+
+    public void addListener(EditProfileViewModelListener listener) {
+        listeners.add(listener);
+    }
+
+    public void notifyStateChanged() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.stateChanged();
+        }
+    }
+
+    public void notifyUsernameChangeUpdate() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.usernameChanged();
+        }
+    }
+
+    public void notifyPasswordChangeUpdate() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.passwordChanged();
+        }
+    }
+
+    public void notifyColorChangeUpdate() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.colorChanged();
+        }
+    }
 }

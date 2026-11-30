@@ -8,21 +8,15 @@ public class EditColorInputData {
 
     private final String username;
     private final String color;
-    private final String password;
 
 
-    public EditColorInputData(String username, String password, String color) {
+    public EditColorInputData(String username, String color) {
         this.username = username;
-        this.password = password;
         this.color = color;
     }
 
     String getUsername() {
         return username;
-    }
-
-    String getPassword() {
-        return password;
     }
 
     String getColor() {

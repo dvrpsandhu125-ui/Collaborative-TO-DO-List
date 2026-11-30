@@ -1,4 +1,26 @@
 package interface_adapters.manage_dashboard;
 
-public class EditNamePresenter {
+import use_case.manage_dashboard.edit_name.EditNameOutputBoundary;
+import use_case.manage_dashboard.edit_name.EditNameOutputData;
+
+public class EditNamePresenter implements EditNameOutputBoundary {
+
+    private final EditProfileViewModel editProfileViewModel;
+
+    public EditNamePresenter(EditProfileViewModel editProfileViewModel) {
+        this.editProfileViewModel = editProfileViewModel;
+    }
+
+    @Override
+    public void prepareSuccessView(EditNameOutputData outputData) {
+        editProfileViewModel.getState().setName(outputData.getUsername());
+        editProfileViewModel.getState().setNameError("");
+        editProfileViewModel.notifyUsernameChangeUpdate();
+    }
+
+    @Override
+    public void prepareFailView(String error) {
+        editProfileViewModel.getState().setNameError(error);
+        editProfileViewModel.notifyUsernameChangeUpdate();
+    }
 }
