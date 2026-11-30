@@ -3,7 +3,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
 
-public class Task {
+public class Task implements Deletable, Restorable {
     private final int task_id;
     private final String group_id;
     private final String task_name;
@@ -33,5 +33,15 @@ public class Task {
 
     public void setDeleted(boolean deleted) {
         this.is_deleted = deleted;
+    }
+
+    @Override
+    public void delete() {
+        this.is_deleted = true;
+    }
+
+    @Override
+    public void restore() {
+        this.is_deleted = false;
     }
 }
