@@ -14,6 +14,8 @@ import javax.swing.event.ListSelectionListener;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 
 public class CreateTaskView extends JPanel implements ActionListener, CreateTaskViewModelListener {
 
@@ -43,6 +45,9 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         this.createTaskViewModel.addListener(this);
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+
+        this.setBorder(BorderFactory.createEmptyBorder(
+                20, 20, 20, 20));
 
         add(new JLabel("Create New Task"));
 
@@ -79,6 +84,16 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
                     final CreateTaskState currentState =
                             createTaskViewModel.getState();
+                    try {
+                        if (deadlineField.getText().isEmpty()) {
+                            currentState.setDeadline(null);
+                        } else {
+                            currentState.setDeadline(LocalDate.parse(deadlineField.getText()));
+                        }
+                    } catch (DateTimeParseException e) {
+                        errorLabel.setText("Invalid date. Use YYYY-MM-DD.");
+                        return;
+                    }
 
                     createTaskController.execute(
                             currentState.getGroupId(),
@@ -154,35 +169,6 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
             }
         });
 
-        deadlineField.getDocument().addDocumentListener(new DocumentListener() {
-
-            private void documentListenerHelper() {
-                final CreateTaskState currentState = createTaskViewModel.getState();
-                String deadline = deadlineField.getText().trim();
-
-                if (deadline.isEmpty()) {
-                    currentState.setDeadline(null);
-                } else {
-                    currentState.setDeadline(LocalDate.parse(deadline));
-                }
-                createTaskViewModel.setState(currentState);
-            }
-
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-        });
 
         locationField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -219,7 +205,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                                 createTaskViewModel.getState();
 
                         if(assignedMembersList.isSelectionEmpty()){
-                            state.setAssignedMembers(null);
+                            state.setAssignedMembers(new ArrayList<>());
                         }else{
                             state.setAssignedMembers(
                                 assignedMembersList.getSelectedValuesList()
@@ -235,13 +221,6 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                 });
 
         add(buttons);
-        add(errorLabel);
-        add(nameField);
-        add(deadlineField);
-        add(locationField);
-        add(assignedMembersList);
-        add(descriptionField);
-        add(statusBox);
     }
 
     public void actionPerformed(ActionEvent evt) {

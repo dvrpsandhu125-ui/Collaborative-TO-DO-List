@@ -21,8 +21,13 @@ public class TaskTableState {
         return tasks;
     }
 
-    public void setTasks(List<Task> tasks) {
-        this.tasks = tasks;
+    public void updateTask(Task task) {
+        for (int i = 0; i < tasks.size(); i++) {
+            if (tasks.get(i).getTask_id() == task.getTask_id()) {
+                tasks.set(i, task);
+                return;
+            }
+        }
     }
 
     public void addTask(Task task) {

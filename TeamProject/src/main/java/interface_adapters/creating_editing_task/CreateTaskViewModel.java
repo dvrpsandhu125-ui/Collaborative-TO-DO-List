@@ -6,7 +6,7 @@ import java.util.List;
 public class CreateTaskViewModel {
     private final List<CreateTaskViewModelListener> listeners = new ArrayList<>();
 
-    private static final String VIEW_MODEL_NAME = " task created";
+    private static final String VIEW_MODEL_NAME = "create task";
 
     private CreateTaskState state = new CreateTaskState();
 

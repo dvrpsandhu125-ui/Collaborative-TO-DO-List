@@ -7,7 +7,7 @@ public class TaskTableViewModel {
 
     private final List<TaskTableViewModelListener> listeners = new ArrayList<>();
 
-    public static final String VIEW_MODEL_NAME = " task in table";
+    public static final String VIEW_MODEL_NAME = " task table";
 
     private TaskTableState state = new TaskTableState();
 
