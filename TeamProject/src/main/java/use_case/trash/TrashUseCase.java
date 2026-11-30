@@ -1,6 +1,8 @@
 package use_case.trash;
 
 import entity.Task;
+import java.util.ArrayList;
+import java.util.List;
 
 public class TrashUseCase {
     private final TrashDataAccessInterface dataAccess;
@@ -25,5 +27,15 @@ public class TrashUseCase {
         }
         task.setDeleted(false);
         dataAccess.saveTask(task);
+    }
+
+    public List<Task> getActiveTasks(String groupId) {
+        List<Task> active = new ArrayList<>();
+        for (Task task : dataAccess.getTasksByGroup(groupId)) {
+            if (!task.isDeleted()) {
+                active.add(task);
+            }
+        }
+        return active;
     }
 }
