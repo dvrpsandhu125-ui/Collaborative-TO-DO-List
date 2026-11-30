@@ -11,6 +11,7 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
@@ -18,6 +19,12 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 public class CreateTaskView extends JPanel implements ActionListener, CreateTaskViewModelListener {
+
+    private static final Color FIELD_COLOR =
+            new Color(213, 225, 237);
+
+    private static final Color BUTTON_COLOR =
+            new Color(169, 190, 211);
 
     private final String viewName = "create task";
     private final CreateTaskViewModel createTaskViewModel;
@@ -71,10 +78,27 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
         add(errorLabel);
 
+        nameField.setBackground(FIELD_COLOR);
+        descriptionField.setBackground(FIELD_COLOR);
+        deadlineField.setBackground(FIELD_COLOR);
+        locationField.setBackground(FIELD_COLOR);
+        statusBox.setBackground(FIELD_COLOR);
+        assignedMembersList.setBackground(FIELD_COLOR);
+
         JPanel buttons = new JPanel();
 
         buttons.add(cancelButton);
         buttons.add(createButton);
+
+        createButton.setBackground(BUTTON_COLOR);
+        createButton.setOpaque(true);
+        createButton.setBorderPainted(false);
+        createButton.setForeground(Color.BLACK);
+
+        cancelButton.setBackground(FIELD_COLOR);
+        cancelButton.setOpaque(true);
+        cancelButton.setBorderPainted(false);
+        cancelButton.setForeground(Color.BLACK);
 
 
         createButton.addActionListener( new ActionListener() {

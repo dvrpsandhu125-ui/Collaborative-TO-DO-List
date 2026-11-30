@@ -13,9 +13,16 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.awt.Color;
 
 
 public class EditTaskView extends JPanel implements ActionListener, EditTaskViewModelListener {
+
+    private static final Color FIELD_COLOR =
+            new Color(213, 225, 237);
+
+    private static final Color BUTTON_COLOR =
+            new Color(169, 190, 211);
 
     private final String viewName = "edit task";
     private final EditTaskViewModel editTaskViewModel;
@@ -69,10 +76,27 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
         add(errorLabel);
 
+        nameField.setBackground(FIELD_COLOR);
+        descriptionField.setBackground(FIELD_COLOR);
+        deadlineField.setBackground(FIELD_COLOR);
+        locationField.setBackground(FIELD_COLOR);
+        statusBox.setBackground(FIELD_COLOR);
+        assignedMembersList.setBackground(FIELD_COLOR);
+
+
         JPanel buttons = new JPanel();
 
         buttons.add(cancelButton);
         buttons.add(editButton);
+        editButton.setBackground(BUTTON_COLOR);
+        editButton.setOpaque(true);
+        editButton.setBorderPainted(false);
+        editButton.setForeground(Color.BLACK);
+
+        cancelButton.setBackground(FIELD_COLOR);
+        cancelButton.setOpaque(true);
+        cancelButton.setBorderPainted(false);
+        cancelButton.setForeground(Color.BLACK);
 
 
         editButton.addActionListener( new ActionListener() {

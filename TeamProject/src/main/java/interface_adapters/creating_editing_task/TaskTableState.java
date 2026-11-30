@@ -6,14 +6,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TaskTableState {
-    private int groupId;
+    private String groupId;
     private List<Task> tasks = new ArrayList<>();
 
-    public int getGroupId() {
+    public String getGroupId() {
         return groupId;
     }
 
-    public void setGroupId(int groupId) {
+    public void setGroupId(String groupId) {
         this.groupId = groupId;
     }
 
