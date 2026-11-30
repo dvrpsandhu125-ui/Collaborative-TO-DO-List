@@ -1,6 +1,6 @@
 package interface_adapters.logout;
 
-import interface_adapter.ViewManagerModel;
+import interface_adapters.ViewManagerModel;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.login.LoginViewModel;
 import use_case.logout.LogoutOutputBoundary;
