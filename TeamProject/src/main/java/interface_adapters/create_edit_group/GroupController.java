@@ -7,7 +7,6 @@ import use_case.create_edit_group.create_group.CreateGroupInputData;
 import use_case.create_edit_group.edit_group_name.EditGroupNameInputBoundary;
 import use_case.create_edit_group.edit_group_name.EditGroupNameInputData;
 
-/** One controller for the three group use cases; split per use case if your team prefers. */
 public class GroupController {
     private final CreateGroupInputBoundary createGroup;
     private final AddMemberInputBoundary addMember;
