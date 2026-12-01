@@ -31,10 +31,6 @@ public class Task implements Deletable, Restorable {
         return is_deleted;
     }
 
-    public void setDeleted(boolean deleted) {
-        this.is_deleted = deleted;
-    }
-
     @Override
     public void delete() {
         this.is_deleted = true;
@@ -51,5 +47,9 @@ public class Task implements Deletable, Restorable {
 
     public String getGroupId() {
         return group_id;
+    }
+
+    public String getTaskName() {
+        return task_name;
     }
 }

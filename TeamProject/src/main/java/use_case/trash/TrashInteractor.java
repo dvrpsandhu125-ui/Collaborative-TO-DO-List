@@ -16,7 +16,7 @@ public class TrashUseCase {
         if (task == null) {
             throw new IllegalArgumentException("Task not found: " + taskId);
         }
-        task.setDeleted(true);
+        task.delete();
         dataAccess.saveTask(task);
     }
 
