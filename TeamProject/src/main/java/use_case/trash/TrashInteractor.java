@@ -4,48 +4,53 @@ import entity.Task;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TrashUseCase {
+public class TrashInteractor implements TrashInputBoundary {
     private final TrashDataAccessInterface dataAccess;
+    private final TrashOutputBoundary presenter;
 
-    public TrashUseCase(TrashDataAccessInterface dataAccess) {
+    public TrashInteractor(TrashDataAccessInterface dataAccess, TrashOutputBoundary presenter) {
         this.dataAccess = dataAccess;
+        this.presenter = presenter;
     }
 
-    public void moveToTrash(int taskId) {
-        Task task = dataAccess.getTask(taskId);
+    @Override
+    public void moveToTrash(TrashInputData inputData) {
+        Task task = dataAccess.getTask(inputData.getTaskId());
         if (task == null) {
-            throw new IllegalArgumentException("Task not found: " + taskId);
+            presenter.prepareFailView("Task not found.");
+            return;
         }
         task.delete();
         dataAccess.saveTask(task);
+        presentTrash(inputData.getGroupId(), "Task moved to trash.");
     }
 
-    public void restore(int taskId) {
-        Task task = dataAccess.getTask(taskId);
-        if (task == null){
-            throw new IllegalArgumentException("Task not found: " + taskId);
+    @Override
+    public void restore(TrashInputData inputData) {
+        Task task = dataAccess.getTask(inputData.getTaskId());
+        if (task == null) {
+            presenter.prepareFailView("Task not found.");
+            return;
         }
-        task.setDeleted(false);
+        task.restore();
         dataAccess.saveTask(task);
+        presentTrash(inputData.getGroupId(), "Task restored.");
+    }
+    @Override
+    public void showTrash(String groupId) {
+        presentTrash(groupId, "");
     }
 
-    public List<Task> getActiveTasks(String groupId) {
+    private void presentTrash(String groupId, String message) {
         List<Task> active = new ArrayList<>();
-        for (Task task : dataAccess.getTasksByGroup(groupId)) {
-            if (!task.isDeleted()) {
-                active.add(task);
-            }
-        }
-        return active;
-    }
-
-    public List<Task> getTrashedTasks(String groupId) {
         List<Task> trashed = new ArrayList<>();
         for (Task task : dataAccess.getTasksByGroup(groupId)) {
             if (task.isDeleted()) {
                 trashed.add(task);
+            } else {
+                active.add(task);
             }
         }
-        return trashed;
+        presenter.presentTrash(new TrashOutputData(active, trashed, message));
     }
 }
