@@ -263,7 +263,11 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         nameField.setText( state.getTaskName());
         descriptionField.setText( state.getDescription());
         statusBox.setSelectedItem(state.getStatus());
-        deadlineField.setText( state.getDeadline().toString());
+        if (state.getDeadline() != null) {
+            deadlineField.setText(state.getDeadline().toString());
+        } else {
+            deadlineField.setText(null);
+        }
         locationField.setText( state.getLocation());
         assignedMembersList.setListData( state.getAssignedMembers().toArray(new User[0]));
     }

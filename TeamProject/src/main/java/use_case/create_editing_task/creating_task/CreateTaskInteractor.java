@@ -24,13 +24,13 @@ public class CreateTaskInteractor implements CreateTaskInputBoundary{
                 createTaskInputData.getName().isBlank()) {
             createTaskPresenter.prepareFailView("Task name cannot be empty.");
     }
-        if (createTaskInputData.getDescription() == null ||
+        else if (createTaskInputData.getDescription() == null ||
                 createTaskInputData.getDescription().isBlank()) {
             createTaskPresenter.prepareFailView("Task description cannot be empty.");
         }
 
-        if (createTaskInputData.getDescription().length() > 200) {
-            createTaskPresenter.prepareFailView("The description cannot exceed 200 character.");
+        else if (createTaskInputData.getDescription().length() > 200) {
+            createTaskPresenter.prepareFailView("The description cannot exceed 200 characters.");
         }
         else{
             int taskId = createTaskDataAccessObject.generateTaskId();
@@ -45,6 +45,19 @@ public class CreateTaskInteractor implements CreateTaskInputBoundary{
             );
 
             createTaskDataAccessObject.saveTask(task);
+
+            CreateTaskOutputData outputData = new CreateTaskOutputData(
+                    task.getTask_id(),
+                    task.getGroupId(),
+                    task.getTask_name(),
+                    task.getTask_description(),
+                    task.getTask_status(),
+                    task.getLocation(),
+                    task.getDeadline(),
+                    task.getAssignedMembers()
+            );
+
+            createTaskPresenter.prepareSuccessView(outputData);
         }
     }
 }

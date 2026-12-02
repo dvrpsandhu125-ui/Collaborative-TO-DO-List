@@ -21,13 +21,13 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
                 editTaskInputData.getName().isBlank()) {
             editTaskPresenter.prepareFailView("Task name cannot be empty.");
         }
-        if (editTaskInputData.getDescription() == null ||
+        else if (editTaskInputData.getDescription() == null ||
                 editTaskInputData.getDescription().isBlank()) {
             editTaskPresenter.prepareFailView("Task description cannot be empty.");
         }
 
-        if (editTaskInputData.getDescription().length() > 200) {
-            editTaskPresenter.prepareFailView("The description cannot exceed 200 character.");
+        else if (editTaskInputData.getDescription().length() > 200) {
+            editTaskPresenter.prepareFailView("The description cannot exceed 200 characters.");
         }
         else{
             final Task task = new Task(editTaskInputData.getGroup_id(),
@@ -41,6 +41,19 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
             );
 
             editTaskDataAccessObject.saveTask(task);
+
+            EditTaskOutputData outputData = new EditTaskOutputData(
+                    task.getTask_id(),
+                    task.getGroupId(),
+                    task.getTask_name(),
+                    task.getTask_description(),
+                    task.getTask_status(),
+                    task.getLocation(),
+                    task.getDeadline(),
+                    task.getAssignedMembers()
+            );
+
+            editTaskPresenter.prepareSuccessView(outputData);
         }
     }
 }

@@ -43,6 +43,9 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         this.createTaskViewModel = createTaskViewModel;
         this.editTaskViewModel = editTaskViewModel;
 
+
+        this.taskTableViewModel.addListener(this);
+
         JPanel header = new JPanel(new GridLayout(1, 6));
 
         header.setBackground(HEADER_COLOR);
@@ -129,21 +132,19 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     private JPanel createTaskRow(Task task) {
 
-        JPanel row = new JPanel(new BorderLayout(10, 0));
+        JPanel row = new JPanel(new BorderLayout(1, 6));
 
-        JPanel taskInfo = new JPanel(new GridLayout(1, 5));
+        row.add(new JLabel(task.getTask_name()));
+        row.add(new JLabel(task.getTask_description()));
+        row.add(new JLabel(task.getTask_status()));
 
-        taskInfo.add(new JLabel(task.getTask_name()));
-        taskInfo.add(new JLabel(task.getTask_description()));
-        taskInfo.add(new JLabel(task.getTask_status()));
-
-        taskInfo.add(new JLabel(
+        row.add(new JLabel(
                 task.getDeadline() == null
                         ? ""
                         : task.getDeadline().toString()
         ));
 
-        taskInfo.add(new JLabel(task.getLocation()));
+        row.add(new JLabel(task.getLocation()));
 
         JButton editButton = new JButton("Edit");
 
@@ -154,7 +155,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
             }
         });
 
-        row.add(taskInfo, BorderLayout.CENTER);
+        row.add(row, BorderLayout.CENTER);
         row.add(editButton, BorderLayout.EAST);
 
         return row;

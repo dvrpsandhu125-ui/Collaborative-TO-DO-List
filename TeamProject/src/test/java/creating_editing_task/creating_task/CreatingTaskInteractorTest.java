@@ -78,12 +78,120 @@ public class CreatingTaskInteractorTest {
 
             @Override
             public void prepareFailView(String response) {
-                assertEquals("The description cannot exceed 200 character.", response);
+                assertEquals("The description cannot exceed 200 characters.", response);
             }
         };
 
         CreateTaskInputBoundary createTaskInteractor = new CreateTaskInteractor(taskRepository, failurePresenter);
         createTaskInteractor.execute(inputData);
 
+    }
+
+    @Test
+    void failureEmptyNameTest() {
+        CreateTaskInputData inputData = new CreateTaskInputData(
+                "1",
+                "",
+                "Clean the bathroom",
+                null,
+                null,
+                null,
+                new ArrayList<>()
+        );
+
+        CreateTaskDataAccessInterface taskRepository =
+                new InMemoryTaskDataAccessObject();
+
+        CreateTaskOutputBoundary failurePresenter =
+                new CreateTaskOutputBoundary() {
+                    @Override
+                    public void prepareSuccessView(CreateTaskOutputData response) {
+                        fail("Use case success is unexpected");
+                    }
+
+                    @Override
+                    public void prepareFailView(String response) {
+                        assertEquals("Task name cannot be empty.", response);
+                    }
+                };
+
+        CreateTaskInputBoundary createTaskInteractor =
+                new CreateTaskInteractor(taskRepository, failurePresenter);
+
+        createTaskInteractor.execute(inputData);
+
+        assertNull(taskRepository.getTask(1));
+    }
+
+    @Test
+    void failureEmptyDescriptionTest() {
+        CreateTaskInputData inputData = new CreateTaskInputData(
+                "1",
+                "cleaning",
+                "",
+                null,
+                null,
+                null,
+                new ArrayList<>()
+        );
+
+        CreateTaskDataAccessInterface taskRepository =
+                new InMemoryTaskDataAccessObject();
+
+        CreateTaskOutputBoundary failurePresenter =
+                new CreateTaskOutputBoundary() {
+                    @Override
+                    public void prepareSuccessView(CreateTaskOutputData response) {
+                        fail("Use case success is unexpected");
+                    }
+
+                    @Override
+                    public void prepareFailView(String response) {
+                        assertEquals("Task description cannot be empty.", response);
+                    }
+                };
+
+        CreateTaskInputBoundary createTaskInteractor =
+                new CreateTaskInteractor(taskRepository, failurePresenter);
+
+        createTaskInteractor.execute(inputData);
+
+        assertNull(taskRepository.getTask(1));
+    }
+
+    @Test
+    void failureBlankNameTest() {
+        CreateTaskInputData inputData = new CreateTaskInputData(
+                "1",
+                "   ",
+                "Clean the bathroom",
+                null,
+                null,
+                null,
+                new ArrayList<>()
+        );
+
+        CreateTaskDataAccessInterface taskRepository =
+                new InMemoryTaskDataAccessObject();
+
+        CreateTaskOutputBoundary failurePresenter =
+                new CreateTaskOutputBoundary() {
+                    @Override
+                    public void prepareSuccessView(CreateTaskOutputData response) {
+                        fail("Use case success is unexpected");
+                    }
+
+                    @Override
+                    public void prepareFailView(String response) {
+                        assertEquals("Task name cannot be empty.", response);
+                    }
+                };
+
+        CreateTaskInputBoundary createTaskInteractor =
+                new CreateTaskInteractor(taskRepository, failurePresenter);
+
+        createTaskInteractor.execute(inputData);
+
+        assertNull(taskRepository.getTask(1));
     }
 }

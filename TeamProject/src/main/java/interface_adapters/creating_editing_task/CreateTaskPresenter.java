@@ -8,11 +8,13 @@ public class CreateTaskPresenter implements CreateTaskOutputBoundary {
 
     private final TaskTableViewModel taskViewModel;
     private final CreateTaskViewModel createTaskViewModel;
+    private final Task task;
 
 
-    public CreateTaskPresenter( TaskTableViewModel taskViewModel,  CreateTaskViewModel createTaskViewModel) {
+    public CreateTaskPresenter( TaskTableViewModel taskViewModel,  CreateTaskViewModel createTaskViewModel, Task task) {
         this.taskViewModel = taskViewModel;
         this.createTaskViewModel = createTaskViewModel;
+        this.task = task;
     }
 
     @Override
