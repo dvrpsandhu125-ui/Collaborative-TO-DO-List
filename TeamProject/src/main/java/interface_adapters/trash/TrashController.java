@@ -18,7 +18,7 @@ public class TrashController {
         interactor.restore(new TrashInputData(taskId, groupId));
     }
 
-    public void showTrash (int taskId, String groupId) {
+    public void showTrash(String groupId) {
         interactor.showTrash(groupId);
     }
 }
