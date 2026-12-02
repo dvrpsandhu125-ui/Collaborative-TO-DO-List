@@ -6,6 +6,7 @@ import java.util.ArrayList;
 public class Task {
     private final String groupId;
     private final int task_id;
+    private final String group_id;
     private final String task_name;
     private final String task_description;
     private final String task_status;
@@ -15,9 +16,9 @@ public class Task {
 
     public Task(String groupId, int id, String name, String description, String status, LocalDate deadline, String location, List<User> assignedMembers){
         this.groupId = groupId;
+        this.task_id = id;
         this.task_name = name;
         this.task_description = description;
-        this.task_id = id;
 
         this.task_status = status;
         this.location = location;
