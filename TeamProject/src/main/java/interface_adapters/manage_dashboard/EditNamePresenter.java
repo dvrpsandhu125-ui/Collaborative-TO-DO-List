@@ -6,9 +6,11 @@ import use_case.manage_dashboard.edit_name.EditNameOutputData;
 public class EditNamePresenter implements EditNameOutputBoundary {
 
     private final EditProfileViewModel editProfileViewModel;
+    private final DashboardViewModel dashboardViewModel;
 
-    public EditNamePresenter(EditProfileViewModel editProfileViewModel) {
+    public EditNamePresenter(EditProfileViewModel editProfileViewModel, DashboardViewModel dashboardViewModel) {
         this.editProfileViewModel = editProfileViewModel;
+        this.dashboardViewModel = dashboardViewModel;
     }
 
     @Override
@@ -16,6 +18,9 @@ public class EditNamePresenter implements EditNameOutputBoundary {
         editProfileViewModel.getState().setName(outputData.getUsername());
         editProfileViewModel.getState().setNameError("");
         editProfileViewModel.notifyUsernameChangeUpdate();
+
+        dashboardViewModel.getState().setUsername(outputData.getUsername());
+        dashboardViewModel.notifyStateChanged();
     }
 
     @Override

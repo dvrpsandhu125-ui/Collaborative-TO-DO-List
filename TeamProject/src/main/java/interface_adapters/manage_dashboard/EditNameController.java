@@ -19,8 +19,8 @@ public class EditNameController {
      * @param currentUsername the user whose username to change
      * @param newUsername the user's color
      */
-    public void execute(String currentUsername, String newUsername) {
-        final EditNameInputData editNameInputData = new EditNameInputData(currentUsername, newUsername);
+    public void execute(String currentUsername, String newUsername, String password, String color) {
+        final EditNameInputData editNameInputData = new EditNameInputData(currentUsername, newUsername, password, color);
 
         editNameUseCaseInteractor.execute(editNameInputData);
 

@@ -6,7 +6,7 @@ public interface SwitchGroupsUserDataAccessInterface {
     /**
      * Returns the group that the user selected.
      *
-     * @param groupName the group the user selected.
+     * @param groupId the group the user selected.
      */
-    Group getGroup(String groupName);
+    Group getGroup(String groupId);
 }

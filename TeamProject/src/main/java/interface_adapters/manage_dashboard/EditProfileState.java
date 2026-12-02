@@ -3,6 +3,7 @@ package interface_adapters.manage_dashboard;
 public class EditProfileState {
 
     private String username = "";
+    private String password = "";
     private String color = "";
 
     private String usernameError = "";
@@ -11,6 +12,7 @@ public class EditProfileState {
 
     public EditProfileState(EditProfileState copy) {
         username = copy.username;
+        password = copy.password;
         color = copy.color;
 
         usernameError = copy.usernameError;
@@ -30,6 +32,14 @@ public class EditProfileState {
 
     public String getName() {
         return username;
+    }
+
+    public void setPassword (String password) {
+        this.password = password;
+    }
+
+    public String getPassword() {
+        return password;
     }
 
     public void setColor(String color) {

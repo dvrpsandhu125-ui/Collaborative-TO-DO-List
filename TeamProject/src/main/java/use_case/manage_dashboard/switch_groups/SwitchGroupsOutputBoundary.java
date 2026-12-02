@@ -7,11 +7,4 @@ public interface SwitchGroupsOutputBoundary {
      * @param outputData the output data.
      */
     void prepareSuccessView(SwitchGroupsOutputData outputData);
-
-    /**
-     * Prepares the failure view for the Switch Groups Use Case.
-     * @param errorMessage the explanation of the failure.
-     */
-    void prepareFailureView(String errorMessage);
-
 }

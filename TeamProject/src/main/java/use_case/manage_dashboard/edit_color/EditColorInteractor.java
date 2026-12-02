@@ -4,7 +4,7 @@ import entity.User;
 import entity.UserFactory;
 
 /**
- * The Change Password Interactor.
+ * The Edit Color Interactor.
  */
 
 public class EditColorInteractor implements EditColorInputBoundary {
@@ -36,7 +36,7 @@ public class EditColorInteractor implements EditColorInputBoundary {
             userPresenter.prepareFailView("No color was ever selected.");
         }
         else {
-            final User user = userFactory.create(
+            User user = userFactory.create(
                     editColorInputData.getUsername(),
                     editColorInputData.getPassword(),
                     editColorInputData.getColor());

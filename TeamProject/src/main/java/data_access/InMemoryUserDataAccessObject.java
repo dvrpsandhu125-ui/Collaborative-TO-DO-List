@@ -4,7 +4,6 @@ import entity.User;
 import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
 import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
 import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
-import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -53,4 +52,5 @@ public class InMemoryUserDataAccessObject implements
     public void updatePassword(User user) {
         users.put(user.getName(), user);
     }
+
 }

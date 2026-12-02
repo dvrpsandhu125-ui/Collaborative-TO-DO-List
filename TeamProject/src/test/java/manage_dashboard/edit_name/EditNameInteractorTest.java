@@ -1,4 +1,3 @@
-/*
 package manage_dashboard.edit_name;
 
 import entity.User;
@@ -17,9 +16,11 @@ public class EditNameInteractorTest {
         User user = userFactory.create("Veronica", "123456", "#FFF4E9");
 
         //need to change to edit color user DA.
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
+        EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK");
+        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK", "123456", "#FFF4E9");
+
+        userRepository.updateUsername("Veronica", user);
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary successPresenter = new EditNameOutputBoundary() {
@@ -27,7 +28,8 @@ public class EditNameInteractorTest {
             public void prepareSuccessView(EditNameOutputData outputData) {
                 // want to test whether the username changed, and if the old username returns null (?)
                 assertEquals("VeronicaK", outputData.getUsername());
-                assertSame(user, userRepository.get("VeronicaK"));
+                assertEquals("123456", userRepository.get("VeronicaK").getPassword());
+                assertEquals("#FFF4E9", userRepository.get("VeronicaK").getColor());
                 assertEquals("VeronicaK", userRepository.get("VeronicaK").getName());
                 assertNull(userRepository.get("Veronica"));
             }
@@ -38,30 +40,40 @@ public class EditNameInteractorTest {
             }
         };
 
-        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, successPresenter);
+        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, successPresenter, userFactory);
         interactor.execute(inputData);
     }
 
     @Test
-    void userNotFound() {
-        EditNameInputData inputData = new EditNameInputData("Veronica","VeronicaK");
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
+    void sameName() {
+        UserFactory userFactory = new UserFactory();
+        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+
+        //need to change to edit color user DA.
+        EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
+
+        EditNameInputData inputData = new EditNameInputData("Veronica", "Veronica", "123456", "#FFF4E9");
+
+        userRepository.updateUsername("Veronica", user);
 
         // This creates a presenter that tests whether the test case is as we expect.
-        EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
+        EditNameOutputBoundary successPresenter = new EditNameOutputBoundary() {
             @Override
             public void prepareSuccessView(EditNameOutputData outputData) {
-                // should never be reached since the test case should fail
-                fail("Use case success is unexpected.");
+                // want to test whether the username changed, and if the old username returns null (?)
+                assertEquals("Veronica", outputData.getUsername());
+                assertEquals("123456", userRepository.get("Veronica").getPassword());
+                assertEquals("#FFF4E9", userRepository.get("Veronica").getColor());
+                assertEquals("Veronica", userRepository.get("Veronica").getName());
             }
 
             @Override
-            public void prepareFailView(String error) {
-                assertEquals("Veronica: Account does not exist.", error);
+            public void prepareFailView(String errorMessage) {
+                fail("Use case failure is unexpected: " + errorMessage);
             }
         };
 
-        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter);
+        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, successPresenter, userFactory);
         interactor.execute(inputData);
     }
 
@@ -74,7 +86,7 @@ public class EditNameInteractorTest {
         InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
         userRepository.save(user);
 
-        EditNameInputData inputData = new EditNameInputData("Veronica", "");
+        EditNameInputData inputData = new EditNameInputData("Veronica", "", "123456", "#FFF4E9");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
@@ -86,43 +98,14 @@ public class EditNameInteractorTest {
 
             @Override
             public void prepareFailView(String error) {
-                assertEquals("No username was ever selected.", error);
+                assertEquals("New name is empty.", error);
             }
         };
 
-        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter);
+        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter, userFactory);
         interactor.execute(inputData);
 
-        assertEquals(user, userRepository.get("Veronica"));
-
-    }
-
-    @Test
-    void sameName() {
-        UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFD4E9");
-
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
-        userRepository.save(user);
-
-        EditNameInputData inputData = new EditNameInputData("Veronica", "Veronica");
-
-        // This creates a presenter that tests whether the test case is as we expect.
-        EditNameOutputBoundary successPresenter = new EditNameOutputBoundary() {
-            @Override
-            public void prepareSuccessView(EditNameOutputData outputData) {
-                assertEquals("Veronica", outputData.getUsername());
-                assertEquals(user, userRepository.get("Veronica"));
-            }
-
-            @Override
-            public void prepareFailView(String error) {
-                fail("Use case failure is unexpected: " + error);
-            }
-        };
-
-        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, successPresenter);
-        interactor.execute(inputData);
+        //assertEquals(user, userRepository.get("Veronica"));
 
     }
 
@@ -142,7 +125,7 @@ public class EditNameInteractorTest {
         userRepository.save(user2);
 
         // Input data
-        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK");
+        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK", "123456", "#FFF4E9");
 
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
 
@@ -157,7 +140,7 @@ public class EditNameInteractorTest {
                 assertEquals("VeronicaK: Username is already taken.", errorMessage);
             }
         };
-        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter);
+        EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter, userFactory);
         interactor.execute(inputData);
 
         // compare fields, not objects since changing fields preserves the object.
@@ -166,4 +149,3 @@ public class EditNameInteractorTest {
         assertEquals("654321", userRepository.get("VeronicaK").getPassword());
     }
 }
- */

@@ -5,10 +5,16 @@ package use_case.manage_dashboard.switch_groups;
  */
 
 public class SwitchGroupsOutputData {
+    private final String groupId;
     private final String groupName;
 
-    public SwitchGroupsOutputData(String groupName) {
+    public SwitchGroupsOutputData(String groupId, String groupName) {
+        this.groupId = groupId;
         this.groupName = groupName;
+    }
+
+    public String getGroupId() {
+        return groupId;
     }
 
     public String getGroupName() {

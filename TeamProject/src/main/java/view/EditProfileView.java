@@ -84,17 +84,19 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final String newName = editUsernameInputField.getText();
         final String newPassword = new String(editPasswordInputField.getPassword());
         final String newColor = toHex(editColorChooser.getColor());
+        String password = state.getPassword();
+        String color = state.getColor();
 
         // Only call use cases for fields that changed. Name goes last,
         // since the other two need the current username.
         if (!newPassword.isEmpty()) {
-            editPasswordController.execute(currentName, newPassword);
+            editPasswordController.execute(currentName, newPassword, color);
         }
         if (!newColor.equalsIgnoreCase(state.getColor())) {
-            editColorController.execute(currentName, newColor);
+            editColorController.execute(currentName, password, newColor);
         }
         if (!newName.equals(currentName)) {
-            editNameController.execute(currentName, newName);
+            editNameController.execute(currentName, newName, password, color);
         }
 
         // The controllers run immediately, so the presenters have already

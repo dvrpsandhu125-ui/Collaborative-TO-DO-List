@@ -7,11 +7,13 @@ package use_case.manage_dashboard.edit_password;
 public class EditPasswordInputData {
     private final String username;
     private final String password;
+    private final String color;
 
 
-    public EditPasswordInputData(String username, String password){
+    public EditPasswordInputData(String username, String password, String color) {
         this.username = username;
         this.password = password;
+        this.color = color;
     }
 
     String getUsername() {
@@ -21,5 +23,10 @@ public class EditPasswordInputData {
     String getPassword() {
         return password;
     }
+
+    String getColor() {
+        return color;
+    }
+
 
 }

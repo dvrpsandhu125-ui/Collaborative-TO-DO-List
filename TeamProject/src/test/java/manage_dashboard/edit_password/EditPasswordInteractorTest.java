@@ -1,4 +1,4 @@
-/*
+
 package manage_dashboard.edit_password;
 
 import entity.User;
@@ -16,11 +16,11 @@ class EditPasswordInteractorTest {
         UserFactory userFactory = new UserFactory();
         User user = userFactory.create("Veronica", "123456", "#FFF4E9");
 
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
+        EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditPasswordInputData inputData = new EditPasswordInputData("Veronica","121212");
+        EditPasswordInputData inputData = new EditPasswordInputData("Veronica","121212", "#FFF4E9");
 
-        userRepository.save(user);
+        userRepository.updatePassword(user);
 
         EditPasswordOutputBoundary successPresenter = new EditPasswordOutputBoundary() {
             @Override
@@ -35,32 +35,9 @@ class EditPasswordInteractorTest {
 
             }
         };
-        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, successPresenter);
+        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, successPresenter, userFactory);
         interactor.execute(inputData);
 
-    }
-
-    @Test
-    void userNotFound() {
-        EditPasswordInputData inputData = new EditPasswordInputData("Veronica","123456");
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
-
-        // This creates a presenter that tests whether the test case is as we expect.
-        EditPasswordOutputBoundary failurePresenter = new EditPasswordOutputBoundary() {
-            @Override
-            public void prepareSuccessView(EditPasswordOutputData outputData) {
-                // should never be reached since the test case should fail
-                fail("Use case success is unexpected.");
-            }
-
-            @Override
-            public void prepareFailView(String error) {
-                assertEquals("Veronica: Account does not exist.", error);
-            }
-        };
-
-        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, failurePresenter);
-        interactor.execute(inputData);
     }
 
     @Test
@@ -68,10 +45,10 @@ class EditPasswordInteractorTest {
         UserFactory userFactory = new UserFactory();
         User user = userFactory.create("Veronica", "123456", "#FFF4E9");
 
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
-        userRepository.save(user);
+        EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
+        userRepository.updatePassword(user);
 
-        EditPasswordInputData inputData = new EditPasswordInputData("Veronica", "");
+        EditPasswordInputData inputData = new EditPasswordInputData("Veronica", "", "#FFF4E9");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditPasswordOutputBoundary failurePresenter = new EditPasswordOutputBoundary() {
@@ -83,11 +60,11 @@ class EditPasswordInteractorTest {
 
             @Override
             public void prepareFailView(String error) {
-                assertEquals("No password was ever chosen: ", error);
+                assertEquals("No password was ever chosen.", error);
             }
         };
 
-        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, failurePresenter);
+        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, failurePresenter, userFactory);
         interactor.execute(inputData);
 
         assertEquals("123456", userRepository.get("Veronica").getPassword());
@@ -99,17 +76,17 @@ class EditPasswordInteractorTest {
         UserFactory userFactory = new UserFactory();
         User user = userFactory.create("Veronica", "123456", "#FFD4E9");
 
-        InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
-        userRepository.save(user);
+        EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
+        userRepository.updatePassword(user);
 
-        EditPasswordInputData inputData = new EditPasswordInputData("Veronica", "#FFD4E9");
+        EditPasswordInputData inputData = new EditPasswordInputData("Veronica", "123456", "#FFD4E9");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditPasswordOutputBoundary successPresenter = new EditPasswordOutputBoundary() {
             @Override
             public void prepareSuccessView(EditPasswordOutputData outputData) {
-                assertEquals("#FFD4E9", outputData.getPassword());
-                assertEquals("#FFD4E9", userRepository.get("Veronica").getPassword());
+                assertEquals("123456", outputData.getPassword());
+                assertEquals("123456", userRepository.get("Veronica").getPassword());
             }
 
             @Override
@@ -118,9 +95,8 @@ class EditPasswordInteractorTest {
             }
         };
 
-        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, successPresenter);
+        EditPasswordInputBoundary interactor = new EditPasswordInteractor(userRepository, successPresenter, userFactory);
         interactor.execute(inputData);
 
     }
 }
- */
