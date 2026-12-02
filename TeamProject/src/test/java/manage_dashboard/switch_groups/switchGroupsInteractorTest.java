@@ -12,14 +12,14 @@ class switchGroupsInteractorTest {
     @Test
     void successTest() {
         GroupFactory groupFactory = new GroupFactory();
-        Group group = groupFactory.create("TestGroup", 123);
+        Group group = groupFactory.create("TestGroup", "g");
 
         InMemoryGroupDataAccessObject switchRepository = new InMemoryGroupDataAccessObject();
         switchRepository.save(group);
 
-        SwitchGroupsInputData inputData = new SwitchGroupsInputData(123);
+        SwitchGroupsInputData inputData = new SwitchGroupsInputData("g");
 
-        Group groupSelected = switchRepository.getGroup(123);
+        Group groupSelected = switchRepository.getGroup("g");
 
         SwitchGroupsOutputBoundary successPresenter = new SwitchGroupsOutputBoundary() {
 
