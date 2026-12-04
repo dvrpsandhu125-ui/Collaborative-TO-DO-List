@@ -1,36 +1,73 @@
 package org.example;
 
-import data_access.InMemoryTrashDataAccess;
 import entity.Task;
-import interface_adapters.trash.TrashController;
-import interface_adapters.trash.TrashPresenter;
-import interface_adapters.trash.TrashViewModel;
-import javax.swing.JFrame;
-import javax.swing.SwingUtilities;
-import use_case.trash.TrashDataAccessInterface;
-import use_case.trash.TrashInteractor;
-import view.trash.TrashView;
+import entity.User;
 
-public class App {
-    private static final String GROUP_ID = "group-1";
+import data_access.InMemoryPollDataAccessObject;
 
-    public static void main(String[] args) {
-        TrashDataAccessInterface dataAccess = new InMemoryTrashDataAccess();
-        dataAccess.saveTask(new Task(1, GROUP_ID, "Buy snacks", "Chips and drinks"));
-        dataAccess.saveTask(new Task(2, GROUP_ID, "Book study room", "Room 3"));
-        dataAccess.saveTask(new Task(3, GROUP_ID, "Send slides", "To the group chat"));
+import interface_adapters.view_models.PollViewModel;
+import interface_adapters.presenters.CreatePollPresenter;
+import interface_adapters.controllers.CreatePollController;
 
-        TrashViewModel viewModel = new TrashViewModel();
-        TrashController controller = new TrashController(
-                new TrashInteractor(dataAccess, new TrashPresenter(viewModel)));
+import interface_adapters.presenters.VoteOnPollPresenter;
+import interface_adapters.controllers.VoteOnPollController;
+import use_case.vote_on_poll.VoteOnPollInteractor;
 
+import interface_adapters.presenters.ClosePollPresenter;
+import interface_adapters.controllers.ClosePollController;
+import use_case.close_poll.ClosePollInteractor;
+
+import use_case.create_poll.CreatePollInteractor;
+
+import view.CreatePollView;
+import view.PollDashboardView;
+
+import javax.swing.*;
+
+
+public class App 
+{
+    public static void main( String[] args )
+    {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Trash");
+
+
+            User user = new User("testUser", "password");
+            Task task = new Task(1, "group1", "Project Meeting", "Discuss project progress");
+
+            InMemoryPollDataAccessObject dataAccess = new InMemoryPollDataAccessObject();
+
+            PollViewModel viewModel = new PollViewModel();
+
+            CreatePollPresenter presenter = new CreatePollPresenter(viewModel);
+
+            CreatePollInteractor interactor = new CreatePollInteractor(dataAccess, presenter);
+
+            CreatePollController controller = new CreatePollController(interactor);
+
+            VoteOnPollPresenter votePresenter = new VoteOnPollPresenter(viewModel);
+
+            VoteOnPollInteractor voteInteractor = new VoteOnPollInteractor(dataAccess, votePresenter);
+
+            VoteOnPollController voteController = new VoteOnPollController(voteInteractor);
+
+            ClosePollPresenter closePollPresenter= new ClosePollPresenter(viewModel);
+
+            ClosePollInteractor closePollInteractor = new ClosePollInteractor(dataAccess, closePollPresenter);
+
+            ClosePollController closePollController= new ClosePollController(closePollInteractor);
+
+            CreatePollView view = new CreatePollView(controller, task, user, () -> {});
+
+            PollDashboardView dashboard = new PollDashboardView(dataAccess, controller, voteController,
+                    closePollController, task, user);
+
+            JFrame frame = new JFrame("Availability Poll Dashboard");
             frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-            frame.add(new TrashView(controller, viewModel, GROUP_ID));
-            frame.setSize(600, 350);
+            frame.setSize(500, 400);
+            frame.setLocationRelativeTo(null);
+            frame.add(dashboard);
             frame.setVisible(true);
-            controller.showTrash(GROUP_ID);
         });
     }
 }
