@@ -32,7 +32,7 @@ public class CreatePollInteractorTest extends TestCase{
 
     public void testCreatePollSuccessfully() {
 
-        CreatePollInputData inputData = new CreatePollInputData(1, "Meeting Poll", task, creator,
+        CreatePollInputData inputData = new CreatePollInputData("Meeting Poll", task, creator,
                 Arrays.asList(LocalDateTime.now().plusDays(1), LocalDateTime.now().plusDays(2)));
 
         interactor.createPoll(inputData);
@@ -45,42 +45,61 @@ public class CreatePollInteractorTest extends TestCase{
     // Test 2: Reject past dates
     public void testRejectPastDate() {
 
-        CreatePollInputData inputData = new CreatePollInputData(1, "Meeting Poll", task, creator,
+        CreatePollInputData inputData = new CreatePollInputData( "Meeting Poll", task, creator,
                 Arrays.asList(LocalDateTime.now().minusDays(1), LocalDateTime.now().plusDays(2)));
 
-        try {
-            interactor.createPoll(inputData);
-            fail("Should reject dates in the past.");
-        } catch (IllegalArgumentException e) {
-            assertEquals("Date and time must be in the future.", e.getMessage());
-        }
+        interactor.createPoll(inputData);
+
+        assertEquals(
+                "Date and time must be in the future.",
+                presenter.errorMessage
+        );
 
         assertNull(dataAccess.get(1));
     }
 
-    // Test 3: Reject fewer than two options
     public void testRejectInsufficientOptions() {
 
-        CreatePollInputData inputData = new CreatePollInputData(1, "Meeting Poll", task, creator,
+        CreatePollInputData inputData = new CreatePollInputData( "Meeting Poll", task, creator,
                 Collections.singletonList(LocalDateTime.now().plusDays(1)));
 
-        try {
-            interactor.createPoll(inputData);
-            fail("Should reject polls with fewer than two options.");
-        } catch (IllegalArgumentException e) {
-        }
+        interactor.createPoll(inputData);
+
+        assertEquals(
+                "A poll must have at least two options.",
+                presenter.errorMessage
+        );
 
         assertNull(dataAccess.get(1));
     }
 
-    // Simple presenter for testing
+    public void testDefaultPollTitle() {
+        CreatePollInputData inputData = new CreatePollInputData(
+                "", task, creator,
+                Arrays.asList(
+                        LocalDateTime.now().plusDays(1),
+                        LocalDateTime.now().plusDays(2)
+                )
+        );
+
+        interactor.createPoll(inputData);
+
+        assertEquals("Poll #1", dataAccess.get(1).getTitle());
+    }
+
     private static class TestPresenter implements CreatePollOutputBoundary {
 
         private CreatePollOutputData outputData;
+        private String errorMessage;
 
         @Override
         public void prepareSuccessView(CreatePollOutputData outputData) {
             this.outputData = outputData;
+        }
+
+        @Override
+        public void prepareFailView(String errorMessage) {
+            this.errorMessage = errorMessage;
         }
     }
 }

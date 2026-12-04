@@ -4,6 +4,8 @@ import data_access.PollDataAccessInterface;
 import entity.AvailabilityPoll;
 import entity.PollOption;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class CreatePollInteractor implements CreatePollInputBoundary {
     private final PollDataAccessInterface pollDataAccess;
@@ -16,27 +18,50 @@ public class CreatePollInteractor implements CreatePollInputBoundary {
 
     @Override
     public void createPoll(CreatePollInputData inputData) {
-        if (inputData.getOptions() == null || inputData.getOptions().size() < 2){
-            throw new IllegalArgumentException("A poll must have at least two options.");
-        }
-
-        AvailabilityPoll poll = new AvailabilityPoll(inputData.getPollId(), inputData.getTitle(), inputData.getTask(), inputData.getCreator());
-
-        int optionId = 1;
-
-        for (LocalDateTime dateTime: inputData.getOptions()) {
-            if (dateTime == null || !dateTime.isAfter(LocalDateTime.now())){
-                throw new IllegalArgumentException("Date and time must be in the future.");
+        try{
+            List<LocalDateTime> options = inputData.getOptions();
+            if (inputData.getOptions() == null || inputData.getOptions().size() < 2){
+                throw new IllegalArgumentException("A poll must have at least two options.");
             }
-            PollOption option = new PollOption(optionId, dateTime);
-            poll.addOption(option);
-            optionId++;
+
+            for (LocalDateTime dateTime: options) {
+                if (dateTime == null || !dateTime.isAfter(LocalDateTime.now())){
+                    throw new IllegalArgumentException("Date and time must be in the future.");
+                }
+            }
+
+            int pollId = pollDataAccess.generatePollId();
+
+            String title= inputData.getTitle();
+
+            if (title == null || title.trim().isEmpty()) {
+            title = "Poll #" + pollId;
+            }
+
+            AvailabilityPoll poll = new AvailabilityPoll(pollId, title, inputData.getTask(), inputData.getCreator());
+
+            int optionId = 1;
+
+            for (LocalDateTime dateTime : options) {
+                PollOption option = new PollOption(optionId, dateTime);
+                poll.addOption(option);
+                optionId++;
+            }
+
+            pollDataAccess.save(poll);
+
+            List<String> optionStrings = new ArrayList<>();
+
+            for (PollOption option: poll.getOptions()) {
+                optionStrings.add(option.getDateTime().toString());
+            }
+
+            CreatePollOutputData outputData = new CreatePollOutputData(poll.getPollId(), poll.getTitle(), optionStrings);
+
+            presenter.prepareSuccessView(outputData);
+
+        } catch (IllegalArgumentException e) {
+            presenter.prepareFailView(e.getMessage());
         }
-
-        pollDataAccess.save(poll);
-
-        CreatePollOutputData outputData = new CreatePollOutputData(poll.getPollId(), poll);
-
-        presenter.prepareSuccessView(outputData);
     }
 }

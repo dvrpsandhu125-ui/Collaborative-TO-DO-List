@@ -8,6 +8,15 @@ import java.util.Map;
 
 public class InMemoryPollDataAccessObject implements PollDataAccessInterface {
     private final Map<Integer, AvailabilityPoll> polls = new HashMap<>();
+    private int nextPollId= 1;
+
+    @Override
+    public int generatePollId() {
+        while (polls.containsKey(nextPollId)) {
+            nextPollId++;
+        }
+        return nextPollId++;
+    }
 
     @Override
     public AvailabilityPoll get(int pollId) {
