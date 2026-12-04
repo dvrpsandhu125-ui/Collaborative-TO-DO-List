@@ -5,7 +5,7 @@ import use_case.create_poll.CreatePollOutputBoundary;
 import use_case.create_poll.CreatePollOutputData;
 
 public class CreatePollPresenter implements CreatePollOutputBoundary {
-    private final PollViewModel viewModel;
+    private PollViewModel viewModel;
 
     public CreatePollPresenter(PollViewModel viewModel) {
         this.viewModel= viewModel;
@@ -13,7 +13,14 @@ public class CreatePollPresenter implements CreatePollOutputBoundary {
 
     @Override
     public void prepareSuccessView(CreatePollOutputData outputData) {
-        viewModel.setPoll(outputData.getPoll());
+        viewModel.setPollId(outputData.getPollId());
+        viewModel.setTitle(outputData.getTitle());
+        viewModel.setOptions(outputData.getOptions());
         viewModel.setMessage("Poll successfully created!");
+    }
+
+    @Override
+    public void prepareFailView(String errorMessage) {
+        viewModel.setMessage(errorMessage);
     }
 }

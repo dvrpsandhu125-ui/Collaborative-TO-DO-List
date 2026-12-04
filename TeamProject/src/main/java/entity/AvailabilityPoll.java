@@ -69,6 +69,11 @@ public class AvailabilityPoll {
     }
 
     public void closePoll(User user) {
+        validateCanClose(user);
+        closed = true;
+    }
+
+    private void validateCanClose(User user) {
         if (user == null) {
             throw new IllegalArgumentException("User cannot be Null.");
         }
@@ -80,8 +85,6 @@ public class AvailabilityPoll {
         if (options.size() < 2) {
             throw new IllegalArgumentException("A poll must have at least two options.");
         }
-
-        closed = true;
     }
 
     public void confirmOption(User user, PollOption selectedOption) {
@@ -101,9 +104,11 @@ public class AvailabilityPoll {
             throw new IllegalArgumentException("Selected Option does not belong to this poll.");
         }
 
+        validateCanClose(user);
+
         confirmedOption = selectedOption;
         task.setScheduledDateTime(selectedOption.getDateTime());
-        closePoll(user);
+        closed= true;
     }
 
     public void submitVote(User user, PollOption option) {
