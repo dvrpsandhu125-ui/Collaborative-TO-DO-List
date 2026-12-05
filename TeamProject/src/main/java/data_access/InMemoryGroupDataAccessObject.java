@@ -1,0 +1,24 @@
+package data_access;
+
+import entity.Group;
+import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class InMemoryGroupDataAccessObject implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
+    private final Map<String, Group> groups = new HashMap<>();
+
+    @Override
+    public void save(Group group) {
+        groups.put(group.getId(), group);
+    }
+
+    @Override
+    public Group get(String groupId) { return groups.get(groupId); }
+  
+    @Override
+    public Group getGroup(String groupId) {
+        return groups.get(groupId);
+    }
+}
