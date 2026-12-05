@@ -32,7 +32,7 @@ public class App
         SwingUtilities.invokeLater(() -> {
 
 
-            User user = new User("testUser", "password");
+            User user = new User("testUser", "password", "color");
             Task task = new Task(1, "group1", "Project Meeting", "Discuss project progress");
 
             InMemoryPollDataAccessObject dataAccess = new InMemoryPollDataAccessObject();

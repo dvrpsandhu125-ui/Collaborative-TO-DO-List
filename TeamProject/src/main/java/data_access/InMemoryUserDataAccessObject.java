@@ -4,6 +4,9 @@ import entity.User;
 import use_case.change_password.ChangePasswordUserDataAccessInterface;
 import use_case.login.LoginUserDataAccessInterface;
 import use_case.logout.LogoutUserDataAccessInterface;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
 import use_case.signup.SignupUserDataAccessInterface;
 
 import java.util.HashMap;
@@ -16,7 +19,10 @@ import java.util.Map;
 public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+        LogoutUserDataAccessInterface,
+        EditColorUserDataAccessInterface,
+        EditPasswordUserDataAccessInterface,
+        EditNameUserDataAccessInterface {
 
     private final Map<String, User> users = new HashMap<>();
 
@@ -39,6 +45,17 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
 
     @Override
     public void setCurrentUsername(String name) {
+
+    }
+
+    @Override
+    public String getCurrentUsername() {
+        return "";
+    }
+
+    /*
+    @Override
+    public void setCurrentUsername(String name) {
         currentUsername = name;
     }
 
@@ -53,4 +70,31 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
         users.put(user.getName(), user);
     }
 
+     */
+
+    @Override
+    public void updateColor(User user) {
+        users.put(user.getName(), user);
+    }
+
+    @Override
+    public void updatePassword(User user) {
+        users.put(user.getName(), user);
+    }
+
+    @Override
+    public boolean usernameTaken(String username){
+        return users.containsKey(username);
+    }
+
+    @Override
+    public void updateUsername(String oldUsername, User user) {
+        users.remove(oldUsername);
+        users.put(user.getName(), user);
+    }
+
+    @Override
+    public void changePassword(User user) {
+
+    }
 }

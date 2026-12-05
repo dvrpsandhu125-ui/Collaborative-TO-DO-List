@@ -14,7 +14,8 @@ public class User {
      *
      * @param name     the username
      * @param password the password
-     * @throws IllegalArgumentException if the password or name are empty
+     * @param color    the color
+     * @throws IllegalArgumentException if the password, name, color are empty
      */
     public User(String name, String password, String color) {
         if ("".equals(name)) {
