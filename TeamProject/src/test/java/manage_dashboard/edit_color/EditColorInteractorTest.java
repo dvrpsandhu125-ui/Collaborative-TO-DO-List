@@ -17,7 +17,7 @@ class EditColorInteractorTest {
 
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditColorInputData inputData = new EditColorInputData("u1", "Veronica", "123456","#FFD4E9");
+        EditColorInputData inputData = new EditColorInputData("u1","#FFD4E9");
 
         userRepository.updateColor(user);
 
@@ -46,7 +46,7 @@ class EditColorInteractorTest {
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updateColor(user);
 
-        EditColorInputData inputData = new EditColorInputData("u1", "Veronica", "123456","");
+        EditColorInputData inputData = new EditColorInputData("u1","");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditColorOutputBoundary failurePresenter = new EditColorOutputBoundary() {
@@ -77,7 +77,7 @@ class EditColorInteractorTest {
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updateColor(user);
 
-        EditColorInputData inputData = new EditColorInputData("u1", "Veronica","123456","#FFD4E9");
+        EditColorInputData inputData = new EditColorInputData("u1","#FFD4E9");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditColorOutputBoundary successPresenter = new EditColorOutputBoundary() {

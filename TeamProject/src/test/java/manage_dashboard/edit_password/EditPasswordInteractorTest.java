@@ -18,7 +18,7 @@ class EditPasswordInteractorTest {
 
         EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditPasswordInputData inputData = new EditPasswordInputData("u1", "Veronica","121212", "#FFF4E9");
+        EditPasswordInputData inputData = new EditPasswordInputData("u1", "121212");
 
         userRepository.updatePassword(user);
 
@@ -48,7 +48,7 @@ class EditPasswordInteractorTest {
         EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updatePassword(user);
 
-        EditPasswordInputData inputData = new EditPasswordInputData("u1", "Veronica", "", "#FFF4E9");
+        EditPasswordInputData inputData = new EditPasswordInputData("u1", "");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditPasswordOutputBoundary failurePresenter = new EditPasswordOutputBoundary() {
@@ -79,7 +79,7 @@ class EditPasswordInteractorTest {
         EditPasswordUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updatePassword(user);
 
-        EditPasswordInputData inputData = new EditPasswordInputData("u1", "Veronica", "123456", "#FFD4E9");
+        EditPasswordInputData inputData = new EditPasswordInputData("u1", "123456");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditPasswordOutputBoundary successPresenter = new EditPasswordOutputBoundary() {

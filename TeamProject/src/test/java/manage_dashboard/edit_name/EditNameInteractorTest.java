@@ -18,7 +18,7 @@ public class EditNameInteractorTest {
         //need to change to edit color user DA.
         EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK");
 
         userRepository.update(user);
 
@@ -52,7 +52,7 @@ public class EditNameInteractorTest {
         //need to change to edit color user DA.
         EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "Veronica", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "Veronica");
 
         userRepository.update(user);
 
@@ -86,7 +86,7 @@ public class EditNameInteractorTest {
         InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
         userRepository.save(user);
 
-        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
@@ -125,7 +125,7 @@ public class EditNameInteractorTest {
         userRepository.save(user2);
 
         // Input data
-        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK");
 
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
 

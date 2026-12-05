@@ -36,15 +36,16 @@ public class EditColorInteractor implements EditColorInputBoundary {
             userPresenter.prepareFailView("No color was ever selected.");
         }
         else {
-            User user = userFactory.create(
-                    editColorInputData.getUserId(),
-                    editColorInputData.getUsername(),
-                    editColorInputData.getPassword(),
+            final User existing = userDataAccessObject.get(editColorInputData.getUserId());
+            final User updated = userFactory.create(
+                    existing.getUserId(),
+                    existing.getName(),
+                    existing.getPassword(),
                     editColorInputData.getColor());
 
-            userDataAccessObject.updateColor(user);
+            userDataAccessObject.updateColor(updated);
 
-            final EditColorOutputData editColorOutputData = new EditColorOutputData(user.getColor());
+            final EditColorOutputData editColorOutputData = new EditColorOutputData(updated.getColor());
             userPresenter.prepareSuccessView(editColorOutputData);
 
         }

@@ -21,22 +21,23 @@ public class EditPasswordInteractor implements EditPasswordInputBoundary{
     }
 
     @Override
-    public void execute(EditPasswordInputData EditPasswordInputData) {
+    public void execute(EditPasswordInputData editPasswordInputData) {
 
         // 1st case: No password was typed.
-        if ("".equals(EditPasswordInputData.getPassword())) {
+        if ("".equals(editPasswordInputData.getPassword())) {
             userPresenter.prepareFailView("No password was ever chosen.");
         }
         else {
-            User user = userFactory.create(
-                    EditPasswordInputData.getUserId(),
-                    EditPasswordInputData.getUsername(),
-                    EditPasswordInputData.getPassword(),
-                    EditPasswordInputData.getColor());
+            final User existing = userDataAccessObject.get(editPasswordInputData.getUserId());
+            final User updated = userFactory.create(
+                    existing.getUserId(),
+                    existing.getName(),
+                    editPasswordInputData.getPassword(),
+                    existing.getColor());
 
-            userDataAccessObject.updatePassword(user);
+            userDataAccessObject.updatePassword(updated);
 
-            final EditPasswordOutputData editPasswordOutputData = new EditPasswordOutputData(user.getPassword());
+            final EditPasswordOutputData editPasswordOutputData = new EditPasswordOutputData(updated.getPassword());
             userPresenter.prepareSuccessView(editPasswordOutputData);
 
         }

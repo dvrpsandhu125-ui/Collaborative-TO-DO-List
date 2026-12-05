@@ -38,15 +38,16 @@ public class EditNameInteractor implements EditNameInputBoundary {
             userPresenter.prepareFailView(editNameInputData.getNewName() + ": Username is already taken.");
         }
         else {
-            final User user = userFactory.create(
-                    editNameInputData.getUserId(),
+            final User existing = userDataAccessObject.get(editNameInputData.getUserId());
+            final User updated = userFactory.create(
+                    existing.getUserId(),
                     editNameInputData.getNewName(),
-                    editNameInputData.getPassword(),
-                    editNameInputData.getColor());
+                    existing.getPassword(),
+                    existing.getColor());
 
-            userDataAccessObject.updateUsername(editNameInputData.getCurrentName(), user);
+            userDataAccessObject.update(updated);
 
-            final EditNameOutputData editNameOutputData = new EditNameOutputData(user.getName());
+            final EditNameOutputData editNameOutputData = new EditNameOutputData(updated.getName());
             userPresenter.prepareSuccessView(editNameOutputData);
 
         }
