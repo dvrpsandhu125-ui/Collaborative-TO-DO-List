@@ -11,14 +11,21 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
 
 /**
  * DAO for user data implemented using a File to persist the data.
  */
-public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
+public class FileUserDataAccessObject implements
+        SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+        LogoutUserDataAccessInterface,
+        EditColorUserDataAccessInterface,
+        EditPasswordUserDataAccessInterface,
+        EditNameUserDataAccessInterface{
 
     private static final String HEADER = "userId,username,password,color";
 
@@ -26,7 +33,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
     private final Map<String, Integer> headers = new LinkedHashMap<>();
     private final Map<String, User> accounts = new HashMap<>();
 
-    private String currentUsername;
+    private String currentUserId;
 
     /**
      * Construct this DAO for saving to and reading from a local file.
@@ -57,10 +64,12 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
                 String row;
                 while ((row = reader.readLine()) != null) {
                     final String[] col = row.split(",");
+                    final String userId = String.valueOf(col[headers.get("userId")]);
                     final String username = String.valueOf(col[headers.get("username")]);
                     final String password = String.valueOf(col[headers.get("password")]);
-                    final User user = userFactory.create(username, password);
-                    accounts.put(username, user);
+                    final String color = String.valueOf(col[headers.get("color")]);
+                    final User user = userFactory.create(userId, username, password, color);
+                    accounts.put(userId, user);
                 }
             }
             catch (IOException ex) {
@@ -77,8 +86,8 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
             writer.newLine();
 
             for (User user : accounts.values()) {
-                final String line = String.format("%s,%s",
-                        user.getName(), user.getPassword());
+                final String line = String.format("%s,%s,%s,%s",
+                        user.getUserId(), user.getName(), user.getPassword(), user.getColor());
                 writer.write(line);
                 writer.newLine();
             }
@@ -93,39 +102,67 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
 
     @Override
     public void save(User user) {
-        accounts.put(user.getName(), user);
+        accounts.put(user.getUserId(), user);
         this.save();
     }
 
     @Override
     public User getByUsername(String username) {
+        for (User user: accounts.values()) {
+            if (user.getName().equals(username)) {
+                return user;
+            }
+        }
         return null;
     }
 
     @Override
     public String getCurrentUserId() {
-        return "";
+        return currentUserId;
     }
 
     @Override
     public void setCurrentUserId(String userId) {
-
+        this.currentUserId = userId;
     }
 
     @Override
-    public User get(String username) {
-        return accounts.get(username);
+    public User get(String userId) {
+        return accounts.get(userId);
+    }
+
+    @Override
+    public void updatePassword(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public boolean usernameTaken(String username) {
+        return existsByName(username);
+    }
+
+    @Override
+    public void update(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public void updateColor(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
     }
 
     @Override
     public boolean existsByName(String identifier) {
-        return accounts.containsKey(identifier);
+        return getByUsername(identifier) != null;
     }
 
     @Override
     public void changePassword(User user) {
         // Replace the User object in the map
-        accounts.put(user.getName(), user);
+        accounts.put(user.getUserId(), user);
         save();
     }
 }
