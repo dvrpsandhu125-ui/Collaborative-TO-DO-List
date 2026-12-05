@@ -15,8 +15,10 @@ public class LogoutInteractor implements LogoutInputBoundary {
 
     @Override
     public void execute() {
-        String username = userDataAccessObject.getCurrentUsername();
-        userDataAccessObject.setCurrentUsername(null);
+        String userId = userDataAccessObject.getCurrentUserId();
+        String username = userDataAccessObject.get(userId).getName();
+
+        userDataAccessObject.setCurrentUserId(null);
         LogoutOutputData outputData = new LogoutOutputData(username);
         logoutPresenter.prepareSuccessView(outputData);
         // * set the current username to null in the DAO

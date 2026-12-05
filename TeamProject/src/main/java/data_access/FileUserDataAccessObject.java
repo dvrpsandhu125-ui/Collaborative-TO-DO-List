@@ -18,7 +18,7 @@ import java.util.Map;
 public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface
+        LogoutUserDataAccessInterface,
         EditColorUserDataAccessInterface,
         EditPasswordUserDataAccessInterface,
         EditNameUserDataAccessInterface{
@@ -98,6 +98,21 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
     public void save(User user) {
         accounts.put(user.getName(), user);
         this.save();
+    }
+
+    @Override
+    public User getByUsername(String username) {
+        return null;
+    }
+
+    @Override
+    public String getCurrentUserId() {
+        return "";
+    }
+
+    @Override
+    public void setCurrentUserId(String userId) {
+
     }
 
     @Override
