@@ -23,14 +23,14 @@ public class Group {
         this.name = name;
         this.adminUsername = adminUsername;
         this.members.add(adminUsername);
-        }
-
-        public String getId() { return id; }
-        public String getName() { return name; }
-        public String getAdminUsername() { return adminUsername; }
-        public Set<String> getMembers() { return Collections.unmodifiableSet(members); }
-
-        public void setName(String name) { this.name = name; }
-        public boolean isMember(String username) { return members.contains(username); }
-        public void addMember(String username) { members.add(username); }
     }
+
+    public String getId() { return id; }
+    public String getName() { return name; }
+    public String getAdminUsername() { return adminUsername; }
+    public Set<String> getMembers() { return Collections.unmodifiableSet(members); }
+
+    public void setName(String name) { this.name = name; }
+    public boolean isMember(String username) { return members.contains(username); }
+    public void addMember(String username) { members.add(username); }
+}
