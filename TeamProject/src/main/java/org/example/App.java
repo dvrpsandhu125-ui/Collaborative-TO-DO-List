@@ -22,6 +22,8 @@ import use_case.create_poll.CreatePollInteractor;
 import view.CreatePollView;
 import view.PollDashboardView;
 
+import entity.UserFactory;
+
 import javax.swing.*;
 
 
@@ -31,8 +33,8 @@ public class App
     {
         SwingUtilities.invokeLater(() -> {
 
-
-            User user = new User("testUser", "password");
+            UserFactory userFactory= new UserFactory();
+            User user = new User("testUser", "password", "blue");
             Task task = new Task(1, "group1", "Project Meeting", "Discuss project progress");
 
             InMemoryPollDataAccessObject dataAccess = new InMemoryPollDataAccessObject();
