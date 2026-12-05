@@ -1,4 +1,5 @@
 package use_case.create_editing_task.creating_task;
 
-public class CreateTaskInputBoundary {
+public interface CreateTaskInputBoundary {
+    void execute(CreateTaskInputData input_data);
 }

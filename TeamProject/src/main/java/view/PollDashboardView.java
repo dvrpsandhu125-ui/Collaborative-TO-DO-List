@@ -1,0 +1,145 @@
+package view;
+
+import data_access.PollDataAccessInterface;
+import interface_adapters.controllers.CreatePollController;
+import interface_adapters.controllers.VoteOnPollController;
+import interface_adapters.controllers.ClosePollController;
+import view.CreatePollView;
+import view.PollView;
+import entity.AvailabilityPoll;
+import entity.Task;
+import entity.User;
+
+import javax.swing.*;
+import java.awt.*;
+import java.util.List;
+
+public class PollDashboardView extends JPanel {
+    private final PollDataAccessInterface dataAccess;
+    private final DefaultListModel<String> pollListModel;
+    private final JList <String> pollList;
+    private final CreatePollController createPollController;
+    private final VoteOnPollController voteController;
+    private final ClosePollController closePollController;
+    private final Task task;
+    private final User creator;
+
+    private List <AvailabilityPoll> polls;
+
+    public PollDashboardView(PollDataAccessInterface dataAccess, CreatePollController createPollController,
+                             VoteOnPollController voteController, ClosePollController closePollController,
+                             Task task, User creator){
+        this.dataAccess= dataAccess;
+        this.createPollController = createPollController;
+        this.voteController= voteController;
+        this.closePollController= closePollController;
+        this.task= task;
+        this.creator = creator;
+
+        setLayout(new BorderLayout(10, 10));
+
+        JLabel heading = new JLabel ("My Availability Polls");
+        heading.setFont(new Font("Tahoma", Font.BOLD, 20));
+
+        pollListModel = new DefaultListModel<>();
+        pollList = new JList<> (pollListModel);
+
+        JButton refreshButton = new JButton("Refresh");
+        JButton createPollButton = new JButton("Create Poll");
+        JButton closePollButton = new JButton("Close Selected Poll");
+
+        createPollButton.addActionListener(e -> {
+            JFrame frame = new JFrame("Create Availability Poll");
+            frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            frame.setSize(450, 400);
+            frame.setLocationRelativeTo(this);
+
+            CreatePollView createPollView = new CreatePollView(createPollController, task, creator, this::refreshPolls);
+
+            frame.add(createPollView);
+            frame.setVisible(true);
+        });
+
+        closePollButton.addActionListener(e -> {
+            int selectedIndex = pollList.getSelectedIndex();
+
+            if (selectedIndex == -1) {
+                JOptionPane.showMessageDialog(this, "Please select a poll first.");
+                return;
+            }
+
+            AvailabilityPoll selectedPoll = polls.get(selectedIndex);
+
+            if (selectedPoll.isClosed()) {
+                JOptionPane.showMessageDialog(this, "This poll is already closed.");
+                return;
+            }
+
+            if (!selectedPoll.getCreator().getName().equals(creator.getName())) {
+                JOptionPane.showMessageDialog(this, "Only the poll creator can close this poll.");
+                return;
+            }
+
+            JFrame closeFrame = new JFrame("Close Poll");
+            closeFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            closeFrame.setSize(400, 200);
+            closeFrame.setLocationRelativeTo(this);
+
+            closeFrame.add(new ClosePollView(selectedPoll, creator, closePollController, this::refreshPolls));
+
+            closeFrame.setVisible(true);
+        });
+
+        add(heading, BorderLayout.NORTH);
+        add (new JScrollPane(pollList), BorderLayout.CENTER);
+        JPanel buttons = new JPanel();
+        buttons.add(refreshButton);
+        buttons.add(createPollButton);
+        buttons.add(closePollButton);
+
+        add(buttons, BorderLayout.SOUTH);
+
+        refreshButton.addActionListener(e -> refreshPolls());
+
+        refreshPolls();
+
+        pollList.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+
+                if (e.getClickCount() == 2) {
+
+                    int selectedIndex = pollList.getSelectedIndex();
+
+                    if (selectedIndex == -1) {
+                        return;
+                    }
+
+                    AvailabilityPoll selectedPoll = polls.get(selectedIndex);
+
+                    PollView pollView =
+                            new PollView(selectedPoll, creator, voteController);
+
+                    JFrame frame = new JFrame(selectedPoll.getTitle());
+                    frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                    frame.setSize(450, 400);
+                    frame.setLocationRelativeTo(null);
+                    frame.add(pollView);
+                    frame.setVisible(true);
+                }
+            }
+        });
+    }
+
+    private void refreshPolls() {
+        pollListModel.clear();
+
+        polls= dataAccess.getAll();
+
+        for (AvailabilityPoll poll: polls){
+            String status = poll.isClosed() ? "Closed" : "Open";
+            String display = poll.getTitle() + " | Poll #" + poll.getPollId() + " | " + status;
+            pollListModel.addElement(display);
+        }
+    }
+}
