@@ -3,6 +3,7 @@ package use_case.create_poll;
 import data_access.InMemoryPollDataAccessObject;
 import entity.Task;
 import entity.User;
+import entity.UserFactory;
 import junit.framework.TestCase;
 
 import java.time.LocalDateTime;
@@ -27,7 +28,8 @@ public class CreatePollInteractorTest extends TestCase{
 
         task = new Task(1, "group1", "Project Meeting", "Discuss project progress");
 
-        creator = new User("testUser", "password");
+        UserFactory userFactory = new UserFactory();
+        creator = userFactory.create("testUser", "password", "blue");
     }
 
     public void testCreatePollSuccessfully() {

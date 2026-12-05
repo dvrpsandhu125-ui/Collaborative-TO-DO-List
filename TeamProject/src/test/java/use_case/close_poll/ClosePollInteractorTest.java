@@ -7,6 +7,7 @@ import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.Task;
 import entity.User;
+import entity.UserFactory;
 
 import interface_adapters.presenters.ClosePollPresenter;
 import interface_adapters.view_models.PollViewModel;
@@ -20,6 +21,7 @@ public class ClosePollInteractorTest extends TestCase {
     private AvailabilityPoll poll;
     private User creator;
     private User otherUser;
+    private UserFactory userFactory;
     private PollOption option1;
     private PollOption option2;
 
@@ -32,8 +34,10 @@ public class ClosePollInteractorTest extends TestCase {
 
         interactor = new ClosePollInteractor(dataAccess, presenter);
 
-        creator = new User("creator", "password");
-        otherUser = new User("otherUser", "password");
+        userFactory = new UserFactory();
+
+        creator = userFactory.create("creator", "password", "blue");
+        otherUser = userFactory.create("otherUser", "password", "red");
 
         Task task = new Task(1, "group1", "Project Meeting", "Discuss progress"
         );
