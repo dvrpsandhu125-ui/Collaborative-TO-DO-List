@@ -1,26 +1,33 @@
 package data_access;
 
 import entity.User;
-import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
-import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
-import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
+import use_case.change_password.ChangePasswordUserDataAccessInterface;
+import use_case.login.LoginUserDataAccessInterface;
+import use_case.logout.LogoutUserDataAccessInterface;
+import use_case.signup.SignupUserDataAccessInterface;
 
 import java.util.HashMap;
 import java.util.Map;
 
 /**
- * In-memory implementation of the DAO for storing user data.
+ * In-memory implementation of the DAO for storing user data. This implementation does
+ * NOT persist data between runs of the program.
  */
-
-
-public class InMemoryUserDataAccessObject implements
-        EditColorUserDataAccessInterface,
-        EditNameUserDataAccessInterface,
-        EditPasswordUserDataAccessInterface
-{
+public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterface,
+        LoginUserDataAccessInterface,
+        ChangePasswordUserDataAccessInterface,
+        LogoutUserDataAccessInterface {
 
     private final Map<String, User> users = new HashMap<>();
 
+    private String currentUsername;
+
+    @Override
+    public boolean existsByName(String identifier) {
+        return users.containsKey(identifier);
+    }
+
+    @Override
     public void save(User user) {
         users.put(user.getName(), user);
     }
@@ -31,25 +38,18 @@ public class InMemoryUserDataAccessObject implements
     }
 
     @Override
-    public void updateColor(User user) {
-        users.put(user.getName(), user);
+    public void setCurrentUsername(String name) {
+        currentUsername = name;
     }
 
     @Override
-    public boolean usernameTaken(String identifier) {
-        return users.containsKey(identifier);
+    public String getCurrentUsername() {
+        return currentUsername;
     }
 
     @Override
-    public void updateUsername(String oldUsername, User user) {
-        // Removes the entry under the old username and stores the user under their new one.
-        // Afterward, get(oldUsername) returns null.
-        users.remove(oldUsername);
-        users.put(user.getName(), user);
-    }
-
-    @Override
-    public void updatePassword(User user) {
+    public void changePassword(User user) {
+        // Replace the old entry with the new password
         users.put(user.getName(), user);
     }
 
