@@ -4,7 +4,6 @@ public class EditProfileState {
 
     private String userId = "";
     private String username = "";
-    private String password = "";
     private String color = "";
 
     private String userIdError = "";
@@ -15,12 +14,10 @@ public class EditProfileState {
     public EditProfileState(EditProfileState copy) {
         userId = copy.userId;
         username = copy.username;
-        password = copy.password;
         color = copy.color;
 
         userIdError = copy.userIdError;
         usernameError = copy.usernameError;
-        passwordError = copy.passwordError;
         colorError = copy.colorError;
     }
 
@@ -40,14 +37,6 @@ public class EditProfileState {
 
     public String getName() {
         return username;
-    }
-
-    public void setPassword (String password) {
-        this.password = password;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     public void setColor(String color) {
