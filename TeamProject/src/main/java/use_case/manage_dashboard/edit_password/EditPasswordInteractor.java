@@ -29,6 +29,7 @@ public class EditPasswordInteractor implements EditPasswordInputBoundary{
         }
         else {
             User user = userFactory.create(
+                    EditPasswordInputData.getUserId(),
                     EditPasswordInputData.getUsername(),
                     EditPasswordInputData.getPassword(),
                     EditPasswordInputData.getColor());

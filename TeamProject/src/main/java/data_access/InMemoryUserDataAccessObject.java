@@ -16,7 +16,8 @@ import java.util.Map;
  * In-memory implementation of the DAO for storing user data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterface,
+public class InMemoryUserDataAccessObject implements
+        SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
         LogoutUserDataAccessInterface,
@@ -35,12 +36,12 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
 
     @Override
     public void save(User user) {
-        users.put(user.getName(), user);
+        users.put(user.getUserId(), user);
     }
 
     @Override
-    public User get(String username) {
-        return users.get(username);
+    public User get(String userId) {
+        return users.get(userId);
     }
 
     @Override
@@ -84,13 +85,18 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
 
     @Override
     public boolean usernameTaken(String username){
-        return users.containsKey(username);
+        // return users.containsKey(username);
+        for (User user: users.values()) {
+            if (user.getName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
-    public void updateUsername(String oldUsername, User user) {
-        users.remove(oldUsername);
-        users.put(user.getName(), user);
+    public void update(User user) {
+        users.put(user.getUserId(), user);
     }
 
     @Override

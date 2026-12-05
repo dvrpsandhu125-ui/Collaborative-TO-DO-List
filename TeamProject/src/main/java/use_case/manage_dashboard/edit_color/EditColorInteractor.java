@@ -37,6 +37,7 @@ public class EditColorInteractor implements EditColorInputBoundary {
         }
         else {
             User user = userFactory.create(
+                    editColorInputData.getUserId(),
                     editColorInputData.getUsername(),
                     editColorInputData.getPassword(),
                     editColorInputData.getColor());

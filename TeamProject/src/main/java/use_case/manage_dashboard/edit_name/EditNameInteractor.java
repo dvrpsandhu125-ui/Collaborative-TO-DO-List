@@ -39,6 +39,7 @@ public class EditNameInteractor implements EditNameInputBoundary {
         }
         else {
             final User user = userFactory.create(
+                    editNameInputData.getUserId(),
                     editNameInputData.getNewName(),
                     editNameInputData.getPassword(),
                     editNameInputData.getColor());

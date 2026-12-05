@@ -18,9 +18,12 @@ import java.util.Map;
 public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+        LogoutUserDataAccessInterface
+        EditColorUserDataAccessInterface,
+        EditPasswordUserDataAccessInterface,
+        EditNameUserDataAccessInterface{
 
-    private static final String HEADER = "username,password";
+    private static final String HEADER = "userId,username,password,color";
 
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
@@ -37,8 +40,10 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
     public FileUserDataAccessObject(String csvPath, UserFactory userFactory) {
 
         csvFile = new File(csvPath);
-        headers.put("username", 0);
-        headers.put("password", 1);
+        headers.put("userId", 0);
+        headers.put("username", 1);
+        headers.put("password", 2);
+        headers.put("color", 3);
 
         if (csvFile.length() == 0) {
             save();

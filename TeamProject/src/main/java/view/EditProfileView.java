@@ -76,10 +76,12 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
 
     private void saveChanges() {
         final EditProfileState state = editProfileViewModel.getState();
+        state.setUserIdError("");
         state.setNameError("");
         state.setPasswordError("");
         state.setColorError("");
 
+        final String userId = state.getUserId();
         final String currentName = state.getName();
         final String newName = editUsernameInputField.getText();
         final String newPassword = new String(editPasswordInputField.getPassword());
@@ -90,13 +92,13 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         // Only call use cases for fields that changed. Name goes last,
         // since the other two need the current username.
         if (!newPassword.isEmpty()) {
-            editPasswordController.execute(currentName, newPassword, color);
+            editPasswordController.execute(userId, currentName, newPassword, color);
         }
         if (!newColor.equalsIgnoreCase(state.getColor())) {
-            editColorController.execute(currentName, password, newColor);
+            editColorController.execute(userId, currentName, password, newColor);
         }
         if (!newName.equals(currentName)) {
-            editNameController.execute(currentName, newName, password, color);
+            editNameController.execute(userId, currentName, newName, password, color);
         }
 
         // The controllers run immediately, so the presenters have already
