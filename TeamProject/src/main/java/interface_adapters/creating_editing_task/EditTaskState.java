@@ -43,4 +43,17 @@ public class EditTaskState {
     public void setError(String error) {
         this.error = error;
     }
+
+    public EditTaskMemento createMemento() {
+        return new EditTaskMemento(this);
+    }
+
+    public void restoreMemento(EditTaskMemento memento) {
+        this.taskName = memento.getTaskName();
+        this.description = memento.getDescription();
+        this.status = memento.getStatus();
+        this.deadline = memento.getDeadline();
+        this.location = memento.getLocation();
+        this.assignedMembers = memento.getAssignedMembers();
+    }
 }

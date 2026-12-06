@@ -23,4 +23,10 @@ public class GroupState {
     public Map<String, String> getGroups() { return groups; }
     public String getError() { return error; }
     public void setError(String error) { this.error = error == null ? "" : error; }
+    public GroupMemento createMemento() {
+        return new GroupMemento(this);
+    }
+    public void restoreMemento(GroupMemento memento) {
+        this.groupName = memento.getGroupName();
+    }
 }

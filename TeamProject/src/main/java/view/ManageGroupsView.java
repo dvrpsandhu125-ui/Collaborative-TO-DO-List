@@ -34,6 +34,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
         JButton backButton = new JButton("\u2190 Back");
         JButton createButton = new JButton("+ Create a group");
         JButton saveButton = new JButton("Save Changes");
+        JButton undoButton = new JButton("Undo");
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(backButton);
@@ -59,6 +60,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
                 }
             }
         });
+        undoButton.addActionListener(evt -> {viewModel.undo();});
     }
 
     @Override

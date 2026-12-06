@@ -35,6 +35,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     private final JButton backButton = new JButton("Back");
     private final JButton saveChangesButton = new JButton("Save Changes");
     private final JButton cancelButton = new JButton("Cancel");
+    private final JButton undoButton = new JButton("Undo");
 
     public EditProfileView(EditProfileViewModel editProfileViewModel) {
         this.editProfileViewModel = editProfileViewModel;
@@ -47,6 +48,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final JPanel buttons = new JPanel();
         buttons.add(saveChangesButton);
         buttons.add(cancelButton);
+        buttons.add(undoButton);
 
         final JPanel topBar = new JPanel(new FlowLayout(FlowLayout.LEFT));
         topBar.add(backButton);

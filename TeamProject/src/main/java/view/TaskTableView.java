@@ -184,7 +184,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         state.setAssignedMembers(
                 new ArrayList<>(task.getAssignedMembers())
         );
-
+        editTaskViewModel.clearHistory();
         editTaskViewModel.setState(state);
         editTaskViewModel.notifyStateChanged();}
 }

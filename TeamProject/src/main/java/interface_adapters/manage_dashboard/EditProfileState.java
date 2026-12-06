@@ -76,6 +76,13 @@ public class EditProfileState {
         return colorError;
     }
 
+    public EditProfileMemento createMemento() {
+        return new EditProfileMemento(this);
+    }
 
+    public void restoreMemento(EditProfileMemento memento) {
+        this.username = memento.getUsername();
+        this.color = memento.getColor();
+    }
 
 }

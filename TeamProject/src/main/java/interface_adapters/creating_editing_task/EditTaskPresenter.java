@@ -34,6 +34,7 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
         taskTableState.updateTask(newTask);
         taskViewModel.notifyStateChanged();
 
+        editTaskViewModel.clearHistory();
         editTaskViewModel.setState(new EditTaskState());
         editTaskViewModel.notifyStateChanged();
 

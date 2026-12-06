@@ -1,10 +1,9 @@
 package view;
 
 import entity.User;
-import interface_adapters.creating_editing_task.CreateTaskController;
-import interface_adapters.creating_editing_task.CreateTaskState;
-import interface_adapters.creating_editing_task.CreateTaskViewModel;
-import interface_adapters.creating_editing_task.CreateTaskViewModelListener;
+import interface_adapters.creating_editing_task.*;
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -17,6 +16,7 @@ import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class CreateTaskView extends JPanel implements ActionListener, CreateTaskViewModelListener {
 
@@ -38,7 +38,8 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                     "In Progress",
                     "Completed"
             });
-    private final JTextField deadlineField = new JTextField(20);
+    private final LocalDateModel deadlineModel = new LocalDateModel();
+    private final JDatePicker deadlinePicker = new JDatePicker(deadlineModel);
     private final JTextField locationField = new JTextField(20);
     private final JList<User> assignedMembersList = new JList<>();
     private final JLabel errorLabel = new JLabel();
@@ -68,7 +69,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         this.add(statusBox);
 
         add(new JLabel("Deadline (YYYY-MM-DD)"));
-        add(deadlineField);
+        add(deadlinePicker);
 
         add(new JLabel("Location"));
         add(locationField);
@@ -80,7 +81,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
         nameField.setBackground(FIELD_COLOR);
         descriptionField.setBackground(FIELD_COLOR);
-        deadlineField.setBackground(FIELD_COLOR);
+        deadlinePicker.setBackground(FIELD_COLOR);
         locationField.setBackground(FIELD_COLOR);
         statusBox.setBackground(FIELD_COLOR);
         assignedMembersList.setBackground(FIELD_COLOR);
@@ -108,16 +109,6 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
                     final CreateTaskState currentState =
                             createTaskViewModel.getState();
-                    try {
-                        if (deadlineField.getText().isEmpty()) {
-                            currentState.setDeadline(null);
-                        } else {
-                            currentState.setDeadline(LocalDate.parse(deadlineField.getText()));
-                        }
-                    } catch (DateTimeParseException e) {
-                        errorLabel.setText("Invalid date. Use YYYY-MM-DD.");
-                        return;
-                    }
 
                     createTaskController.execute(
                             currentState.getGroupId(),
@@ -131,7 +122,14 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                 }
             }
         });
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(
+                new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent evt) {
+                        //need to switch to TasktableView here
+                    }
+                }
+        );
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -178,6 +176,21 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
             @Override
             public void changedUpdate(DocumentEvent e) {
                 documentListenerHelper();
+            }
+        });
+
+        deadlineModel.addChangeListener(evt -> {
+
+            final CreateTaskState currentState =
+                    createTaskViewModel.getState();
+
+            LocalDate newDeadline = deadlineModel.getValue();
+
+            if (!Objects.equals(currentState.getDeadline(), newDeadline)) {
+
+                currentState.setDeadline(newDeadline);
+
+                createTaskViewModel.setState(currentState);
             }
         });
 
@@ -263,11 +276,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         nameField.setText( state.getTaskName());
         descriptionField.setText( state.getDescription());
         statusBox.setSelectedItem(state.getStatus());
-        if (state.getDeadline() != null) {
-            deadlineField.setText(state.getDeadline().toString());
-        } else {
-            deadlineField.setText(null);
-        }
+        deadlineModel.setValue(state.getDeadline());
         locationField.setText( state.getLocation());
         assignedMembersList.setListData( state.getAssignedMembers().toArray(new User[0]));
     }
