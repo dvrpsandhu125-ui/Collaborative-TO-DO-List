@@ -1,9 +1,8 @@
-package creating_editing_task.creating_task;
+package use_case.creating_task;
 
 import data_access.InMemoryTaskDataAccessObject;
 import entity.Task;
 import org.junit.jupiter.api.Test;
-import use_case.create_editing_task.creating_task.*;
 import use_case.create_editing_task.editing_task.EditTaskInputData;
 import use_case.create_editing_task.editing_task.EditTaskInteractor;
 import use_case.create_editing_task.editing_task.EditTaskOutputBoundary;

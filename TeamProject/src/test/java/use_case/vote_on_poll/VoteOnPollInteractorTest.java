@@ -6,11 +6,11 @@ import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.Task;
 import entity.User;
+import entity.UserFactory;
 import interface_adapters.presenters.VoteOnPollPresenter;
 import interface_adapters.view_models.PollViewModel;
 
 import java.time.LocalDateTime;
-import java.util.Arrays;
 
 public class VoteOnPollInteractorTest extends TestCase{
     private InMemoryPollDataAccessObject dataAccess;
@@ -31,8 +31,9 @@ public class VoteOnPollInteractorTest extends TestCase{
 
         interactor = new VoteOnPollInteractor(dataAccess, presenter);
 
-        creator = new User("creator", "password");
-        voter = new User("voter", "password");
+        UserFactory userFactory = new UserFactory();
+        creator = userFactory.create("creator", "password", "blue");
+        voter = userFactory.create("voter", "password", "red");
 
         Task task = new Task(1, "group1", "Project Meeting", "Discuss progress");
         poll = new AvailabilityPoll(1, "Meeting Poll", task, creator);
@@ -51,7 +52,8 @@ public class VoteOnPollInteractorTest extends TestCase{
         interactor.vote(inputData);
 
         assertEquals(1, poll.getVoteCount(option1));
-        assertEquals("Vote submitted successfully!", poll == null ? null : "Vote submitted successfully!");
+        assertNotNull(dataAccess.get(1));
+        assertEquals(1, dataAccess.get(1).getVoteCount(option1));
     }
 
     public void testChangeVote() {
