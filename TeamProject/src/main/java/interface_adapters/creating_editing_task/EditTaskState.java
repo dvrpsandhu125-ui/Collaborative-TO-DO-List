@@ -15,7 +15,8 @@ public class EditTaskState {
     private String status = "";
     private LocalDate deadline = null;
     private String location = "";
-    private List<User> assignedMembers = new ArrayList<>();
+    private List<String> availableMembers = new ArrayList<>();
+    private List<String> assignedMembers = new ArrayList<>();
     private String error;
 
     public String getGroupId() { return groupId; }
@@ -25,7 +26,7 @@ public class EditTaskState {
     public String getStatus() {return status;}
     public LocalDate getDeadline() {return deadline;}
     public String getLocation() {return location;}
-    public List<User> getAssignedMembers() {return assignedMembers;}
+    public List<String> getAssignedMembers() {return assignedMembers;}
     public String getError() {return error;}
 
     public void setGroupId(String groupId) { this.groupId = groupId; }
@@ -36,7 +37,7 @@ public class EditTaskState {
     public void setDeadline(LocalDate deadline) {this.deadline = deadline;}
     public void setLocation(String location) {this.location = location;}
 
-    public void setAssignedMembers(List<User> assignedMembers) {
+    public void setAssignedMembers(List<String> assignedMembers) {
         this.assignedMembers = assignedMembers;
     }
 
@@ -55,5 +56,13 @@ public class EditTaskState {
         this.deadline = memento.getDeadline();
         this.location = memento.getLocation();
         this.assignedMembers = memento.getAssignedMembers();
+    }
+
+    public List<String> getAvailableMembers() {
+        return availableMembers;
+    }
+
+    public void setAvailableMembers(List<String> availableMembers) {
+        this.availableMembers = availableMembers;
     }
 }

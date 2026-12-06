@@ -45,7 +45,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
     private final LocalDateModel deadlineModel = new LocalDateModel();
     private final JDatePicker deadlinePicker = new JDatePicker(deadlineModel);
     private final JTextField locationField = new JTextField(20);
-    private final JList<User> assignedMembersList = new JList<>();
+    private final JList<String> assignedMembersList = new JList<>();
     private final JLabel errorLabel = new JLabel();
 
     private final JButton editButton = new JButton("Edit Task");
@@ -296,7 +296,9 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
                     @Override
                     public void valueChanged(ListSelectionEvent evt) {
-                        updateState();
+
+                        if (!evt.getValueIsAdjusting()){
+                            updateState();}
                     }
                 });
 
@@ -323,7 +325,18 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         statusBox.setSelectedItem(state.getStatus());
         deadlineModel.setValue(state.getDeadline());
         locationField.setText( state.getLocation());
-        assignedMembersList.setListData( state.getAssignedMembers().toArray(new User[0]));
+        assignedMembersList.setListData(
+                state.getAvailableMembers().toArray(new String[0])
+        );
+
+        for (int i = 0; i < state.getAvailableMembers().size(); i++) {
+
+            String member = state.getAvailableMembers().get(i);
+
+            if (state.getAssignedMembers().contains(member)) {
+                assignedMembersList.addSelectionInterval(i, i);
+            }
+        }
     }
 
     public void setEditTaskController(EditTaskController editTaskController) {

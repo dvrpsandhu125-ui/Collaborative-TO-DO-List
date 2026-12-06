@@ -13,10 +13,10 @@ public class Task implements Deletable, Restorable {
     private final String location;
     private final LocalDate deadline;
     private LocalDateTime scheduledDateTime;
-    private final List<User> assignedMembers;
+    private List<String> assignedMembers;
     private boolean is_deleted;
 
-    public Task(String groupId, int id, String name, String description, String status, LocalDate deadline, String location, List<User> assignedMembers){
+    public Task(String groupId, int id, String name, String description, String status, LocalDate deadline, String location, List<String> assignedMembers){
         this.groupId = groupId;
         this.task_id = id;
         this.task_name = name;
@@ -70,7 +70,7 @@ public class Task implements Deletable, Restorable {
 
     public LocalDate getDeadline() { return deadline;}
 
-    public List<User> getAssignedMembers() { return assignedMembers;}
+    public List<String> getAssignedMembers() { return assignedMembers;}
 
     public String getGroupId() { return groupId; }
 }

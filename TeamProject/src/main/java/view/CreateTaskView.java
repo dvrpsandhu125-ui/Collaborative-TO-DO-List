@@ -41,7 +41,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
     private final LocalDateModel deadlineModel = new LocalDateModel();
     private final JDatePicker deadlinePicker = new JDatePicker(deadlineModel);
     private final JTextField locationField = new JTextField(20);
-    private final JList<User> assignedMembersList = new JList<>();
+    private final JList<String> assignedMembersList = new JList<>();
     private final JLabel errorLabel = new JLabel();
 
     private final JButton createButton = new JButton("Create Task");
@@ -130,6 +130,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                     }
                 }
         );
+
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -237,25 +238,24 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         assignedMembersList.addListSelectionListener(
                 new ListSelectionListener() {
 
-                    private void updateState() {
+                    @Override
+                    public void valueChanged(ListSelectionEvent evt) {
+
+                        if (evt.getValueIsAdjusting()) {
+                            return;
+                        }
+
                         final CreateTaskState state =
                                 createTaskViewModel.getState();
 
-                        if(assignedMembersList.isSelectionEmpty()){
-                            state.setAssignedMembers(new ArrayList<>());
-                        }else{
-                            state.setAssignedMembers(
+                        state.setAssignedMembers(
                                 assignedMembersList.getSelectedValuesList()
-                        );}
+                        );
 
                         createTaskViewModel.setState(state);
                     }
-
-                    @Override
-                    public void valueChanged(ListSelectionEvent evt) {
-                            updateState();
-                    }
-                });
+                }
+        );
 
         add(buttons);
     }
@@ -278,7 +278,19 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         statusBox.setSelectedItem(state.getStatus());
         deadlineModel.setValue(state.getDeadline());
         locationField.setText( state.getLocation());
-        assignedMembersList.setListData( state.getAssignedMembers().toArray(new User[0]));
+        assignedMembersList.setListData(
+                state.getAvailableMembers().toArray(new String[0])
+        );
+
+        for (int i = 0; i < state.getAvailableMembers().size(); i++) {
+
+            String member = state.getAvailableMembers().get(i);
+
+            if (state.getAssignedMembers().contains(member)) {
+                assignedMembersList.addSelectionInterval(i, i);
+            }
+        }
+
     }
 
     public void setCreateTaskController(CreateTaskController createTaskController) {

@@ -13,7 +13,7 @@ public class EditTaskOutputData {
     private final String task_status;
     private final String location;
     private final LocalDate deadline;
-    private final List<User> assignedMembers;
+    private final List<String> assignedMembers;
 
     public EditTaskOutputData(
             int id,
@@ -23,7 +23,7 @@ public class EditTaskOutputData {
             String task_status,
             String location,
             LocalDate deadline,
-            List<User> assignedMembers){
+            List<String> assignedMembers){
 
         this.task_id = id;
         this.group_id = group_id;
@@ -64,7 +64,7 @@ public class EditTaskOutputData {
         return deadline;
     }
 
-    public List<User> getAssignedMembers() {
+    public List<String> getAssignedMembers() {
         return assignedMembers;
     }
 }

@@ -14,7 +14,7 @@ public class EditTaskMemento {
     private final String status;
     private final LocalDate deadline;
     private final String location;
-    private final List<User> assignedMembers;
+    private final List<String> assignedMembers;
 
     public EditTaskMemento(EditTaskState state) {
         this.taskName = state.getTaskName();
@@ -47,7 +47,7 @@ public class EditTaskMemento {
         return location;
     }
 
-    public List<User> getAssignedMembers() {
+    public List<String> getAssignedMembers() {
         return new ArrayList<>(assignedMembers);
     }
 }
