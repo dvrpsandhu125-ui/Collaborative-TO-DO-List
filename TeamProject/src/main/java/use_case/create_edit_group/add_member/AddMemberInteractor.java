@@ -1,8 +1,8 @@
 package use_case.create_edit_group.add_member;
 
-import data_access.GroupDataAccessInterface;
-import data_access.UserLookupInterface;
+import use_case.create_edit_group.GroupDataAccessInterface;
 import entity.Group;
+import use_case.create_edit_group.UserLookupInterface;
 
 public class AddMemberInteractor implements AddMemberInputBoundary {
     private final GroupDataAccessInterface groupDataAccess;

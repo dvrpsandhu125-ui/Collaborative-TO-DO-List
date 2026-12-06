@@ -1,7 +1,7 @@
 package use_case.create_edit_group.edit_group_name;
 
-import data_access.GroupDataAccessInterface;
 import entity.Group;
+import use_case.create_edit_group.GroupDataAccessInterface;
 
 public class EditGroupNameInteractor implements EditGroupNameInputBoundary {
     private final GroupDataAccessInterface groupDataAccess;

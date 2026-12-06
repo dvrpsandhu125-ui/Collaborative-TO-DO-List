@@ -16,11 +16,12 @@ public class EditColorController {
     /**
      * Executes the Edit Color Use Case.
      *
+     * @param userId the user ID whose color to change
      * @param username the user whose color to change
      * @param color the user's new color
      */
-    public void execute(String username, String password, String color) {
-        final EditColorInputData editColorInputData = new EditColorInputData(username, password, color);
+    public void execute(String userId, String color) {
+        final EditColorInputData editColorInputData = new EditColorInputData(userId, color);
 
         editColorUseCaseInteractor.execute(editColorInputData);
 

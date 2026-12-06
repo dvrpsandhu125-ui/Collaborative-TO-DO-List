@@ -1,0 +1,39 @@
+package use_case.manage_dashboard.switch_groups;
+
+import data_access.InMemoryGroupDataAccessObject;
+import entity.Group;
+import entity.GroupFactory;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class switchGroupsInteractorTest {
+    @Test
+    void successTest() {
+        GroupFactory groupFactory = new GroupFactory();
+        Group group = groupFactory.create("TestGroup", "g");
+
+        InMemoryGroupDataAccessObject switchRepository = new InMemoryGroupDataAccessObject();
+        switchRepository.save(group);
+
+        SwitchGroupsInputData inputData = new SwitchGroupsInputData("g");
+
+        Group groupSelected = switchRepository.getGroup("g");
+
+        SwitchGroupsOutputBoundary successPresenter = new SwitchGroupsOutputBoundary() {
+
+            @Override
+            public void prepareSuccessView(SwitchGroupsOutputData outputData) {
+                assertEquals(123, outputData.getGroupId());
+                assertEquals("TestGroup", outputData.getGroupName());
+              //  assertEquals(123, groupSelected.getGroupId());
+              //  assertEquals("TestGroup", groupSelected.getGroupName());
+
+            }
+
+        };
+
+        SwitchGroupsInputBoundary interactor = new SwitchGroupsInteractor(switchRepository, successPresenter);
+        interactor.execute(inputData);
+    }
+}

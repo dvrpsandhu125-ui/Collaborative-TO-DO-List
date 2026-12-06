@@ -11,11 +11,11 @@ public interface EditColorUserDataAccessInterface {
     /**
      * Returns the user with the given username, or null if none exists.
      *
-     * @param username the username to look up
+     * @param userId the user ID to look up
      * @return the matching user, or null
      */
 
-    User get(String username);
+    User get(String userId);
 
     /**
      * Updates the system to record this user's color.

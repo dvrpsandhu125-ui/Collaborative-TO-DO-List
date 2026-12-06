@@ -2,10 +2,11 @@ package interface_adapters.manage_dashboard;
 
 public class EditProfileState {
 
+    private String userId = "";
     private String username = "";
-    private String password = "";
     private String color = "";
 
+    private String userIdError = "";
     private String usernameError = "";
     private String passwordError = "";
     private String colorError = "";
@@ -14,33 +15,29 @@ public class EditProfileState {
     private String draftColor = "";
 
     public EditProfileState(EditProfileState copy) {
+        userId = copy.userId;
         username = copy.username;
-        password = copy.password;
         color = copy.color;
 
+        userIdError = copy.userIdError;
         usernameError = copy.usernameError;
-        passwordError = copy.passwordError;
         colorError = copy.colorError;
     }
 
     public EditProfileState() {}
 
 
-    // Name, Password, Color
+    // UserId, Name, Password, Color
+    public void setUserId(String userId) { this.userId = userId; }
+
+    public String getUserId() { return userId; }
+
     public void setName(String name) {
         this.username = name;
     }
 
     public String getName() {
         return username;
-    }
-
-    public void setPassword (String password) {
-        this.password = password;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     public void setColor(String color) {
@@ -53,6 +50,10 @@ public class EditProfileState {
 
 
     // Error messages
+    public void setUserIdError(String userIdError) { this.userIdError = userIdError; }
+
+    public String getUserIdError() { return userIdError; }
+
     public void setNameError(String nameError) {
         this.usernameError = nameError;
     }
