@@ -1,7 +1,7 @@
 package org.example;
 
 import interface_adapters.ViewManagerModel;
-import interface_adapters.view_models.PollViewModel;
+import interface_adapters.trash.TrashViewModel;
 import view.ViewManager;
 
 import javax.swing.JFrame;
@@ -24,8 +24,9 @@ public class App {
             new ViewManager(views, cardLayout, viewManagerModel);
 
             PollSetup.addViews(views, viewManagerModel);
+            TrashSetup.addViews(views, viewManagerModel);
 
-            viewManagerModel.setState(PollViewModel.VIEW_NAME);
+            viewManagerModel.setState(TrashViewModel.VIEW_NAME);
             viewManagerModel.notifyViewChanged();
 
             frame.add(views);
