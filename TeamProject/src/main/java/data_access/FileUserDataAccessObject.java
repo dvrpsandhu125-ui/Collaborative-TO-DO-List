@@ -18,22 +18,22 @@ import java.util.Map;
 /**
  * DAO for user data implemented using a File to persist the data.
  */
-public class FileUserDataAccessObject implements UserLookupInterface,
+public class FileUserDataAccessObject implements
         SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
         LogoutUserDataAccessInterface,
-        EditNameUserDataAccessInterface,
+        EditColorUserDataAccessInterface,
         EditPasswordUserDataAccessInterface,
-        EditColorUserDataAccessInterface{
+        EditNameUserDataAccessInterface{
 
-    private static final String HEADER = "username,password,color";
+    private static final String HEADER = "userId,username,password,color";
 
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
     private final Map<String, User> accounts = new HashMap<>();
 
-    private String currentUsername;
+    private String currentUserId;
 
     /**
      * Construct this DAO for saving to and reading from a local file.
@@ -44,9 +44,10 @@ public class FileUserDataAccessObject implements UserLookupInterface,
     public FileUserDataAccessObject(String csvPath, UserFactory userFactory) {
 
         csvFile = new File(csvPath);
-        headers.put("username", 0);
-        headers.put("password", 1);
-        headers.put("color", 2);
+        headers.put("userId", 0);
+        headers.put("username", 1);
+        headers.put("password", 2);
+        headers.put("color", 3);
 
         if (csvFile.length() == 0) {
             save();
@@ -63,11 +64,12 @@ public class FileUserDataAccessObject implements UserLookupInterface,
                 String row;
                 while ((row = reader.readLine()) != null) {
                     final String[] col = row.split(",");
+                    final String userId = String.valueOf(col[headers.get("userId")]);
                     final String username = String.valueOf(col[headers.get("username")]);
                     final String password = String.valueOf(col[headers.get("password")]);
                     final String color = String.valueOf(col[headers.get("color")]);
-                    final User user = userFactory.create(username, password,color);
-                    accounts.put(username, user);
+                    final User user = userFactory.create(userId, username, password, color);
+                    accounts.put(userId, user);
                 }
             }
             catch (IOException ex) {
@@ -84,8 +86,8 @@ public class FileUserDataAccessObject implements UserLookupInterface,
             writer.newLine();
 
             for (User user : accounts.values()) {
-                final String line = String.format("%s,%s,%s",
-                        user.getName(), user.getPassword(), user.getColor());
+                final String line = String.format("%s,%s,%s,%s",
+                        user.getUserId(), user.getName(), user.getPassword(), user.getColor());
                 writer.write(line);
                 writer.newLine();
             }
@@ -100,23 +102,51 @@ public class FileUserDataAccessObject implements UserLookupInterface,
 
     @Override
     public void save(User user) {
-        accounts.put(user.getName(), user);
+        accounts.put(user.getUserId(), user);
         this.save();
     }
 
     @Override
-    public User get(String username) {
-        return accounts.get(username);
+    public User getByUsername(String username) {
+        for (User user: accounts.values()) {
+            if (user.getName().equals(username)) {
+                return user;
+            }
+        }
+        return null;
     }
 
     @Override
-    public void setCurrentUsername(String name) {
-        currentUsername = name;
+    public String getCurrentUserId() {
+        return currentUserId;
     }
 
     @Override
-    public String getCurrentUsername() {
-        return currentUsername;
+    public void setCurrentUserId(String userId) {
+        this.currentUserId = userId;
+    }
+
+    @Override
+    public User get(String userId) {
+        return accounts.get(userId);
+    }
+
+    @Override
+    public void updatePassword(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public void update(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public void updateColor(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
     }
 
     @Override
@@ -138,23 +168,6 @@ public class FileUserDataAccessObject implements UserLookupInterface,
 
     @Override
     public void updateUsername(String oldUsername, User user){
-        accounts.remove(oldUsername);
-        accounts.put(user.getName(), user);
-
-        if (oldUsername.equals(currentUsername)) {
-            currentUsername = user.getName();
-        }
-        save();
-    }
-
-    @Override
-    public void updatePassword(User user){
-        accounts.put(user.getName(), user);
-        save();
-    }
-
-    @Override
-    public void updateColor(User user){
         accounts.put(user.getName(), user);
         save();
     }

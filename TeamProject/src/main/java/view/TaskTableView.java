@@ -154,6 +154,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     private JPanel createTaskRow(Task task) {
 
         JPanel row = new JPanel(new GridLayout(1, 7, 6, 0));
+        row.setPreferredSize(new Dimension(0, 40));
+        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
         row.add(new JLabel(task.getTask_name()));
         row.add(new JLabel(task.getTask_description()));
@@ -186,6 +188,13 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         state.setGroupId(
                 taskTableViewModel.getState().getGroupId());
 
+
+        state.setAvailableMembers(
+                new ArrayList<>(
+                        taskTableViewModel.getState().getAvailableMembers()
+                )
+        );
+
         createTaskViewModel.setState(state);
         createTaskViewModel.notifyStateChanged();
         onCreateTask.run();
@@ -201,10 +210,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         state.setStatus(task.getTask_status());
         state.setDeadline(task.getDeadline());
         state.setLocation(task.getLocation());
-        state.setAssignedMembers(
-                new ArrayList<>(task.getAssignedMembers())
+        state.setAvailableMembers(
+                new ArrayList<>(
+                        taskTableViewModel.getState().getAvailableMembers()
+                )
         );
-
+        editTaskViewModel.clearHistory();
         editTaskViewModel.setState(state);
         editTaskViewModel.notifyStateChanged();
         onEditTask.run();

@@ -9,10 +9,10 @@ public interface EditNameUserDataAccessInterface {
     /**
      * Returns the user with the given username, or null if none exists.
      *
-     * @param username the username to look up
+     * @param userId the username to look up
      * @return the matching user, or null
      */
-    User get(String username);
+    User get(String userId);
 
     /**
      * Checks if the user's requested new username already exists.
@@ -25,8 +25,7 @@ public interface EditNameUserDataAccessInterface {
     /**
      * Changes the user's old username to the new username.
      *
-     * @param oldUsername the old username that needs to be replaced.
      * @param user the user whose username is updated.
      */
-    void updateUsername(String oldUsername, User user);
+    void update(User user);
 }

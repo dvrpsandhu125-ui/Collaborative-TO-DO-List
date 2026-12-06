@@ -5,6 +5,7 @@ package entity;
  */
 public class User {
 
+    private final String userId;
     private final String name;
     private final String password;
     private final String color;
@@ -12,11 +13,16 @@ public class User {
     /**
      * Creates a new user with the given non-empty name and non-empty password.
      *
+     * @param userId   the user ID
      * @param name     the username
      * @param password the password
-     * @throws IllegalArgumentException if the password or name are empty
+     * @param color    the color
+     * @throws IllegalArgumentException if the password, name, color are empty
      */
-    public User(String name, String password, String color) {
+    public User(String userId, String name, String password, String color) {
+        if ("".equals(userId)) {
+            throw new IllegalArgumentException("User ID cannot be empty");
+        }
         if ("".equals(name)) {
             throw new IllegalArgumentException("Username cannot be empty");
         }
@@ -26,10 +32,13 @@ public class User {
         if ("".equals(color)) {
             throw new IllegalArgumentException("Color cannot be empty");
         }
+        this.userId = userId;
         this.name = name;
         this.password = password;
         this.color = color;
     }
+
+    public String getUserId() { return userId; }
 
     public String getName() {
         return name;

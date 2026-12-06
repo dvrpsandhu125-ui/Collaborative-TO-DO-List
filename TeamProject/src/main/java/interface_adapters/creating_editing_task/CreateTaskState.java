@@ -14,7 +14,8 @@ public class CreateTaskState {
     private String status = "";
     private LocalDate deadline = null;
     private String location = "";
-    private List<User> assignedMembers = new ArrayList<>();
+    private List<String> availableMembers = new ArrayList<>();
+    private List<String> assignedMembers = new ArrayList<>();
     private String error;
 
     public String getGroupId() { return groupId; }
@@ -23,8 +24,9 @@ public class CreateTaskState {
     public String getStatus() {return status;}
     public LocalDate getDeadline() {return deadline;}
     public String getLocation() {return location;}
-    public List<User> getAssignedMembers() {return assignedMembers;}
+    public List<String> getAssignedMembers() {return assignedMembers;}
     public String getError() {return error;}
+    public List<String> getAvailableMembers() {return availableMembers;}
 
     public void setGroupId(String groupId) { this.groupId = groupId; }
     public void setTaskName(String taskName) {this.taskName = taskName;}
@@ -32,8 +34,9 @@ public class CreateTaskState {
     public void setStatus(String status) {this.status = status;}
     public void setDeadline(LocalDate deadline) {this.deadline = deadline;}
     public void setLocation(String location) {this.location = location;}
+    public void setAvailableMembers(List<String> availableMembers) {this.availableMembers = availableMembers;}
 
-    public void setAssignedMembers(List<User> assignedMembers) {
+    public void setAssignedMembers(List<String> assignedMembers) {
         this.assignedMembers = assignedMembers;
     }
 

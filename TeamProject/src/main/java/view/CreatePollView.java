@@ -1,9 +1,12 @@
 package view;
 
-import interface_adapters.view_models.PollViewModel;
 import interface_adapters.controllers.CreatePollController;
 import entity.Task;
 import entity.User;
+import interface_adapters.memento.MementoHistory;
+import interface_adapters.view_models.PollMemento;
+import interface_adapters.view_models.PollViewModel;
+
 import javax.swing.*;
 import java.awt.*;
 import java.time.LocalDateTime;
@@ -24,6 +27,7 @@ public class CreatePollView extends JPanel{
     private final List<LocalDateTime> options = new ArrayList<>();
 
     private final Runnable onPollCreated;
+    private final MementoHistory<PollMemento> history = new MementoHistory<>();
 
     public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel){
         this.controller= controller;
@@ -39,6 +43,16 @@ public class CreatePollView extends JPanel{
         dateTimeField = new JTextField();
         titleField = new JTextField();
         optionsModel = new DefaultListModel<>();
+
+        JButton undoButton = new JButton("Undo");
+
+        form.add(undoButton);
+
+        undoButton.addActionListener(e -> {
+            if (history.canUndo()) {
+                restoreMemento(history.undo());
+            }
+        });
 
         form.add(new JLabel("Poll Title"));
         form.add(titleField);
@@ -67,6 +81,8 @@ public class CreatePollView extends JPanel{
         try {
             LocalDateTime dateTime = LocalDateTime.parse(dateTimeField.getText());
 
+            history.save(createMemento());
+
             options.add(dateTime);
             optionsModel.addElement(dateTime.toString());
 
@@ -84,6 +100,11 @@ public class CreatePollView extends JPanel{
             viewModel.setMessage(null);
 
             controller.createPoll(titleField.getText(), task, creator, options);
+            history.clear();
+            onPollCreated.run();
+
+            JOptionPane.showMessageDialog(this, "Poll successfully created!");
+
 
             if (viewModel.isSuccess()) {
                 onPollCreated.run();
@@ -93,6 +114,21 @@ public class CreatePollView extends JPanel{
             }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private PollMemento createMemento() {
+        return new PollMemento(options);
+    }
+
+    private void restoreMemento(PollMemento memento) {
+        options.clear();
+        options.addAll(memento.getOptions());
+
+        optionsModel.clear();
+
+        for (LocalDateTime option : options) {
+            optionsModel.addElement(option.toString());
         }
     }
     private void removeOption() {
