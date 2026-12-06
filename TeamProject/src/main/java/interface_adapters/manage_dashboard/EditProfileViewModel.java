@@ -1,5 +1,7 @@
 package interface_adapters.manage_dashboard;
 
+import interface_adapters.memento.MementoHistory;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,6 +12,9 @@ public class EditProfileViewModel {
     public static final String VIEW_NAME = "editing profile";
 
     private EditProfileState state = new EditProfileState();
+
+
+    private final MementoHistory<EditProfileMemento> history = new MementoHistory<>();
 
     public EditProfileState getState() {
         return this.state;
@@ -44,6 +49,29 @@ public class EditProfileViewModel {
     public void notifyColorChangeUpdate() {
         for (EditProfileViewModelListener listener : listeners) {
             listener.colorChanged();
+        }
+    }
+
+    public void saveHistory() {
+        history.save(state.createMemento());
+    }
+
+    public void undo() {
+        if (history.canUndo()) {
+            EditProfileMemento memento = history.undo();
+
+            state.restoreMemento(memento);
+            notifyUndoStateChanged();
+        }
+    }
+
+    public void clearHistory() {
+        history.clear();
+    }
+
+    public void notifyUndoStateChanged() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.undoStateChanged();
         }
     }
 }
