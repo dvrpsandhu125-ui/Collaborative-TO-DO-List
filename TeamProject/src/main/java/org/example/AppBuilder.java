@@ -137,8 +137,15 @@ public class AppBuilder {
     private final InMemoryPollDataAccessObject pollDataAccessObject =
             new InMemoryPollDataAccessObject();
 
-    private final LoginPresenter loginPresenter = new LoginPresenter(viewManagerModel,
-            loggedInViewModel, loginViewModel, editProfileViewModel, userDataAccessObject);
+    private final LoginPresenter loginPresenter = new LoginPresenter(
+            viewManagerModel,
+            loggedInViewModel,
+            loginViewModel,
+            editProfileViewModel,
+            userDataAccessObject,
+            dashboardViewModel,
+            groupDataAccessObject
+    );
     private final LoginInteractor loginInteractor = new LoginInteractor(userDataAccessObject, loginPresenter);
     private final LoginController loginController = new LoginController(loginInteractor);
 

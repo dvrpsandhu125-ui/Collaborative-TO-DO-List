@@ -5,11 +5,16 @@ import interface_adapters.logged_in.LoggedInState;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.manage_dashboard.DashboardViewModel;
 import interface_adapters.manage_dashboard.EditProfileViewModel;
+import interface_adapters.manage_dashboard.DashboardViewModel;
+import interface_adapters.manage_dashboard.DashboardState;
 import data_access.FileUserDataAccessObject;
+import data_access.GroupDataAccessInterface;
 import use_case.login.LoginOutputBoundary;
 import use_case.login.LoginOutputData;
 
 import entity.User;
+
+import java.util.Map;
 
 /**
  * The Presenter for the Login Use Case.
@@ -21,17 +26,23 @@ public class LoginPresenter implements LoginOutputBoundary {
     private final ViewManagerModel viewManagerModel;
     private final EditProfileViewModel editProfileViewModel;
     private final FileUserDataAccessObject userDataAccessObject;
+    private final DashboardViewModel dashboardViewModel;
+    private final GroupDataAccessInterface groupDataAccessObject;
 
     public LoginPresenter(ViewManagerModel viewManagerModel,
                           LoggedInViewModel loggedInViewModel,
                           LoginViewModel loginViewModel,
                           EditProfileViewModel editProfileViewModel,
-                          FileUserDataAccessObject userDataAccessObject) {
+                          FileUserDataAccessObject userDataAccessObject,
+                          DashboardViewModel dashboardViewModel,
+                          GroupDataAccessInterface groupDataAccessObject) {
         this.viewManagerModel = viewManagerModel;
         this.loggedInViewModel = loggedInViewModel;
         this.loginViewModel = loginViewModel;
         this.editProfileViewModel= editProfileViewModel;
         this.userDataAccessObject= userDataAccessObject;
+        this.dashboardViewModel= dashboardViewModel;
+        this.groupDataAccessObject= groupDataAccessObject;
     }
 
     @Override
@@ -39,6 +50,14 @@ public class LoginPresenter implements LoginOutputBoundary {
         // On success, update the loggedInViewModel's state
         final LoggedInState loggedInState = loggedInViewModel.getState();
         loggedInState.setUsername(response.getUsername());
+        DashboardState dashboardState = dashboardViewModel.getState();
+        dashboardState.setUsername(response.getUsername());
+
+        Map<String, String> userGroups =
+                groupDataAccessObject.getGroupsForUser(response.getUsername());
+
+        dashboardState.setGroups(userGroups);
+        dashboardViewModel.notifyStateChanged();
         final User user = userDataAccessObject.get(response.getUsername());
         editProfileViewModel.getState().setName(user.getName());
         editProfileViewModel.getState().setColor(user.getColor());
