@@ -1,12 +1,12 @@
-package manage_dashboard.edit_color;
+package use_case.manage_dashboard.edit_color;
 
+import data_access.InMemoryUserDataAccessObject;
 import entity.User;
 import entity.UserFactory;
-import data_access.InMemoryUserDataAccessObject;
 import org.junit.jupiter.api.Test;
-import use_case.manage_dashboard.edit_color.*;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 
 class EditColorInteractorTest {
 
