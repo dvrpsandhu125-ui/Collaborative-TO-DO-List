@@ -16,7 +16,8 @@ import java.util.Map;
  * In-memory implementation of the DAO for storing user data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterface,
+public class InMemoryUserDataAccessObject implements
+        SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
         LogoutUserDataAccessInterface,
@@ -26,31 +27,38 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
 
     private final Map<String, User> users = new HashMap<>();
 
-    private String currentUsername;
+    private String currentUserId;
 
-    @Override
-    public boolean existsByName(String identifier) {
-        return users.containsKey(identifier);
-    }
 
     @Override
     public void save(User user) {
-        users.put(user.getName(), user);
+        users.put(user.getUserId(), user);
     }
 
     @Override
-    public User get(String username) {
-        return users.get(username);
+    public User get(String userId) {
+        return users.get(userId);
     }
 
     @Override
-    public void setCurrentUsername(String name) {
+    public User getByUsername(String username) {
+        for (User user: users.values()) {
+            if (user.getName().equals(username)) {
+                return user;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void setCurrentUserId(String userId) {
+        this.currentUserId = userId;
 
     }
 
     @Override
-    public String getCurrentUsername() {
-        return "";
+    public String getCurrentUserId() {
+        return currentUserId;
     }
 
     /*
@@ -74,27 +82,32 @@ public class InMemoryUserDataAccessObject implements SignupUserDataAccessInterfa
 
     @Override
     public void updateColor(User user) {
-        users.put(user.getName(), user);
+        users.put(user.getColor(), user);
     }
 
     @Override
     public void updatePassword(User user) {
-        users.put(user.getName(), user);
+        users.put(user.getUserId(), user);
     }
 
-    @Override
-    public boolean usernameTaken(String username){
-        return users.containsKey(username);
-    }
 
     @Override
-    public void updateUsername(String oldUsername, User user) {
-        users.remove(oldUsername);
-        users.put(user.getName(), user);
+    public void update(User user) {
+        users.put(user.getUserId(), user);
     }
 
     @Override
     public void changePassword(User user) {
+        users.put(user.getUserId(), user);
+    }
 
+    @Override
+    public boolean existsByName(String identifier) {
+        return getByUsername(identifier) != null;
+    }
+
+    @Override
+    public boolean usernameTaken(String username){
+        return existsByName(username);
     }
 }

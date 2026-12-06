@@ -13,11 +13,11 @@ class EditColorInteractorTest {
     @Test
     void successTest() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFF4E9");
 
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditColorInputData inputData = new EditColorInputData("Veronica", "123456","#FFD4E9");
+        EditColorInputData inputData = new EditColorInputData("u1","#FFD4E9");
 
         userRepository.updateColor(user);
 
@@ -25,7 +25,7 @@ class EditColorInteractorTest {
             @Override
             public void prepareSuccessView(EditColorOutputData outputData) {
                 assertEquals("#FFD4E9", outputData.getColor());
-                assertEquals("#FFD4E9", userRepository.get("Veronica").getColor());
+                assertEquals("#FFD4E9", userRepository.get("u1").getColor());
             }
 
             @Override
@@ -41,12 +41,12 @@ class EditColorInteractorTest {
     @Test
     void colorEmpty() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFF4E9");
 
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updateColor(user);
 
-        EditColorInputData inputData = new EditColorInputData("Veronica", "123456","");
+        EditColorInputData inputData = new EditColorInputData("u1","");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditColorOutputBoundary failurePresenter = new EditColorOutputBoundary() {
@@ -65,26 +65,26 @@ class EditColorInteractorTest {
         EditColorInputBoundary interactor = new EditColorInteractor(userRepository, failurePresenter, userFactory);
         interactor.execute(inputData);
 
-        assertEquals("#FFF4E9", userRepository.get("Veronica").getColor());
+        assertEquals("#FFF4E9", userRepository.get("u1").getColor());
 
     }
 
     @Test
     void sameColor() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFD4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFD4E9");
 
         EditColorUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
         userRepository.updateColor(user);
 
-        EditColorInputData inputData = new EditColorInputData("Veronica","123456","#FFD4E9");
+        EditColorInputData inputData = new EditColorInputData("u1","#FFD4E9");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditColorOutputBoundary successPresenter = new EditColorOutputBoundary() {
             @Override
             public void prepareSuccessView(EditColorOutputData outputData) {
                 assertEquals("#FFD4E9", outputData.getColor());
-                assertEquals("#FFD4E9", userRepository.get("Veronica").getColor());
+                assertEquals("#FFD4E9", userRepository.get("u1").getColor());
             }
 
             @Override
