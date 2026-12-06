@@ -14,6 +14,10 @@ import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.awt.Color;
+import java.util.Objects;
+
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
 
 public class EditTaskView extends JPanel implements ActionListener, EditTaskViewModelListener {
@@ -23,6 +27,8 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     private static final Color BUTTON_COLOR =
             new Color(169, 190, 211);
+
+    private boolean updatingFields = false;
 
     private final String viewName = "edit task";
     private final EditTaskViewModel editTaskViewModel;
@@ -36,13 +42,15 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
                     "In Progress",
                     "Completed"
             });
-    private final JTextField deadlineField = new JTextField(20);
+    private final LocalDateModel deadlineModel = new LocalDateModel();
+    private final JDatePicker deadlinePicker = new JDatePicker(deadlineModel);
     private final JTextField locationField = new JTextField(20);
-    private final JList<User> assignedMembersList = new JList<>();
+    private final JList<String> assignedMembersList = new JList<>();
     private final JLabel errorLabel = new JLabel();
 
     private final JButton editButton = new JButton("Edit Task");
     private final JButton cancelButton = new JButton("Cancel");
+    private final JButton undoButton = new JButton("Undo");
 
     public EditTaskView(EditTaskViewModel editTaskViewModel) {
 
@@ -65,8 +73,8 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         this.add(new JLabel("Status"));
         this.add(statusBox);
 
-        add(new JLabel("Deadline (YYYY-MM-DD)"));
-        add(deadlineField);
+        add(new JLabel("Deadline"));
+        add(deadlinePicker);
 
         add(new JLabel("Location"));
         add(locationField);
@@ -78,7 +86,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
         nameField.setBackground(FIELD_COLOR);
         descriptionField.setBackground(FIELD_COLOR);
-        deadlineField.setBackground(FIELD_COLOR);
+        deadlinePicker.setBackground(FIELD_COLOR);
         locationField.setBackground(FIELD_COLOR);
         statusBox.setBackground(FIELD_COLOR);
         assignedMembersList.setBackground(FIELD_COLOR);
@@ -88,6 +96,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
         buttons.add(cancelButton);
         buttons.add(editButton);
+        buttons.add(undoButton);
         editButton.setBackground(BUTTON_COLOR);
         editButton.setOpaque(true);
         editButton.setBorderPainted(false);
@@ -98,6 +107,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         cancelButton.setBorderPainted(false);
         cancelButton.setForeground(Color.BLACK);
 
+        undoButton.setBackground(BUTTON_COLOR);
+        undoButton.setOpaque(true);
+        undoButton.setBorderPainted(false);
+        undoButton.setForeground(Color.BLACK);
+
 
         editButton.addActionListener( new ActionListener() {
             @Override
@@ -106,17 +120,6 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
                     final EditTaskState currentState =
                             editTaskViewModel.getState();
-
-                    try {
-                        if (deadlineField.getText().isEmpty()) {
-                            currentState.setDeadline(null);
-                        } else {
-                            currentState.setDeadline(LocalDate.parse(deadlineField.getText()));
-                        }
-                    } catch (DateTimeParseException e) {
-                        errorLabel.setText("Invalid date. Use YYYY-MM-DD.");
-                        return;
-                    }
 
                     editTaskController.execute(
                             currentState.getGroupId(),
@@ -131,11 +134,26 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
                 }
             }
         });
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(
+                new ActionListener() {
+                    @Override
+                    public void actionPerformed(ActionEvent evt) {
+                        editTaskViewModel.clearHistory();
+            //need to switch to TasktableView here
+                    }
+                }
+        );
+
+        undoButton.addActionListener(evt -> {editTaskViewModel.undo();});
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
             private void documentListenerHelper() {
+                if (updatingFields) {
+                    return;
+                }
+
+                editTaskViewModel.saveHistory();
                 final EditTaskState currentState = editTaskViewModel.getState();
                 currentState.setTaskName(nameField.getText());
                 editTaskViewModel.setState(currentState);
@@ -160,6 +178,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         descriptionField.getDocument().addDocumentListener(new DocumentListener() {
 
             private void documentListenerHelper() {
+                if (updatingFields) {
+                    return;
+                }
+
+                editTaskViewModel.saveHistory();
                 final EditTaskState currentState = editTaskViewModel.getState();
                 currentState.setDescription(descriptionField.getText());
                 editTaskViewModel.setState(currentState);
@@ -181,9 +204,33 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
             }
         });
 
+        deadlineModel.addChangeListener(evt -> {
+            if (updatingFields) {
+                return;
+            }
+
+            final EditTaskState currentState =
+                    editTaskViewModel.getState();
+
+            LocalDate newDeadline = deadlineModel.getValue();
+
+            if (!Objects.equals(currentState.getDeadline(), newDeadline)) {
+                editTaskViewModel.saveHistory();
+
+                currentState.setDeadline(newDeadline);
+
+                editTaskViewModel.setState(currentState);
+            }
+        });
+
         statusBox.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent evt) {
+                if (updatingFields) {
+                    return;
+                }
+
+                editTaskViewModel.saveHistory();
                 final EditTaskState state =
                         editTaskViewModel.getState();
 
@@ -196,6 +243,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         locationField.getDocument().addDocumentListener(new DocumentListener() {
 
             private void documentListenerHelper() {
+                if (updatingFields) {
+                    return;
+                }
+
+                editTaskViewModel.saveHistory();
                 final EditTaskState currentState = editTaskViewModel.getState();
                 if(locationField.getText().isEmpty()) {
                     currentState.setLocation(null);
@@ -224,6 +276,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
                 new ListSelectionListener() {
 
                     private void updateState() {
+                        if (updatingFields) {
+                            return;
+                        }
+
+                        editTaskViewModel.saveHistory();
                         final EditTaskState state =
                                 editTaskViewModel.getState();
 
@@ -239,7 +296,9 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
                     @Override
                     public void valueChanged(ListSelectionEvent evt) {
-                        updateState();
+
+                        if (!evt.getValueIsAdjusting()){
+                            updateState();}
                     }
                 });
 
@@ -253,8 +312,10 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     @Override
     public void stateChanged() {
+        updatingFields = true;
         setFields(editTaskViewModel.getState());
         errorLabel.setText(editTaskViewModel.getState().getError());
+        updatingFields = false;
 
     }
 
@@ -262,13 +323,20 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
         nameField.setText( state.getTaskName());
         descriptionField.setText( state.getDescription());
         statusBox.setSelectedItem(state.getStatus());
-        if (state.getDeadline() != null) {
-            deadlineField.setText(state.getDeadline().toString());
-        } else {
-            deadlineField.setText(null);
-        }
+        deadlineModel.setValue(state.getDeadline());
         locationField.setText( state.getLocation());
-        assignedMembersList.setListData( state.getAssignedMembers().toArray(new User[0]));
+        assignedMembersList.setListData(
+                state.getAvailableMembers().toArray(new String[0])
+        );
+
+        for (int i = 0; i < state.getAvailableMembers().size(); i++) {
+
+            String member = state.getAvailableMembers().get(i);
+
+            if (state.getAssignedMembers().contains(member)) {
+                assignedMembersList.addSelectionInterval(i, i);
+            }
+        }
     }
 
     public void setEditTaskController(EditTaskController editTaskController) {

@@ -6,13 +6,17 @@ import interface_adapters.create_edit_group.GroupViewModel;
 import interface_adapters.create_edit_group.GroupViewModelListener;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 
+
 public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     private final String viewName = "manage groups";
+    private boolean updatingFields = false;
     private final GroupViewModel viewModel;
     private GroupController controller;
     private Runnable onBack = () -> { };
@@ -34,6 +38,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
         JButton backButton = new JButton("\u2190 Back");
         JButton createButton = new JButton("+ Create a group");
         JButton saveButton = new JButton("Save Changes");
+        JButton undoButton = new JButton("Undo");
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
         top.add(backButton);
@@ -46,8 +51,12 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
         add(new JScrollPane(rowsPanel));
         add(errorLabel);
         add(saveButton);
+        add(undoButton);
 
-        backButton.addActionListener(e -> onBack.run());
+        backButton.addActionListener(e -> {
+            viewModel.clearHistory();
+            onBack.run();
+        });
         createButton.addActionListener(e -> onCreateGroup.run());
         saveButton.addActionListener(e -> {
             GroupState s = viewModel.getState();
@@ -59,6 +68,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
                 }
             }
         });
+        undoButton.addActionListener(evt -> {viewModel.undo();});
     }
 
     @Override
@@ -68,7 +78,43 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
         nameFields.clear();
 
         for (Map.Entry<String, String> group : s.getGroups().entrySet()) {
-            JTextField nameField = new JTextField(group.getValue(), 15);
+            JTextField nameField = new JTextField(s.getDraftGroupNames().getOrDefault(
+                    group.getKey(), group.getValue()), 15);
+            nameField.getDocument().addDocumentListener(
+                    new DocumentListener() {
+
+                        private void documentListenerHelper() {
+                            if (updatingFields) {
+                                return;
+                            }
+
+                            viewModel.saveState();
+
+                            GroupState state = viewModel.getState();
+
+                            state.getDraftGroupNames().put(
+                                    group.getKey(),
+                                    nameField.getText()
+                            );
+
+                            viewModel.setState(state);
+                        }
+
+                        @Override
+                        public void insertUpdate(DocumentEvent e) {
+                            documentListenerHelper();
+                        }
+
+                        @Override
+                        public void removeUpdate(DocumentEvent e) {
+                            documentListenerHelper();
+                        }
+
+                        @Override
+                        public void changedUpdate(DocumentEvent e) {
+                            documentListenerHelper();
+                        }
+                    });
             JButton invite = new JButton("Invite");
             JButton leave = new JButton("Leave");
             leave.setEnabled(false);                       // no leave-group use case yet
@@ -86,6 +132,22 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
         errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
         rowsPanel.revalidate();
         rowsPanel.repaint();
+    }
+    @Override
+    public void undoStateChanged() {
+        updatingFields = true;
+
+        try {
+            GroupState state = viewModel.getState();
+
+            for (Map.Entry<String, JTextField> entry : nameFields.entrySet()) {
+                entry.getValue().setText(
+                        state.getDraftGroupNames().get(entry.getKey())
+                );
+            }
+        } finally {
+            updatingFields = false;
+        }
     }
 
     public String getViewName() { return viewName; }

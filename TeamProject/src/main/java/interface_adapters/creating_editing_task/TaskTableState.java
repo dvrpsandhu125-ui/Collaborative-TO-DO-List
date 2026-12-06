@@ -1,6 +1,7 @@
 package interface_adapters.creating_editing_task;
 
 import entity.Task;
+import entity.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.List;
 public class TaskTableState {
     private String groupId;
     private List<Task> tasks = new ArrayList<>();
+    private List<String> availableMembers = new ArrayList<>();
 
     public String getGroupId() {
         return groupId;
@@ -32,5 +34,13 @@ public class TaskTableState {
 
     public void addTask(Task task) {
         tasks.add(task);
+    }
+
+    public List<String> getAvailableMembers() {
+        return availableMembers;
+    }
+
+    public void setAvailableMembers(List<String> availableMembers) {
+        this.availableMembers = availableMembers;
     }
 }

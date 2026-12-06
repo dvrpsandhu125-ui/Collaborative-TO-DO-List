@@ -21,7 +21,7 @@ public class CreateTaskController {
                         String status,
                         LocalDate deadline,
                         String location,
-                        List<User> assignedMembers){
+                        List<String> assignedMembers){
 
         final CreateTaskInputData inputData = new CreateTaskInputData(groupId, name, description, status, deadline, location,
                 assignedMembers);

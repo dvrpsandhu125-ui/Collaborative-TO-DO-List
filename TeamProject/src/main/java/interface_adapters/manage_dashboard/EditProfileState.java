@@ -11,6 +11,9 @@ public class EditProfileState {
     private String passwordError = "";
     private String colorError = "";
 
+    private String draftName = "";
+    private String draftColor = "";
+
     public EditProfileState(EditProfileState copy) {
         userId = copy.userId;
         username = copy.username;
@@ -21,10 +24,8 @@ public class EditProfileState {
         colorError = copy.colorError;
     }
 
-    public EditProfileState() {
+    public EditProfileState() {}
 
-
-    }
 
     // UserId, Name, Password, Color
     public void setUserId(String userId) { this.userId = userId; }
@@ -77,6 +78,24 @@ public class EditProfileState {
         return colorError;
     }
 
+    public EditProfileMemento createMemento() {
+        return new EditProfileMemento(this);
+    }
 
+    public void restoreMemento(EditProfileMemento memento) {
+        this.draftName = memento.getUsername();
+        this.draftColor = memento.getColor();
+    }
+
+    public void setDraftName(String draftName) {
+        this.draftName = draftName;
+    }
+    public String getDraftName() { return draftName; }
+
+    public void setDraftColor(String draftColor) {
+        this.draftColor = draftColor;
+    }
+
+    public String getDraftColor() { return draftColor; }
 
 }
