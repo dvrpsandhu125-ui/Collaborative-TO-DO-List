@@ -52,7 +52,7 @@ public class EditProfileViewModel {
         }
     }
 
-    public void saveMemento() {
+    public void saveHistory() {
         history.save(state.createMemento());
     }
 
@@ -61,13 +61,17 @@ public class EditProfileViewModel {
             EditProfileMemento memento = history.undo();
 
             state.restoreMemento(memento);
-
-            notifyStateChanged();
-            notifyUsernameChangeUpdate();
+            notifyUndoStateChanged();
         }
     }
 
     public void clearHistory() {
         history.clear();
+    }
+
+    public void notifyUndoStateChanged() {
+        for (EditProfileViewModelListener listener : listeners) {
+            listener.undoStateChanged();
+        }
     }
 }

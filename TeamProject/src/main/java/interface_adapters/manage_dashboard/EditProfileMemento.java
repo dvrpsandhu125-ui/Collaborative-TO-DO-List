@@ -6,8 +6,8 @@ public class EditProfileMemento {
 
 
     public EditProfileMemento(EditProfileState state) {
-        this.username = state.getName();
-        this.color = state.getColor();
+        this.username = state.getDraftName();
+        this.color = state.getDraftColor();
     }
 
     public String getUsername() {
@@ -16,4 +16,5 @@ public class EditProfileMemento {
     public String getColor() {
         return color;
     }
+
 }

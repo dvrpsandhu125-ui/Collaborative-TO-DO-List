@@ -10,6 +10,8 @@ import interface_adapters.manage_dashboard.EditProfileViewModel;
 import interface_adapters.manage_dashboard.EditProfileViewModelListener;
 
 import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -19,6 +21,7 @@ import java.awt.event.ActionListener;
  */
 public class EditProfileView extends JPanel implements ActionListener, EditProfileViewModelListener {
 
+    private boolean updatingFields = false;
     private final EditProfileViewModel editProfileViewModel;
     private final JTextField editUsernameInputField = new JTextField(15);
     private final JPasswordField editPasswordInputField = new JPasswordField(15);
@@ -61,19 +64,81 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         this.add(editColorChooser);
         this.add(colorErrorLabel);
         this.add(buttons);
+
+        undoButton.addActionListener(this);
+
+        editUsernameInputField.getDocument().addDocumentListener(
+                new DocumentListener() {
+
+                    private void documentListenerHelper() {
+                        if (updatingFields) {
+                            return;
+                        }
+
+                        editProfileViewModel.saveHistory();
+
+                        final EditProfileState state =
+                                editProfileViewModel.getState();
+
+                        state.setDraftName(editUsernameInputField.getText());
+
+                        editProfileViewModel.setState(state);
+                    }
+
+                    @Override
+                    public void insertUpdate(DocumentEvent e) {
+                        documentListenerHelper();
+                    }
+
+                    @Override
+                    public void removeUpdate(DocumentEvent e) {
+                        documentListenerHelper();
+                    }
+
+                    @Override
+                    public void changedUpdate(DocumentEvent e) {
+                        documentListenerHelper();
+                    }
+                });
+
+        editColorChooser.getSelectionModel().addChangeListener(evt -> {
+            if (updatingFields) {
+                return;
+            }
+
+            final EditProfileState state =
+                    editProfileViewModel.getState();
+
+            final String newColor = toHex(editColorChooser.getColor());
+
+            if (!newColor.equalsIgnoreCase(state.getDraftColor())) {
+                editProfileViewModel.saveHistory();
+
+                state.setDraftColor(newColor);
+
+                editProfileViewModel.setState(state);
+            }
+        });
     }
 
-    /** Fills the form with the user's current info. Call this each time the window opens. */
+    /**
+     * Fills the form with the user's current info. Call this each time the window opens.
+     */
     public void loadCurrentProfile() {
+        updatingFields = true;
         final EditProfileState state = editProfileViewModel.getState();
+        state.setDraftName(state.getName());
         editUsernameInputField.setText(state.getName());
         editPasswordInputField.setText("");
         if (!state.getColor().isEmpty()) {
             editColorChooser.setColor(Color.decode(state.getColor()));
         }
+        state.setDraftColor(toHex(editColorChooser.getColor()));
         usernameErrorLabel.setText("");
         passwordErrorLabel.setText("");
         colorErrorLabel.setText("");
+        editProfileViewModel.clearHistory();
+        updatingFields = false;
     }
 
     private void saveChanges() {
@@ -106,6 +171,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         if (state.getNameError().isEmpty()
                 && state.getPasswordError().isEmpty()
                 && state.getColorError().isEmpty()) {
+            editProfileViewModel.clearHistory();
             closeWindow();
         }
     }
@@ -125,12 +191,15 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     public void actionPerformed(ActionEvent evt) {
         if (evt.getSource() == saveChangesButton) {
             saveChanges();
+        } else if (evt.getSource() == undoButton) {
+            editProfileViewModel.undo();
         } else if (evt.getSource() == cancelButton || evt.getSource() == backButton) {
+            editProfileViewModel.clearHistory();
             closeWindow();
         }
     }
 
-// Listener methods
+    // Listener methods
     @Override
     public void stateChanged() {
         final EditProfileState state = editProfileViewModel.getState();
@@ -158,6 +227,20 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         colorErrorLabel.setText(editProfileViewModel.getState().getColorError());
     }
 
+    @Override
+    public void undoStateChanged() {
+        updatingFields = true;
+        final EditProfileState state = editProfileViewModel.getState();
+        editUsernameInputField.setText(state.getDraftName());
+        if (!state.getDraftColor().isEmpty()) {
+            editColorChooser.setColor(
+                    Color.decode(state.getDraftColor()));
+        }
+        updatingFields = false;
+
+
+    }
+
     //Controllers
 
     public void setEditNameController(EditNameController controller) {
@@ -171,5 +254,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     public void setEditColorController(EditColorController controller) {
         this.editColorController = controller;
     }
-
 }
+
+
+

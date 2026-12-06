@@ -12,6 +12,7 @@ public class GroupState {
     private final List<String> members = new ArrayList<>();
     private final Map<String, String> groups = new LinkedHashMap<>(); // id -> name
     private String error = "";
+    private Map<String, String> draftGroupNames = new LinkedHashMap<>();
 
     public String getUsername() { return username; }
     public void setUsername(String username) { this.username = username; }
@@ -23,10 +24,17 @@ public class GroupState {
     public Map<String, String> getGroups() { return groups; }
     public String getError() { return error; }
     public void setError(String error) { this.error = error == null ? "" : error; }
+    public Map<String, String> getDraftGroupNames() {
+        return draftGroupNames;
+    }
+
+    public void setDraftGroupNames(Map<String, String> draftGroupNames) {
+        this.draftGroupNames = new LinkedHashMap<>(draftGroupNames);
+    }
     public GroupMemento createMemento() {
         return new GroupMemento(this);
     }
     public void restoreMemento(GroupMemento memento) {
-        this.groupName = memento.getGroupName();
+        this.draftGroupNames = memento.getDraftGroupNames();
     }
 }

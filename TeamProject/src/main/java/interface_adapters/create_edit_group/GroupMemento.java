@@ -1,14 +1,18 @@
 package interface_adapters.create_edit_group;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 public class GroupMemento {
 
-    private final String groupName;
+    private final Map<String, String> draftGroupNames;
 
     public GroupMemento(GroupState state) {
-        this.groupName = state.getGroupName();
+        this.draftGroupNames =
+                new LinkedHashMap<>(state.getDraftGroupNames());
     }
 
-    public String getGroupName() {
-        return groupName;
+    public Map<String, String> getDraftGroupNames() {
+        return new LinkedHashMap<>(draftGroupNames);
     }
 }

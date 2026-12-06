@@ -22,4 +22,6 @@ public interface EditProfileViewModelListener {
      */
     void colorChanged();
 
+    void undoStateChanged();
+
 }
