@@ -16,12 +16,11 @@ public class EditPasswordController {
     /**
      * Executes the Edit Password Use Case.
      *
-     * @param username the user whose password to change
+     * @param userId the user ID whose password to change
      * @param password the user's password
-     * @param color the user's color
      */
-    public void execute(String username, String password, String color) {
-        final EditPasswordInputData editPasswordInputData = new EditPasswordInputData(username, password, color);
+    public void execute(String userId, String password) {
+        final EditPasswordInputData editPasswordInputData = new EditPasswordInputData(userId, password);
 
         editPasswordUseCaseInteractor.execute(editPasswordInputData);
 

@@ -12,14 +12,14 @@ public class EditNameInteractorTest {
     @Test
     void successTest() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFF4E9");
 
         //need to change to edit color user DA.
         EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK");
 
-        userRepository.updateUsername("Veronica", user);
+        userRepository.update(user);
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary successPresenter = new EditNameOutputBoundary() {
@@ -27,10 +27,10 @@ public class EditNameInteractorTest {
             public void prepareSuccessView(EditNameOutputData outputData) {
                 // want to test whether the username changed, and if the old username returns null (?)
                 assertEquals("VeronicaK", outputData.getUsername());
-                assertEquals("123456", userRepository.get("VeronicaK").getPassword());
-                assertEquals("#FFF4E9", userRepository.get("VeronicaK").getColor());
-                assertEquals("VeronicaK", userRepository.get("VeronicaK").getName());
-                assertNull(userRepository.get("Veronica"));
+                assertEquals("123456", userRepository.get("u1").getPassword());
+                assertEquals("#FFF4E9", userRepository.get("u1").getColor());
+                assertEquals("VeronicaK", userRepository.get("u1").getName());
+                assertEquals("VeronicaK", userRepository.get("u1").getName());
             }
 
             @Override
@@ -46,24 +46,24 @@ public class EditNameInteractorTest {
     @Test
     void sameName() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFF4E9");
 
         //need to change to edit color user DA.
         EditNameUserDataAccessInterface userRepository = new InMemoryUserDataAccessObject();
 
-        EditNameInputData inputData = new EditNameInputData("Veronica", "Veronica", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "Veronica");
 
-        userRepository.updateUsername("Veronica", user);
+        userRepository.update(user);
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary successPresenter = new EditNameOutputBoundary() {
             @Override
             public void prepareSuccessView(EditNameOutputData outputData) {
-                // want to test whether the username changed, and if the old username returns null (?)
+                // want to test that nothing changed
                 assertEquals("Veronica", outputData.getUsername());
-                assertEquals("123456", userRepository.get("Veronica").getPassword());
-                assertEquals("#FFF4E9", userRepository.get("Veronica").getColor());
-                assertEquals("Veronica", userRepository.get("Veronica").getName());
+                assertEquals("123456", userRepository.get("u1").getPassword());
+                assertEquals("#FFF4E9", userRepository.get("u1").getColor());
+                assertEquals("Veronica", userRepository.get("u1").getName());
             }
 
             @Override
@@ -79,13 +79,13 @@ public class EditNameInteractorTest {
     @Test
     void nameEmpty() {
         UserFactory userFactory = new UserFactory();
-        User user = userFactory.create("Veronica", "123456", "#FFF4E9");
+        User user = userFactory.create("u1", "Veronica", "123456", "#FFF4E9");
 
 
         InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
         userRepository.save(user);
 
-        EditNameInputData inputData = new EditNameInputData("Veronica", "", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "");
 
         // This creates a presenter that tests whether the test case is as we expect.
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
@@ -104,7 +104,7 @@ public class EditNameInteractorTest {
         EditNameInputBoundary interactor = new EditNameInteractor(userRepository, failurePresenter, userFactory);
         interactor.execute(inputData);
 
-        //assertEquals(user, userRepository.get("Veronica"));
+        assertEquals("Veronica", userRepository.get("u1").getName());
 
     }
 
@@ -114,17 +114,17 @@ public class EditNameInteractorTest {
         InMemoryUserDataAccessObject userRepository = new InMemoryUserDataAccessObject();
 
         // First user
-        User user1 = userFactory.create("Veronica", "123456", "#FFD4E9");
+        User user1 = userFactory.create("u1", "Veronica", "123456", "#FFD4E9");
 
         userRepository.save(user1);
 
         // Second user
-        User user2 = userFactory.create("VeronicaK", "654321", "#FFD4E8");
+        User user2 = userFactory.create("u2", "VeronicaK", "654321", "#FFD4E8");
 
         userRepository.save(user2);
 
         // Input data
-        EditNameInputData inputData = new EditNameInputData("Veronica", "VeronicaK", "123456", "#FFF4E9");
+        EditNameInputData inputData = new EditNameInputData("u1", "Veronica", "VeronicaK");
 
         EditNameOutputBoundary failurePresenter = new EditNameOutputBoundary() {
 
@@ -143,8 +143,8 @@ public class EditNameInteractorTest {
         interactor.execute(inputData);
 
         // compare fields, not objects since changing fields preserves the object.
-        assertEquals("Veronica", userRepository.get("Veronica").getName());
-        assertEquals("VeronicaK", userRepository.get("VeronicaK").getName());
-        assertEquals("654321", userRepository.get("VeronicaK").getPassword());
+        assertEquals("Veronica", userRepository.get("u1").getName());
+        assertEquals("VeronicaK", userRepository.get("u2").getName());
+        assertEquals("654321", userRepository.get("u2").getPassword());
     }
 }
