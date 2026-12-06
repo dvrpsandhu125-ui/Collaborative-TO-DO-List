@@ -1,14 +1,9 @@
-package create_edit_group.add_member;
+package use_case.create_edit_group.add_member;
 
 import data_access.InMemoryGroupDataAccessObject;
-import data_access.UserLookupInterface;
 import entity.Group;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import use_case.create_edit_group.add_member.AddMemberInputData;
-import use_case.create_edit_group.add_member.AddMemberInteractor;
-import use_case.create_edit_group.add_member.AddMemberOutputBoundary;
-import use_case.create_edit_group.add_member.AddMemberOutputData;
 
 import static org.junit.jupiter.api.Assertions.*;
 

@@ -1,7 +1,7 @@
 package use_case.create_edit_group.create_group;
 
-import data_access.GroupDataAccessInterface;
 import entity.Group;
+import use_case.create_edit_group.GroupDataAccessInterface;
 
 public class CreateGroupInteractor implements CreateGroupInputBoundary {
     private final GroupDataAccessInterface groupDataAccess;
