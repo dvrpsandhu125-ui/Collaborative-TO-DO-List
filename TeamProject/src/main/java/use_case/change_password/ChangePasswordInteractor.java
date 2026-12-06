@@ -25,8 +25,20 @@ public class ChangePasswordInteractor implements ChangePasswordInputBoundary {
             userPresenter.prepareFailView("New password cannot be empty");
         }
         else {
-            final User user = userFactory.create(changePasswordInputData.getUsername(),
-                    changePasswordInputData.getPassword());
+            User existingUser = userDataAccessObject.get(
+                    changePasswordInputData.getUsername()
+            );
+
+            if (existingUser == null) {
+                userPresenter.prepareFailView("User not found.");
+                return;
+            }
+
+            User user = userFactory.create(
+                    existingUser.getName(),
+                    changePasswordInputData.getPassword(),
+                    existingUser.getColor()
+            );
 
             userDataAccessObject.changePassword(user);
 
