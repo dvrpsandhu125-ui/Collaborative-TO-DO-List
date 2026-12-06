@@ -36,10 +36,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     private final JButton createButton =
             new JButton("Create Task");
     private final JButton backButton = new JButton("Back");
+    private final JButton trashButton= new JButton("Trash");
     private Runnable onBack = () -> {};
     private Runnable onCreateTask = () -> {};
     private Runnable onEditTask = () -> {};
     private java.util.function.Consumer<Task> onOpenPolls = task -> {};
+    private java.util.function.Consumer<String> onOpenTrash = groupId -> {};
 
     public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
                          EditTaskViewModel editTaskViewModel) {
@@ -100,6 +102,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         topPanel.add(backButton, BorderLayout.WEST);
         topPanel.add(createButton, BorderLayout.CENTER);
+        topPanel.add(trashButton, BorderLayout.EAST);
 
         this.add(topPanel, BorderLayout.NORTH);
 
@@ -120,6 +123,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
             }
         });
         backButton.addActionListener(evt -> onBack.run());
+        trashButton.addActionListener(evt -> onOpenTrash.accept(taskTableViewModel.getState().getGroupId()));
 
         refreshTable();
     }
@@ -138,7 +142,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
 
         for (Task task : taskTableViewModel.getState().getTasks()) {
-            if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId())) {
+            if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
                 tasksPanel.add(createTaskRow(task));
             }
         }
@@ -218,5 +222,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     }
     public void setOnOpenPolls(java.util.function.Consumer<Task> callback) {
         this.onOpenPolls = callback;
+    }
+    public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
+        this.onOpenTrash = callback;
     }
 }

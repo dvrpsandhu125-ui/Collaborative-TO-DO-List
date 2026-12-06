@@ -36,6 +36,7 @@ import interface_adapters.creating_editing_task.CreateTaskController;
 import interface_adapters.creating_editing_task.EditTaskController;
 import interface_adapters.switch_groups.SwitchGroupsPresenter;
 import interface_adapters.switch_groups.SwitchGroupsController;
+import interface_adapters.trash.TrashViewModel;
 import interface_adapters.view_models.PollViewModel;
 import interface_adapters.presenters.CreatePollPresenter;
 import interface_adapters.presenters.VoteOnPollPresenter;
@@ -43,6 +44,8 @@ import interface_adapters.presenters.ClosePollPresenter;
 import interface_adapters.controllers.CreatePollController;
 import interface_adapters.controllers.VoteOnPollController;
 import interface_adapters.controllers.ClosePollController;
+import interface_adapters.trash.TrashController;
+import interface_adapters.trash.TrashPresenter;
 
 import use_case.logout.LogoutInteractor;
 import use_case.login.LoginInteractor;
@@ -60,6 +63,7 @@ import use_case.manage_dashboard.switch_groups.SwitchGroupsInteractor;
 import use_case.create_poll.CreatePollInteractor;
 import use_case.vote_on_poll.VoteOnPollInteractor;
 import use_case.close_poll.ClosePollInteractor;
+import use_case.trash.TrashInteractor;
 
 import entity.User;
 import entity.UserFactory;
@@ -81,6 +85,7 @@ import view.TaskTableView;
 import view.CreateTaskView;
 import view.EditTaskView;
 import view.PollDashboardView;
+import view.trash.TrashView;
 
 
 import javax.swing.JFrame;
@@ -98,6 +103,7 @@ public class AppBuilder {
     private final CreateTaskViewModel createTaskViewModel = new CreateTaskViewModel();
     private final EditTaskViewModel editTaskViewModel = new EditTaskViewModel();
     private final PollViewModel pollViewModel = new PollViewModel();
+    private final TrashViewModel trashViewModel = new TrashViewModel();
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
     private final JPanel views = new JPanel(new CardLayout());
@@ -215,6 +221,10 @@ public class AppBuilder {
             new ClosePollInteractor(pollDataAccessObject, closePollPresenter);
     private final ClosePollController closePollController = new ClosePollController(closePollInteractor);
 
+    private final TrashPresenter trashPresenter = new TrashPresenter(trashViewModel, taskTableViewModel);
+    private final TrashInteractor trashInteractor = new TrashInteractor(taskDataAccessObject, trashPresenter);
+    private final TrashController trashController = new TrashController(trashInteractor);
+
     private final GroupController groupController =
             new GroupController(createGroupInteractor, addMemberInteractor, editGroupNameInteractor);
 
@@ -263,6 +273,7 @@ public class AppBuilder {
                 return;
             }
 
+
             PollDashboardView pollDashboardView = new PollDashboardView(
                     pollDataAccessObject,
                     createPollController,
@@ -279,6 +290,26 @@ public class AppBuilder {
             pollFrame.setLocationRelativeTo(frame);
             pollFrame.add(pollDashboardView);
             pollFrame.setVisible(true);
+        });
+
+        taskTableView.setOnOpenTrash(groupId -> {TrashView trashView = new TrashView(
+                trashController,
+                trashViewModel,
+                groupId);
+
+            JFrame trashFrame = new JFrame("Trash");
+            trashFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            trashFrame.add(trashView);
+            trashFrame.setSize(700, 400);
+            trashFrame.setLocationRelativeTo(null);
+            trashFrame.addWindowListener(new java.awt.event.WindowAdapter() {
+                @Override
+                public void windowClosed(java.awt.event.WindowEvent e) {
+                    taskTableViewModel.notifyStateChanged();
+                }
+            });
+            trashFrame.setVisible(true);
+            trashController.showTrash(groupId);
         });
 
         createGroupView.setOnBack(() -> groupNavigator.navigateTo(DashboardViewModel.VIEW_NAME));

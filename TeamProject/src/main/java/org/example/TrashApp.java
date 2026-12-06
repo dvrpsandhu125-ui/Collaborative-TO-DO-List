@@ -2,6 +2,7 @@ package org.example;
 
 import data_access.InMemoryTrashDataAccess;
 import entity.Task;
+import interface_adapters.creating_editing_task.TaskTableViewModel;
 import interface_adapters.trash.TrashController;
 import interface_adapters.trash.TrashPresenter;
 import interface_adapters.trash.TrashViewModel;
@@ -22,7 +23,7 @@ public class TrashApp {
 
         TrashViewModel viewModel = new TrashViewModel();
         TrashController controller = new TrashController(
-                new TrashInteractor(dataAccess, new TrashPresenter(viewModel)));
+                new TrashInteractor(dataAccess, new TrashPresenter(viewModel, new TaskTableViewModel())));
 
         SwingUtilities.invokeLater(() -> {
             JFrame frame = new JFrame("Trash");
