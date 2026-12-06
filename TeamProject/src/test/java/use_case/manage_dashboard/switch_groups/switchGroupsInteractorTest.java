@@ -1,12 +1,11 @@
-package manage_dashboard.switch_groups;
+package use_case.manage_dashboard.switch_groups;
 
+import data_access.InMemoryGroupDataAccessObject;
 import entity.Group;
 import entity.GroupFactory;
-import data_access.InMemoryGroupDataAccessObject;
 import org.junit.jupiter.api.Test;
-import use_case.manage_dashboard.switch_groups.*;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class switchGroupsInteractorTest {
     @Test

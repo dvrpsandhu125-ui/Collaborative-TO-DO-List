@@ -1,6 +1,7 @@
 package data_access;
 
 import entity.Group;
+import use_case.create_edit_group.GroupDataAccessInterface;
 import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
 
 import java.util.HashMap;

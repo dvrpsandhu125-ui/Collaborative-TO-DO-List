@@ -1,13 +1,9 @@
-package create_edit_group.edit_group_name;
+package use_case.create_edit_group.edit_group_name;
 
 import data_access.InMemoryGroupDataAccessObject;
 import entity.Group;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import use_case.create_edit_group.edit_group_name.EditGroupNameInputData;
-import use_case.create_edit_group.edit_group_name.EditGroupNameInteractor;
-import use_case.create_edit_group.edit_group_name.EditGroupNameOutputBoundary;
-import use_case.create_edit_group.edit_group_name.EditGroupNameOutputData;
 
 import static org.junit.jupiter.api.Assertions.*;
 
