@@ -3,6 +3,7 @@ package interface_adapters.view_models;
 import java.util.List;
 
 public class PollViewModel {
+    public static final String VIEW_NAME = "Polls";
     private int pollId;
     private String title;
     private List<String> options;
