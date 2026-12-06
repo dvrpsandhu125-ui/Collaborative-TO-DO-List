@@ -3,6 +3,8 @@ package view.trash;
 import interface_adapters.trash.TrashController;
 import interface_adapters.trash.TrashItem;
 import interface_adapters.trash.TrashViewModel;
+import view.UIStyle;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
@@ -21,6 +23,7 @@ public class TrashView extends JPanel {
     private final TrashViewModel viewModel;
     private final String groupId;
 
+
     private final DefaultListModel<TrashItem> activeModel = new DefaultListModel<>();
     private final DefaultListModel<TrashItem> trashedModel = new DefaultListModel<>();
     private final JList<TrashItem> activeList = new JList<>(activeModel);
@@ -28,6 +31,7 @@ public class TrashView extends JPanel {
     private final JLabel messageLabel = new JLabel(" ");
 
     public TrashView(TrashController controller, TrashViewModel viewModel, String groupId) {
+        setBackground(UIStyle.BACKGROUND);
         this.controller = controller;
         this.viewModel = viewModel;
         this.groupId = groupId;
