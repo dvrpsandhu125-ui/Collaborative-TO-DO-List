@@ -45,6 +45,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
     private final JButton createButton = new JButton("Create Task");
     private final JButton cancelButton = new JButton("Cancel");
+    private Runnable onCancel;
 
     public CreateTaskView(CreateTaskViewModel createTaskViewModel) {
 
@@ -131,7 +132,11 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
                 }
             }
         });
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(evt -> {
+            if (onCancel != null) {
+                onCancel.run();
+            }
+        });
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -274,4 +279,8 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
 
     public void setCreateTaskController(CreateTaskController createTaskController) {
         this.createTaskController = createTaskController; }
+
+    public void setOnCancel(Runnable onCancel) {
+        this.onCancel = onCancel;
+    }
 }

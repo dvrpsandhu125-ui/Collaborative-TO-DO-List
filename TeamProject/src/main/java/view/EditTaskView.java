@@ -43,6 +43,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     private final JButton editButton = new JButton("Edit Task");
     private final JButton cancelButton = new JButton("Cancel");
+    private Runnable onCancel;
 
     public EditTaskView(EditTaskViewModel editTaskViewModel) {
 
@@ -131,7 +132,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
                 }
             }
         });
-        cancelButton.addActionListener(this);
+        cancelButton.addActionListener(evt -> {
+            if (onCancel != null) {
+                onCancel.run();
+            }
+        });
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -273,4 +278,8 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     public void setEditTaskController(EditTaskController editTaskController) {
         this.editTaskController = editTaskController; }
+
+    public void setOnCancel(Runnable onCancel) {
+        this.onCancel = onCancel;
+    }
 }

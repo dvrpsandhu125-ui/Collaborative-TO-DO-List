@@ -7,7 +7,7 @@ public class EditTaskViewModel {
 
     private final List<EditTaskViewModelListener> listeners = new ArrayList<>();
 
-    private static final String VIEW_MODEL_NAME = " edit task";
+    private static final String VIEW_MODEL_NAME = "edit task";
 
     private EditTaskState state = new EditTaskState();
 

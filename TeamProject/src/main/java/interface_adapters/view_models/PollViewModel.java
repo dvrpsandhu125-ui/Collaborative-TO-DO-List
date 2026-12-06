@@ -7,6 +7,7 @@ public class PollViewModel {
     private String title;
     private List<String> options;
     private String message;
+    private boolean success;
 
     public int getPollId() {
         return pollId;
@@ -38,5 +39,13 @@ public class PollViewModel {
 
     public void setMessage(String message){
         this.message = message;
+    }
+
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
     }
 }

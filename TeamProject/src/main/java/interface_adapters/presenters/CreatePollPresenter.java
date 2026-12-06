@@ -17,10 +17,12 @@ public class CreatePollPresenter implements CreatePollOutputBoundary {
         viewModel.setTitle(outputData.getTitle());
         viewModel.setOptions(outputData.getOptions());
         viewModel.setMessage("Poll successfully created!");
+        viewModel.setSuccess(true);
     }
 
     @Override
     public void prepareFailView(String errorMessage) {
         viewModel.setMessage(errorMessage);
+        viewModel.setSuccess(false);
     }
 }

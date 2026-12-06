@@ -6,6 +6,9 @@ import use_case.change_password.ChangePasswordUserDataAccessInterface;
 import use_case.login.LoginUserDataAccessInterface;
 import use_case.logout.LogoutUserDataAccessInterface;
 import use_case.signup.SignupUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
 
 import java.io.*;
 import java.util.HashMap;
@@ -15,12 +18,16 @@ import java.util.Map;
 /**
  * DAO for user data implemented using a File to persist the data.
  */
-public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
+public class FileUserDataAccessObject implements UserLookupInterface,
+        SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+        LogoutUserDataAccessInterface,
+        EditNameUserDataAccessInterface,
+        EditPasswordUserDataAccessInterface,
+        EditColorUserDataAccessInterface{
 
-    private static final String HEADER = "username,password, color";
+    private static final String HEADER = "username,password,color";
 
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
@@ -59,7 +66,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
                     final String username = String.valueOf(col[headers.get("username")]);
                     final String password = String.valueOf(col[headers.get("password")]);
                     final String color = String.valueOf(col[headers.get("color")]);
-                    final User user = userFactory.create(username, password, color);
+                    final User user = userFactory.create(username, password,color);
                     accounts.put(username, user);
                 }
             }
@@ -77,7 +84,7 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
             writer.newLine();
 
             for (User user : accounts.values()) {
-                final String line = String.format("%s,%s",
+                final String line = String.format("%s,%s,%s",
                         user.getName(), user.getPassword(), user.getColor());
                 writer.write(line);
                 writer.newLine();
@@ -122,5 +129,38 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
         // Replace the User object in the map
         accounts.put(user.getName(), user);
         save();
+    }
+
+    @Override
+    public boolean usernameTaken(String username){
+        return accounts.containsKey(username);
+    }
+
+    @Override
+    public void updateUsername(String oldUsername, User user){
+        accounts.remove(oldUsername);
+        accounts.put(user.getName(), user);
+
+        if (oldUsername.equals(currentUsername)) {
+            currentUsername = user.getName();
+        }
+        save();
+    }
+
+    @Override
+    public void updatePassword(User user){
+        accounts.put(user.getName(), user);
+        save();
+    }
+
+    @Override
+    public void updateColor(User user){
+        accounts.put(user.getName(), user);
+        save();
+    }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return accounts.containsKey(username);
     }
 }

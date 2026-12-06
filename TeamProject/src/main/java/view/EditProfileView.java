@@ -66,8 +66,28 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final EditProfileState state = editProfileViewModel.getState();
         editUsernameInputField.setText(state.getName());
         editPasswordInputField.setText("");
+        String savedColor= state.getColor();
         if (!state.getColor().isEmpty()) {
-            editColorChooser.setColor(Color.decode(state.getColor()));
+            try{
+                if (savedColor.startsWith("#")){
+                    editColorChooser.setColor(Color.decode(savedColor));
+                } else {
+                    Color namedColor = switch (savedColor.toLowerCase()) {
+                        case "blue" -> Color.BLUE;
+                        case "red" -> Color.RED;
+                        case "green" -> Color.GREEN;
+                        case "yellow" -> Color.YELLOW;
+                        case "pink" -> Color.PINK;
+                        case "orange" -> Color.ORANGE;
+                        case "black" -> Color.BLACK;
+                        case "white" -> Color.WHITE;
+                        default -> Color.BLUE;
+                    };
+                    editColorChooser.setColor(namedColor);
+                }
+            } catch (IllegalArgumentException e){
+                editColorChooser.setColor(Color.BLUE);
+            }
         }
         usernameErrorLabel.setText("");
         passwordErrorLabel.setText("");
@@ -85,18 +105,24 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final String newPassword = new String(editPasswordInputField.getPassword());
         final String newColor = toHex(editColorChooser.getColor());
         String password = state.getPassword();
-        String color = state.getColor();
 
         // Only call use cases for fields that changed. Name goes last,
         // since the other two need the current username.
         if (!newPassword.isEmpty()) {
-            editPasswordController.execute(currentName, newPassword, color);
+            editPasswordController.execute(currentName, newPassword, state.getColor());
+            if (!state.getPasswordError().isEmpty()) {
+                return;
+            }
+            password = newPassword;
         }
         if (!newColor.equalsIgnoreCase(state.getColor())) {
             editColorController.execute(currentName, password, newColor);
+            if (!state.getColorError().isEmpty()) {
+                return;
+            }
         }
         if (!newName.equals(currentName)) {
-            editNameController.execute(currentName, newName, password, color);
+            editNameController.execute(currentName, newName, password, newColor);
         }
 
         // The controllers run immediately, so the presenters have already
