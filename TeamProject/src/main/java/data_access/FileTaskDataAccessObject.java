@@ -76,12 +76,12 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                     final LocalDate deadline = deadlineText.isEmpty() ? null : LocalDate.parse(deadlineText);
                     final LocalDateTime scheduled = scheduledText.isEmpty() ? null : LocalDateTime.parse(scheduledText);
 
-                    final List<User> assignees = new ArrayList<>();
+                    final List<String> assignees = new ArrayList<>();
                     if (!assigneeText.isEmpty()) {
                         for (String userId : assigneeText.split(";")) {
                             final User user = userDataAccessObject.get(userId);
                             if (user != null) {
-                                assignees.add(user);
+                                assignees.add(user.getName());
                             }
                         }
                     }
@@ -111,10 +111,7 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
             writer.newLine();
 
             for (Task task : tasks.values()) {
-                final List<String> assigneeIds = new ArrayList<>();
-                for (User user: task.getAssignedMembers()){
-                    assigneeIds.add(user.getUserId());
-                }
+                final List<String> assigneeNames = new ArrayList<>(task.getAssignedMembers());
                 final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
                         task.getTask_id(),
                         task.getGroupId(),
@@ -124,7 +121,7 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                         task.getDeadline() == null ? "" : task.getDeadline(),
                         task.getLocation() == null ? "" : task.getLocation(),
                         task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
-                        String.join(";", assigneeIds),
+                        String.join(";", assigneeNames),
                         task.isDeleted());
                 writer.write(line);
                 writer.newLine();
