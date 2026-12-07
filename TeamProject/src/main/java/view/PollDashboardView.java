@@ -60,6 +60,7 @@ public class PollDashboardView extends JPanel {
 
         createPollButton.addActionListener(e -> {
             JFrame frame = new JFrame("Create Availability Poll");
+            frame.setContentPane(new Gradient(new java.awt.BorderLayout()));
             frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             frame.setSize(450, 400);
             frame.setLocationRelativeTo(this);
@@ -67,6 +68,7 @@ public class PollDashboardView extends JPanel {
             CreatePollView createPollView = new CreatePollView(createPollController, task, creator,
                     this::refreshPolls, viewModel);
 
+            UIStyle.applyTo(createPollView);
             frame.add(createPollView);
             frame.setVisible(true);
         });
@@ -92,11 +94,14 @@ public class PollDashboardView extends JPanel {
             }
 
             JFrame closeFrame = new JFrame("Close Poll");
+            closeFrame.setContentPane(new Gradient(new java.awt.BorderLayout()));
             closeFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             closeFrame.setSize(400, 200);
             closeFrame.setLocationRelativeTo(this);
 
-            closeFrame.add(new ClosePollView(selectedPoll, creator, closePollController, this::refreshPolls));
+            ClosePollView closePollView = new ClosePollView(selectedPoll, creator, closePollController, this::refreshPolls);
+            UIStyle.applyTo(closePollView);
+            closeFrame.add(closePollView);
 
             closeFrame.setVisible(true);
         });
@@ -132,9 +137,11 @@ public class PollDashboardView extends JPanel {
                             new PollView(selectedPoll, creator, voteController);
 
                     JFrame frame = new JFrame(selectedPoll.getTitle());
+                    frame.setContentPane(new Gradient(new java.awt.BorderLayout()));
                     frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
                     frame.setSize(450, 400);
                     frame.setLocationRelativeTo(null);
+                    UIStyle.applyTo(pollView);
                     frame.add(pollView);
                     frame.setVisible(true);
                 }
