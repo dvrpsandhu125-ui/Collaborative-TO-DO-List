@@ -140,6 +140,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
       nameFields.put(group.getKey(), nameField);
     }
     errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
+    UIStyle.applyTo(this);
     rowsPanel.revalidate();
     rowsPanel.repaint();
   }
@@ -153,7 +154,10 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
 
       for (Map.Entry<String, JTextField> entry : nameFields.entrySet()) {
         entry.getValue().setText(
-            state.getDraftGroupNames().get(entry.getKey())
+            state.getDraftGroupNames().getOrDefault(
+                entry.getKey(),
+                state.getGroups().get(entry.getKey())
+            )
         );
       }
     } finally {
