@@ -2,44 +2,42 @@ package interface_adapters.manage_dashboard;
 
 public class EditProfileState {
 
+    private String userId = "";
     private String username = "";
-    private String password = "";
     private String color = "";
 
+    private String userIdError = "";
     private String usernameError = "";
     private String passwordError = "";
     private String colorError = "";
 
+    private String draftName = "";
+    private String draftColor = "";
+
     public EditProfileState(EditProfileState copy) {
+        userId = copy.userId;
         username = copy.username;
-        password = copy.password;
         color = copy.color;
 
+        userIdError = copy.userIdError;
         usernameError = copy.usernameError;
-        passwordError = copy.passwordError;
         colorError = copy.colorError;
     }
 
-    public EditProfileState() {
+    public EditProfileState() {}
 
 
-    }
+    // UserId, Name, Password, Color
+    public void setUserId(String userId) { this.userId = userId; }
 
-    // Name, Password, Color
+    public String getUserId() { return userId; }
+
     public void setName(String name) {
         this.username = name;
     }
 
     public String getName() {
         return username;
-    }
-
-    public void setPassword (String password) {
-        this.password = password;
-    }
-
-    public String getPassword() {
-        return password;
     }
 
     public void setColor(String color) {
@@ -52,6 +50,10 @@ public class EditProfileState {
 
 
     // Error messages
+    public void setUserIdError(String userIdError) { this.userIdError = userIdError; }
+
+    public String getUserIdError() { return userIdError; }
+
     public void setNameError(String nameError) {
         this.usernameError = nameError;
     }
@@ -76,6 +78,24 @@ public class EditProfileState {
         return colorError;
     }
 
+    public EditProfileMemento createMemento() {
+        return new EditProfileMemento(this);
+    }
 
+    public void restoreMemento(EditProfileMemento memento) {
+        this.draftName = memento.getUsername();
+        this.draftColor = memento.getColor();
+    }
+
+    public void setDraftName(String draftName) {
+        this.draftName = draftName;
+    }
+    public String getDraftName() { return draftName; }
+
+    public void setDraftColor(String draftColor) {
+        this.draftColor = draftColor;
+    }
+
+    public String getDraftColor() { return draftColor; }
 
 }

@@ -24,7 +24,7 @@ public class EditTaskController {
                          String status,
                          LocalDate deadline,
                          String location,
-                         List<User> assignedMembers){
+                         List<String> assignedMembers){
 
         final EditTaskInputData inputData = new EditTaskInputData(groupId, taskId, name, description, status, deadline, location,
                 assignedMembers);

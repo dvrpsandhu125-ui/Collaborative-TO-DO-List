@@ -1,6 +1,7 @@
 package use_case.create_edit_group;
 
 import entity.Group;
+import java.util.Map;
 
 import java.util.List;
 
@@ -11,4 +12,5 @@ public interface GroupDataAccessInterface {
     Group get(String groupId);
 
     List<Group> getGroupsByMember(String username);
+    Map<String, String> getGroupsForUser(String username);
 }

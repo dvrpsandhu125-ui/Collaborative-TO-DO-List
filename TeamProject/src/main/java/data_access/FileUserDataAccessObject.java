@@ -6,6 +6,11 @@ import use_case.change_password.ChangePasswordUserDataAccessInterface;
 import use_case.login.LoginUserDataAccessInterface;
 import use_case.logout.LogoutUserDataAccessInterface;
 import use_case.signup.SignupUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
+
+import use_case.create_edit_group.UserLookupInterface;
 
 import java.io.*;
 import java.util.HashMap;
@@ -15,18 +20,23 @@ import java.util.Map;
 /**
  * DAO for user data implemented using a File to persist the data.
  */
-public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
+public class FileUserDataAccessObject implements
+        SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
+        UserLookupInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface {
+        LogoutUserDataAccessInterface,
+        EditColorUserDataAccessInterface,
+        EditPasswordUserDataAccessInterface,
+        EditNameUserDataAccessInterface{
 
-    private static final String HEADER = "username,password, color";
+    private static final String HEADER = "userId,username,password,color";
 
     private final File csvFile;
     private final Map<String, Integer> headers = new LinkedHashMap<>();
     private final Map<String, User> accounts = new HashMap<>();
 
-    private String currentUsername;
+    private String currentUserId;
 
     /**
      * Construct this DAO for saving to and reading from a local file.
@@ -37,9 +47,10 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
     public FileUserDataAccessObject(String csvPath, UserFactory userFactory) {
 
         csvFile = new File(csvPath);
-        headers.put("username", 0);
-        headers.put("password", 1);
-        headers.put("color", 2);
+        headers.put("userId", 0);
+        headers.put("username", 1);
+        headers.put("password", 2);
+        headers.put("color", 3);
 
         if (csvFile.length() == 0) {
             save();
@@ -56,11 +67,12 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
                 String row;
                 while ((row = reader.readLine()) != null) {
                     final String[] col = row.split(",");
+                    final String userId = String.valueOf(col[headers.get("userId")]);
                     final String username = String.valueOf(col[headers.get("username")]);
                     final String password = String.valueOf(col[headers.get("password")]);
                     final String color = String.valueOf(col[headers.get("color")]);
-                    final User user = userFactory.create(username, password, color);
-                    accounts.put(username, user);
+                    final User user = userFactory.create(userId, username, password, color);
+                    accounts.put(userId, user);
                 }
             }
             catch (IOException ex) {
@@ -77,8 +89,8 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
             writer.newLine();
 
             for (User user : accounts.values()) {
-                final String line = String.format("%s,%s",
-                        user.getName(), user.getPassword(), user.getColor());
+                final String line = String.format("%s,%s,%s,%s",
+                        user.getUserId(), user.getName(), user.getPassword(), user.getColor());
                 writer.write(line);
                 writer.newLine();
             }
@@ -93,28 +105,51 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
 
     @Override
     public void save(User user) {
-        accounts.put(user.getName(), user);
+        accounts.put(user.getUserId(), user);
         this.save();
     }
 
     @Override
-    public User get(String username) {
-        return accounts.get(username);
+    public User getByUsername(String username) {
+        for (User user: accounts.values()) {
+            if (user.getName().equals(username)) {
+                return user;
+            }
+        }
+        return null;
     }
 
     @Override
-    public void setCurrentUsername(String name) {
-        currentUsername = name;
+    public String getCurrentUserId() {
+        return currentUserId;
     }
 
     @Override
-    public String getCurrentUsername() {
-        return currentUsername;
+    public void setCurrentUserId(String userId) {
+        this.currentUserId = userId;
     }
 
     @Override
-    public boolean existsByName(String identifier) {
-        return accounts.containsKey(identifier);
+    public User get(String userId) {
+        return accounts.get(userId);
+    }
+
+    @Override
+    public void updatePassword(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public void update(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
+    }
+
+    @Override
+    public void updateColor(User user) {
+        accounts.put(user.getUserId(), user);
+        save();
     }
 
     @Override
@@ -122,5 +157,29 @@ public class FileUserDataAccessObject implements SignupUserDataAccessInterface,
         // Replace the User object in the map
         accounts.put(user.getName(), user);
         save();
+    }
+
+    @Override
+    public boolean usernameTaken(String username){
+        return accounts.containsKey(username);
+    }
+
+    @Override
+    public boolean existsByName(String username) {
+        for (User user : accounts.values()) {
+            if (user.getName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    @Override
+    public boolean existsByUsername(String username) {
+        for (User user : accounts.values()) {
+            if (user.getName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

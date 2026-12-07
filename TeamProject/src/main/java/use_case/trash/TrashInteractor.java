@@ -16,8 +16,8 @@ public class TrashInteractor implements TrashInputBoundary {
     @Override
     public void moveToTrash(TrashInputData inputData) {
         Task task = dataAccess.getTask(inputData.getTaskId());
-        if (task == null) {
-            presenter.prepareFailView("Task not found.");
+        if (task == null || !task.getGroupId().equals(inputData.getGroupId())) {
+            presenter.prepareFailView("Task not found in this group.");
             return;
         }
         task.delete();
@@ -28,8 +28,8 @@ public class TrashInteractor implements TrashInputBoundary {
     @Override
     public void restore(TrashInputData inputData) {
         Task task = dataAccess.getTask(inputData.getTaskId());
-        if (task == null) {
-            presenter.prepareFailView("Task not found.");
+        if (task == null || !task.getGroupId().equals(inputData.getGroupId())) {
+            presenter.prepareFailView("Task not found in this group.");
             return;
         }
         task.restore();

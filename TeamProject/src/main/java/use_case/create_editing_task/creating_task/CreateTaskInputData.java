@@ -12,7 +12,7 @@ public class CreateTaskInputData {
     private final String status;
     private final LocalDate deadline;
     private final String location;
-    private final List<User> assignedMembers;
+    private final List<String> assignedMembers;
 
 
     public CreateTaskInputData(
@@ -22,7 +22,7 @@ public class CreateTaskInputData {
             String status,
             LocalDate deadline,
             String location,
-            List<User> assignedMembers) {
+            List<String> assignedMembers) {
 
         this.group_id = group_id;
         this.name = name;
@@ -50,7 +50,7 @@ public class CreateTaskInputData {
         return location;
     }
 
-    public List<User> getAssignedMembers() {
+    public List<String> getAssignedMembers() {
         return assignedMembers;
     }
 

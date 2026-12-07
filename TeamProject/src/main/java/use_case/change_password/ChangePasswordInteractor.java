@@ -35,6 +35,7 @@ public class ChangePasswordInteractor implements ChangePasswordInputBoundary {
             }
 
             User user = userFactory.create(
+                    existingUser.getUserId(),
                     existingUser.getName(),
                     changePasswordInputData.getPassword(),
                     existingUser.getColor()
