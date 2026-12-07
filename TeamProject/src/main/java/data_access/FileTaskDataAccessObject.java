@@ -113,13 +113,13 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
             for (Task task : tasks.values()) {
                 final List<String> assigneeNames = new ArrayList<>(task.getAssignedMembers());
                 final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
-                        task.getTask_id(),
                         task.getGroupId(),
+                        task.getTask_id(),
                         task.getTask_name(),
                         task.getTask_description() == null ? "" : task.getTask_description(),
                         task.getTask_status(),
-                        task.getDeadline() == null ? "" : task.getDeadline(),
                         task.getLocation() == null ? "" : task.getLocation(),
+                        task.getDeadline() == null ? "" : task.getDeadline(),
                         task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
                         String.join(";", assigneeNames),
                         task.isDeleted());
@@ -153,6 +153,6 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                 nextId = id + 1;
             }
         }
-        return nextId;
+        return nextId++;
     }
 }

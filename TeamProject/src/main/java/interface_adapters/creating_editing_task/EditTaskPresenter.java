@@ -9,11 +9,16 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
 
     private final TaskTableViewModel taskViewModel;
     private final EditTaskViewModel editTaskViewModel;
+    private Runnable onSuccess = () -> {};
 
 
     public EditTaskPresenter( TaskTableViewModel taskViewModel,  EditTaskViewModel editTaskViewModel) {
         this.taskViewModel = taskViewModel;
         this.editTaskViewModel = editTaskViewModel;
+    }
+
+    public void setOnSuccess(Runnable onSuccess) {
+        this.onSuccess = onSuccess;
     }
 
     @Override
@@ -30,6 +35,12 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
                 response.getDeadline(),
                 response.getLocation(),
                 response.getAssignedMembers());
+        for (Task oldTask : taskTableState.getTasks()) {
+            if (oldTask.getTask_id() == response.getTask_id()) {
+                newTask.setScheduledDateTime(oldTask.getScheduledDateTime());
+                break;
+            }
+        }
 
         taskTableState.updateTask(newTask);
         taskViewModel.notifyStateChanged();
@@ -45,5 +56,6 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
         final EditTaskState editTaskState = editTaskViewModel.getState();
         editTaskState.setError(error);
         editTaskViewModel.notifyStateChanged();
+        onSuccess.run();
     }
 }

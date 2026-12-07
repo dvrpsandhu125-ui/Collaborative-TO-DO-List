@@ -64,4 +64,12 @@ public class CreateGroupView extends JPanel implements GroupViewModelListener {
     public String getViewName() { return viewName; }
     public void setController(GroupController controller) { this.controller = controller; }
     public void setOnBack(Runnable onBack) { this.onBack = onBack; }
+
+    @Override
+    public void undoStateChanged() {
+        GroupState s = viewModel.getState();
+
+        nameField.setText(s.getGroupName());
+        errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
+    }
 }

@@ -9,12 +9,17 @@ public class CreateTaskPresenter implements CreateTaskOutputBoundary {
     private final TaskTableViewModel taskViewModel;
     private final CreateTaskViewModel createTaskViewModel;
     private final Task task;
+    private Runnable onSuccess = () -> {};
 
 
     public CreateTaskPresenter( TaskTableViewModel taskViewModel,  CreateTaskViewModel createTaskViewModel, Task task) {
         this.taskViewModel = taskViewModel;
         this.createTaskViewModel = createTaskViewModel;
         this.task = task;
+    }
+
+    public void setOnSuccess(Runnable onSuccess) {
+        this.onSuccess = onSuccess;
     }
 
     @Override
@@ -37,6 +42,7 @@ public class CreateTaskPresenter implements CreateTaskOutputBoundary {
 
         createTaskViewModel.setState(new CreateTaskState());
         createTaskViewModel.notifyStateChanged();
+        onSuccess.run();
 
     }
 

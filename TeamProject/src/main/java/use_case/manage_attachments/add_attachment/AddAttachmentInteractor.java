@@ -2,7 +2,7 @@ package use_case.manage_attachments.add_attachment;
 
 import use_case.manage_attachments.AttachmentDataAccessInterface;
 import use_case.create_edit_group.GroupDataAccessInterface;
-import use_case.manage_attachments.FileStorageGetaway;
+import use_case.manage_attachments.add_attachment.FileStorageGateway;
 import entity.Attachment;
 import entity.Group;
 

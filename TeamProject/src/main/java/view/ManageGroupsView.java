@@ -21,7 +21,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     private GroupController controller;
     private Runnable onBack = () -> { };
     private Runnable onCreateGroup = () -> { };
-    private Consumer<String> onInvite = groupId -> { };   // receives the group id
+    private Consumer<String> onInvite = groupId -> { };// receives the group id
+    private Consumer<String> onOpenTasks= groupId -> { };
 
     private final JPanel rowsPanel = new JPanel();
     private final Map<String, JTextField> nameFields = new LinkedHashMap<>();
@@ -117,6 +118,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
                     });
             JButton invite = new JButton("Invite");
             JButton leave = new JButton("Leave");
+            JButton openTasks = new JButton("Open Tasks");
+            openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
             leave.setEnabled(false);                       // no leave-group use case yet
             leave.setToolTipText("Not available yet");
 
@@ -126,6 +129,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
             row.add(nameField);
             row.add(invite);
             row.add(leave);
+            row.add(openTasks);
             rowsPanel.add(row);
             nameFields.put(group.getKey(), nameField);
         }
@@ -155,4 +159,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     public void setOnBack(Runnable onBack) { this.onBack = onBack; }
     public void setOnCreateGroup(Runnable r) { this.onCreateGroup = r; }
     public void setOnInvite(Consumer<String> onInvite) { this.onInvite = onInvite; }
+    public void setOnOpenTasks(Consumer<String> onOpenTasks) {
+        this.onOpenTasks = onOpenTasks;
+    }
 }

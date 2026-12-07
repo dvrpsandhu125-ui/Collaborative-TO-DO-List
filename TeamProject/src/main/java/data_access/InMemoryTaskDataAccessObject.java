@@ -6,12 +6,17 @@ import use_case.create_editing_task.EditTaskDataAccessInterface;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * In-memory implementation of the DAO for storing task data. This implementation does
  * NOT persist data between runs of the program.
  */
-public class InMemoryTaskDataAccessObject implements CreateTaskDataAccessInterface, EditTaskDataAccessInterface {
+public class InMemoryTaskDataAccessObject implements
+        CreateTaskDataAccessInterface,
+        EditTaskDataAccessInterface,
+        use_case.trash.TrashDataAccessInterface {
 
     private final Map<Integer, Task> tasks = new HashMap<>();
     private int nextId = 1;
@@ -30,6 +35,19 @@ public class InMemoryTaskDataAccessObject implements CreateTaskDataAccessInterfa
     @Override
     public int generateTaskId(){
         return nextId++;
+    }
+
+    @Override
+    public List<Task> getTasksByGroup(String groupId) {
+        List<Task> result = new ArrayList<>();
+
+        for (Task task : tasks.values()) {
+            if (task.getGroupId().equals(groupId)) {
+                result.add(task);
+            }
+        }
+
+        return result;
     }
 
 
