@@ -1,4 +1,5 @@
 package view;
+
 import interface_adapters.creating_editing_task.EditTaskViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModelListener;
@@ -55,7 +56,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         this.taskTableViewModel.addListener(this);
 
-        JPanel header = new JPanel(new GridLayout(1, 8));
+        JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
 
         header.setBackground(HEADER_COLOR);
 
@@ -102,7 +103,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         this.add(scrollPane, BorderLayout.CENTER);
         JPanel topPanel = new JPanel(new BorderLayout());
-
+      
+        JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        
+        createButton.setPreferredSize(new Dimension(150, 30));
+        centerPanel.add(createButton);
+      
         topPanel.add(backButton, BorderLayout.WEST);
         topPanel.add(createButton, BorderLayout.CENTER);
         topPanel.add(trashButton, BorderLayout.EAST);
@@ -148,41 +154,45 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
             if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
                 tasksPanel.add(createTaskRow(task));
             }
-        }
-
+          
         tasksPanel.revalidate();
         tasksPanel.repaint();
-    }
 
-    private JPanel createTaskRow(Task task) {
+        }
 
-        JPanel row = new JPanel(new GridLayout(1, 8, 6, 0));
-        row.setPreferredSize(new Dimension(0, 40));
-        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
-        row.add(new JLabel(task.getTask_name()));
-        row.add(new JLabel(task.getTask_description()));
-        row.add(new JLabel(task.getTask_status()));
+  private JPanel createTaskRow(Task task) {
 
-        row.add(new JLabel(
-                task.getDeadline() == null
-                        ? ""
-                        : task.getDeadline().toString()
-        ));
+    JPanel row = new JPanel(new GridLayout(1, 9, 6, 0));
+    row.setPreferredSize(new Dimension(0, 40));
+    row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
-        row.add(new JLabel(task.getLocation()));
+    row.add(new JLabel(task.getTask_name()));
+    row.add(new JLabel(task.getTask_description()));
+    row.add(new JLabel(task.getTask_status()));
 
-        JButton editButton = new JButton("Edit");
+    row.add(new JLabel(
+        task.getDeadline() == null
+            ? ""
+            : task.getDeadline().toString()
+    ));
 
-        editButton.addActionListener(evt -> openEditTask(task));
+    row.add(new JLabel(task.getLocation()));
+    row.add(new JLabel(
+        String.join(", ", task.getAssignedMembers())
+    ));
 
-        row.add(editButton);
+    JButton editButton = new JButton("Edit");
 
-        JButton pollButton = new JButton("Polls");
-        pollButton.addActionListener(evt -> onOpenPolls.accept(task));
-        row.add(pollButton);
+    editButton.addActionListener(evt -> openEditTask(task));
 
-        JButton attachmentButton = new JButton("Attachments");
+    row.add(editButton);
+
+    JButton pollButton = new JButton("Polls");
+    pollButton.addActionListener(evt -> onOpenPolls.accept(task));
+    row.add(pollButton);
+    
+    JButton attachmentButton = new JButton("Attachments");
 
         attachmentButton.addActionListener(
                 evt -> onOpenAttachments.accept(task)
@@ -190,66 +200,74 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         row.add(attachmentButton);
 
-        return row;
-    }
+    return row;
+  }
 
-    private void openCreateTask() {
-        CreateTaskState state = new CreateTaskState();
+  private void openCreateTask() {
+    CreateTaskState state = new CreateTaskState();
 
-        state.setGroupId(
-                taskTableViewModel.getState().getGroupId());
+    state.setGroupId(
+        taskTableViewModel.getState().getGroupId());
 
 
-        state.setAvailableMembers(
-                new ArrayList<>(
-                        taskTableViewModel.getState().getAvailableMembers()
-                )
-        );
+    state.setAvailableMembers(
+        new ArrayList<>(
+            taskTableViewModel.getState().getAvailableMembers()
+        )
+    );
 
-        createTaskViewModel.setState(state);
-        createTaskViewModel.notifyStateChanged();
-        onCreateTask.run();
-    }
+    createTaskViewModel.setState(state);
+    createTaskViewModel.notifyStateChanged();
+    onCreateTask.run();
+  }
 
-    private void openEditTask(Task task) {
-        EditTaskState state = new EditTaskState();
+  private void openEditTask(Task task) {
+    EditTaskState state = new EditTaskState();
 
-        state.setTaskId(task.getTask_id());
-        state.setGroupId(task.getGroupId());
-        state.setTaskName(task.getTask_name());
-        state.setDescription(task.getTask_description());
-        state.setStatus(task.getTask_status());
-        state.setDeadline(task.getDeadline());
-        state.setLocation(task.getLocation());
-        state.setAvailableMembers(
-                new ArrayList<>(
-                        taskTableViewModel.getState().getAvailableMembers()
-                )
-        );
-        editTaskViewModel.clearHistory();
-        editTaskViewModel.setState(state);
-        editTaskViewModel.notifyStateChanged();
-        onEditTask.run();
-    }
+    state.setTaskId(task.getTask_id());
+    state.setGroupId(task.getGroupId());
+    state.setTaskName(task.getTask_name());
+    state.setDescription(task.getTask_description());
+    state.setStatus(task.getTask_status());
+    state.setDeadline(task.getDeadline());
+    state.setLocation(task.getLocation());
+    state.setAvailableMembers(
+        new ArrayList<>(
+            taskTableViewModel.getState().getAvailableMembers()
+        )
+    );
 
-    public void setOnCreateTask(Runnable callback) {
-        this.onCreateTask = callback;
-    }
+    state.setAssignedMembers(
+        new ArrayList<>(task.getAssignedMembers())
+    );
+    editTaskViewModel.clearHistory();
+    editTaskViewModel.setState(state);
+    editTaskViewModel.notifyStateChanged();
+    onEditTask.run();
+  }
 
-    public void setOnEditTask(Runnable callback) {
-        this.onEditTask = callback;
-    }
-    public void setOnBack(Runnable callback) {
-        this.onBack = callback;
-    }
-    public void setOnOpenPolls(java.util.function.Consumer<Task> callback) {
-        this.onOpenPolls = callback;
-    }
-    public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
-        this.onOpenTrash = callback;
-    }
-    public void setOnOpenAttachments(
+  public void setOnCreateTask(Runnable callback) {
+    this.onCreateTask = callback;
+  }
+
+  public void setOnEditTask(Runnable callback) {
+    this.onEditTask = callback;
+  }
+
+  public void setOnBack(Runnable callback) {
+    this.onBack = callback;
+  }
+
+  public void setOnOpenPolls(java.util.function.Consumer<Task> callback) {
+    this.onOpenPolls = callback;
+  }
+
+  public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
+    this.onOpenTrash = callback;
+  }
+  public void setOnOpenAttachments(
             java.util.function.Consumer<Task> callback) {
         this.onOpenAttachments = callback;
     }
+
 }

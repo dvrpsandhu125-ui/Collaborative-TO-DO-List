@@ -23,149 +23,150 @@ import java.awt.event.ActionListener;
  */
 public class LoginView extends JPanel implements ActionListener, LoginViewModelListener {
 
-    private final LoginViewModel loginViewModel;
+  private final LoginViewModel loginViewModel;
 
-    private final JTextField usernameInputField = new JTextField(15);
-    private final JLabel loginErrorField = new JLabel();
+  private final JTextField usernameInputField = new JTextField(15);
+  private final JLabel loginErrorField = new JLabel();
 
-    private final JPasswordField passwordInputField = new JPasswordField(15);
+  private final JPasswordField passwordInputField = new JPasswordField(15);
 
-    private final JButton logIn;
-    private final JButton cancel;
-    private LoginController loginController = null;
-    private SignupViewModel signupViewModel;
-    private ViewManagerModel viewManagerModel;
+  private final JButton logIn;
+  private final JButton cancel;
+  private LoginController loginController = null;
+  private SignupViewModel signupViewModel;
+  private ViewManagerModel viewManagerModel;
 
-    public LoginView(LoginViewModel loginViewModel) {
+  public LoginView(LoginViewModel loginViewModel) {
 
-        this.loginViewModel = loginViewModel;
-        this.loginViewModel.addListener(this);
+    this.loginViewModel = loginViewModel;
+    this.loginViewModel.addListener(this);
 
-        final JLabel title = new JLabel("Login Screen");
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+    final JLabel title = new JLabel("Login Screen");
+    title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        final LabelTextPanel usernameInfo = new LabelTextPanel(
-                new JLabel("Username"), usernameInputField);
-        final LabelTextPanel passwordInfo = new LabelTextPanel(
-                new JLabel("Password"), passwordInputField);
+    final LabelTextPanel usernameInfo = new LabelTextPanel(
+        new JLabel("Username"), usernameInputField);
+    final LabelTextPanel passwordInfo = new LabelTextPanel(
+        new JLabel("Password"), passwordInputField);
 
-        final JPanel buttons = new JPanel();
-        logIn = new JButton("log in");
-        buttons.add(logIn);
-        cancel = new JButton("cancel");
-        buttons.add(cancel);
+    final JPanel buttons = new JPanel();
+    logIn = new JButton("log in");
+    buttons.add(logIn);
+    cancel = new JButton("cancel");
+    buttons.add(cancel);
 
-        final JLabel signupPrompt= new JLabel("Don't have an account yet?");
-        signupPrompt.setAlignmentX(Component.CENTER_ALIGNMENT);
-        final JButton signupButton= new JButton("Sign up");
+    final JLabel signupPrompt = new JLabel("Don't have an account yet?");
+    signupPrompt.setAlignmentX(Component.CENTER_ALIGNMENT);
+    final JButton signupButton = new JButton("Sign up");
 
-        signupButton.addActionListener(evt -> {
-            viewManagerModel.setState(SignupViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
+    signupButton.addActionListener(evt -> {
+      viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+      viewManagerModel.notifyViewChanged();
+    });
 
 
-        logIn.addActionListener(
-                new ActionListener() {
-                    public void actionPerformed(ActionEvent evt) {
-                        if (evt.getSource().equals(logIn)) {
-                            final LoginState currentState = loginViewModel.getState();
+    logIn.addActionListener(
+        new ActionListener() {
+          public void actionPerformed(ActionEvent evt) {
+            if (evt.getSource().equals(logIn)) {
+              final LoginState currentState = loginViewModel.getState();
 
-                            loginController.execute(
-                                    currentState.getUsername(),
-                                    currentState.getPassword()
-                            );
-                        }
-                    }
-                }
-        );
-
-        cancel.addActionListener(this);
-
-        usernameInputField.getDocument().addDocumentListener(new DocumentListener() {
-
-            private void documentListenerHelper() {
-                final LoginState currentState = loginViewModel.getState();
-                currentState.setUsername(usernameInputField.getText());
-                loginViewModel.setState(currentState);
+              loginController.execute(
+                  currentState.getUsername(),
+                  currentState.getPassword()
+              );
             }
+          }
+        }
+    );
 
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
+    cancel.addActionListener(this);
 
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
+    usernameInputField.getDocument().addDocumentListener(new DocumentListener() {
 
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-        });
+      private void documentListenerHelper() {
+        final LoginState currentState = loginViewModel.getState();
+        currentState.setUsername(usernameInputField.getText());
+        loginViewModel.setState(currentState);
+      }
 
-        this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+      @Override
+      public void insertUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
 
-        passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
+      @Override
+      public void removeUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
 
-            private void documentListenerHelper() {
-                final LoginState currentState = loginViewModel.getState();
-                currentState.setPassword(new String(passwordInputField.getPassword()));
-                loginViewModel.setState(currentState);
-            }
+      @Override
+      public void changedUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
+    });
 
-            @Override
-            public void insertUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
+    this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-            @Override
-            public void removeUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
+    passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
-            @Override
-            public void changedUpdate(DocumentEvent e) {
-                documentListenerHelper();
-            }
-        });
+      private void documentListenerHelper() {
+        final LoginState currentState = loginViewModel.getState();
+        currentState.setPassword(new String(passwordInputField.getPassword()));
+        loginViewModel.setState(currentState);
+      }
 
-        this.add(title);
-        this.add(usernameInfo);
-        this.add(loginErrorField);
-        this.add(passwordInfo);
-        this.add(buttons);
-        this.add(Box.createVerticalStrut(10));
-        this.add(signupPrompt);
-        this.add(signupButton);
-    }
+      @Override
+      public void insertUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
 
-    /**
-     * React to a button click that results in evt.
-     * @param evt the ActionEvent to react to
-     */
-    public void actionPerformed(ActionEvent evt) {
-        System.out.println("Click " + evt.getActionCommand());
-    }
+      @Override
+      public void removeUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
 
-    @Override
-    public void stateChanged() {
-        setFields(loginViewModel.getState());
-        loginErrorField.setText(loginViewModel.getState().getLoginError());
-    }
+      @Override
+      public void changedUpdate(DocumentEvent e) {
+        documentListenerHelper();
+      }
+    });
 
-    private void setFields(LoginState state) {
-        usernameInputField.setText(state.getUsername());
-    }
+    this.add(title);
+    this.add(usernameInfo);
+    this.add(loginErrorField);
+    this.add(passwordInfo);
+    this.add(buttons);
+    this.add(Box.createVerticalStrut(10));
+    this.add(signupPrompt);
+    this.add(signupButton);
+  }
 
-    public void setLoginController(LoginController loginController) {
-        this.loginController = loginController;
-    }
+  /**
+   * React to a button click that results in evt.
+   *
+   * @param evt the ActionEvent to react to
+   */
+  public void actionPerformed(ActionEvent evt) {
+    System.out.println("Click " + evt.getActionCommand());
+  }
 
-    public void setSignupNavigation(SignupViewModel signupViewModel, ViewManagerModel viewManagerModel){
-        this.signupViewModel= signupViewModel;
-        this.viewManagerModel= viewManagerModel;
-    }
+  @Override
+  public void stateChanged() {
+    setFields(loginViewModel.getState());
+    loginErrorField.setText(loginViewModel.getState().getLoginError());
+  }
+
+  private void setFields(LoginState state) {
+    usernameInputField.setText(state.getUsername());
+  }
+
+  public void setLoginController(LoginController loginController) {
+    this.loginController = loginController;
+  }
+
+  public void setSignupNavigation(SignupViewModel signupViewModel, ViewManagerModel viewManagerModel) {
+    this.signupViewModel = signupViewModel;
+    this.viewManagerModel = viewManagerModel;
+  }
 }

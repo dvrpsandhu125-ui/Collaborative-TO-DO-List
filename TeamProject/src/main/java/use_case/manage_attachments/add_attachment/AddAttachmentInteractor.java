@@ -13,34 +13,34 @@ import java.util.Locale;
 import java.util.Set;
 
 public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
-    public static final long MAX_FILE_BYTES = 10L * 1024 * 1024;
-    public static final int MAX_ATTACHMENTS_PER_TASK = 5;
-    public static final Set<String> ALLOWED_EXTENSIONS = new HashSet<>(
-            Arrays.asList("png", "jpg", "jpeg", "gif", "pdf", "docx", "txt"));
+  public static final long MAX_FILE_BYTES = 10L * 1024 * 1024;
+  public static final int MAX_ATTACHMENTS_PER_TASK = 5;
+  public static final Set<String> ALLOWED_EXTENSIONS = new HashSet<>(
+      Arrays.asList("png", "jpg", "jpeg", "gif", "pdf", "docx", "txt"));
 
-    private final TaskLookupInterface taskLookup;
-    private final GroupDataAccessInterface groupDataAccess;
-    private final AttachmentDataAccessInterface attachmentDataAccess;
-    private final FileStorageGateway storage;
-    private final AddAttachmentOutputBoundary presenter;
+  private final TaskLookupInterface taskLookup;
+  private final GroupDataAccessInterface groupDataAccess;
+  private final AttachmentDataAccessInterface attachmentDataAccess;
+  private final FileStorageGateway storage;
+  private final AddAttachmentOutputBoundary presenter;
 
-    public AddAttachmentInteractor(TaskLookupInterface taskLookup,
-                                   GroupDataAccessInterface groupDataAccess,
-                                   AttachmentDataAccessInterface attachmentDataAccess,
-                                   FileStorageGateway storage,
-                                   AddAttachmentOutputBoundary presenter) {
-        this.taskLookup = taskLookup;
-        this.groupDataAccess = groupDataAccess;
-        this.attachmentDataAccess = attachmentDataAccess;
-        this.storage = storage;
-        this.presenter = presenter;
-    }
+  public AddAttachmentInteractor(TaskLookupInterface taskLookup,
+                                 GroupDataAccessInterface groupDataAccess,
+                                 AttachmentDataAccessInterface attachmentDataAccess,
+                                 FileStorageGateway storage,
+                                 AddAttachmentOutputBoundary presenter) {
+    this.taskLookup = taskLookup;
+    this.groupDataAccess = groupDataAccess;
+    this.attachmentDataAccess = attachmentDataAccess;
+    this.storage = storage;
+    this.presenter = presenter;
+  }
 
-    @Override
-    public void execute(AddAttachmentInputData inputData) {
-        final String groupId = taskLookup.getGroupIdOfTask(inputData.getTaskId());
-        final Group group = groupId == null ? null : groupDataAccess.get(groupId);
-        final File file = inputData.getFile();
+  @Override
+  public void execute(AddAttachmentInputData inputData) {
+    final String groupId = taskLookup.getGroupIdOfTask(inputData.getTaskId());
+    final Group group = groupId == null ? null : groupDataAccess.get(groupId);
+    final File file = inputData.getFile();
 
         if (group == null) {
             presenter.prepareFailView("Task not found.");
@@ -60,32 +60,15 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
             upload(inputData, group, file);
         }
     }
+  }
 
-    private void upload(AddAttachmentInputData inputData, Group group, File file) {
-        final StoredFile stored;
-        try {
-            stored = storage.upload(file, "todo/" + group.getId());
-        } catch (StorageException e) {
-            presenter.prepareFailView("Upload failed. Please try again.");
-            return;
-        }
-
-        final Attachment attachment = new Attachment(inputData.getTaskId(), group.getId(), file.getName(),
-                stored.getUrl(), stored.getPublicId(), stored.getResourceType(),
-                stored.getSizeBytes(), inputData.getRequesterUsername());
-        try {
-            attachmentDataAccess.save(attachment);
-        } catch (RuntimeException e) {
-            try {
-                storage.delete(stored.getPublicId(), stored.getResourceType());   // avoid an orphaned file
-            } catch (StorageException ignored) {
-                // nothing more we can do
-            }
-            presenter.prepareFailView("The attachment could not be saved. Please try again.");
-            return;
-        }
-        presenter.prepareSuccessView(
-                new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl()));
+  private void upload(AddAttachmentInputData inputData, Group group, File file) {
+    final StoredFile stored;
+    try {
+      stored = storage.upload(file, "todo/" + group.getId());
+    } catch (StorageException e) {
+      presenter.prepareFailView("Upload failed. Please try again.");
+      return;
     }
 
     private boolean isAlreadyAttached(int taskId, String fileName) {
@@ -100,5 +83,26 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
     private static String extensionOf(String fileName) {
         final int dot = fileName.lastIndexOf('.');
         return dot < 0 ? "" : fileName.substring(dot + 1).toLowerCase(Locale.ROOT);
+    final Attachment attachment = new Attachment(inputData.getTaskId(), group.getId(), file.getName(),
+        stored.getUrl(), stored.getPublicId(), stored.getResourceType(),
+        stored.getSizeBytes(), inputData.getRequesterUsername());
+    try {
+      attachmentDataAccess.save(attachment);
+    } catch (RuntimeException e) {
+      try {
+        storage.delete(stored.getPublicId(), stored.getResourceType());   // avoid an orphaned file
+      } catch (StorageException ignored) {
+        // nothing more we can do
+      }
+      presenter.prepareFailView("The attachment could not be saved. Please try again.");
+      return;
     }
+    presenter.prepareSuccessView(
+        new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl()));
+  }
+
+  private static String extensionOf(String fileName) {
+    final int dot = fileName.lastIndexOf('.');
+    return dot < 0 ? "" : fileName.substring(dot + 1).toLowerCase(Locale.ROOT);
+  }
 }

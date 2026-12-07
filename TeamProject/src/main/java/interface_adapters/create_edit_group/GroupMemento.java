@@ -5,14 +5,14 @@ import java.util.Map;
 
 public class GroupMemento {
 
-    private final Map<String, String> draftGroupNames;
+  private final Map<String, String> draftGroupNames;
 
-    public GroupMemento(GroupState state) {
-        this.draftGroupNames =
-                new LinkedHashMap<>(state.getDraftGroupNames());
-    }
+  public GroupMemento(GroupState state) {
+    this.draftGroupNames =
+        new LinkedHashMap<>(state.getDraftGroupNames());
+  }
 
-    public Map<String, String> getDraftGroupNames() {
-        return new LinkedHashMap<>(draftGroupNames);
-    }
+  public Map<String, String> getDraftGroupNames() {
+    return new LinkedHashMap<>(draftGroupNames);
+  }
 }

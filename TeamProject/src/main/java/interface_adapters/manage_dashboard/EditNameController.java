@@ -4,28 +4,28 @@ import use_case.manage_dashboard.edit_name.EditNameInputBoundary;
 import use_case.manage_dashboard.edit_name.EditNameInputData;
 
 public class EditNameController {
-    /**
-     * Controller for the Edit Name Use Case.
-     */
-    private final EditNameInputBoundary editNameUseCaseInteractor;
+  /**
+   * Controller for the Edit Name Use Case.
+   */
+  private final EditNameInputBoundary editNameUseCaseInteractor;
 
-    public EditNameController(EditNameInputBoundary editNameUseCaseInteractor) {
-        this.editNameUseCaseInteractor = editNameUseCaseInteractor;
+  public EditNameController(EditNameInputBoundary editNameUseCaseInteractor) {
+    this.editNameUseCaseInteractor = editNameUseCaseInteractor;
 
-    }
+  }
 
-    /**
-     * Executes the Edit Name Use Case.
-     *
-     * @param userId the user ID whose username to change
-     * @param currentUsername the user whose username to change
-     * @param newUsername the user's color
-     */
-    public void execute(String userId, String currentUsername, String newUsername) {
-        final EditNameInputData editNameInputData = new EditNameInputData(userId, currentUsername, newUsername);
+  /**
+   * Executes the Edit Name Use Case.
+   *
+   * @param userId          the user ID whose username to change
+   * @param currentUsername the user whose username to change
+   * @param newUsername     the user's color
+   */
+  public void execute(String userId, String currentUsername, String newUsername) {
+    final EditNameInputData editNameInputData = new EditNameInputData(userId, currentUsername, newUsername);
 
-        editNameUseCaseInteractor.execute(editNameInputData);
+    editNameUseCaseInteractor.execute(editNameInputData);
 
-    }
+  }
 }
 

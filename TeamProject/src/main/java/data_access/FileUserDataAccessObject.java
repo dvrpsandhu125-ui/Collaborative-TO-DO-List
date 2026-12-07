@@ -16,170 +16,192 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * DAO for user data implemented using a File to persist the data.
  */
 public class FileUserDataAccessObject implements
-        SignupUserDataAccessInterface,
-        LoginUserDataAccessInterface,
-        UserLookupInterface,
-        ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface,
-        EditColorUserDataAccessInterface,
-        EditPasswordUserDataAccessInterface,
-        EditNameUserDataAccessInterface{
+    SignupUserDataAccessInterface,
+    LoginUserDataAccessInterface,
+    UserLookupInterface,
+    ChangePasswordUserDataAccessInterface,
+    LogoutUserDataAccessInterface,
+    EditColorUserDataAccessInterface,
+    EditPasswordUserDataAccessInterface,
+    EditNameUserDataAccessInterface {
 
-    private static final String HEADER = "userId,username,password,color";
+  private static final String HEADER = "userId,username,password,color";
 
-    private final File csvFile;
-    private final Map<String, Integer> headers = new LinkedHashMap<>();
-    private final Map<String, User> accounts = new HashMap<>();
+  private final File csvFile;
+  private final Map<String, Integer> headers = new LinkedHashMap<>();
+  private final Map<String, User> accounts = new HashMap<>();
 
-    private String currentUserId;
+  private String currentUserId;
 
-    /**
-     * Construct this DAO for saving to and reading from a local file.
-     * @param csvPath the path of the file to save to
-     * @param userFactory factory for creating user objects
-     * @throws RuntimeException if there is an IOException when accessing the file
-     */
-    public FileUserDataAccessObject(String csvPath, UserFactory userFactory) {
+  /**
+   * Construct this DAO for saving to and reading from a local file.
+   *
+   * @param csvPath     the path of the file to save to
+   * @param userFactory factory for creating user objects
+   * @throws RuntimeException if there is an IOException when accessing the file
+   */
+  public FileUserDataAccessObject(String csvPath, UserFactory userFactory) {
 
-        csvFile = new File(csvPath);
-        headers.put("userId", 0);
-        headers.put("username", 1);
-        headers.put("password", 2);
-        headers.put("color", 3);
+    csvFile = new File(csvPath);
+    headers.put("userId", 0);
+    headers.put("username", 1);
+    headers.put("password", 2);
+    headers.put("color", 3);
 
-        if (csvFile.length() == 0) {
-            save();
+    if (csvFile.length() == 0) {
+      save();
+    } else {
+
+      try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
+        final String header = reader.readLine();
+
+        if (!header.equals(HEADER)) {
+          throw new RuntimeException(String.format("header should be%n: %s%n but was:%n%s", HEADER, header));
         }
-        else {
 
-            try (BufferedReader reader = new BufferedReader(new FileReader(csvFile))) {
-                final String header = reader.readLine();
-
-                if (!header.equals(HEADER)) {
-                    throw new RuntimeException(String.format("header should be%n: %s%n but was:%n%s", HEADER, header));
-                }
-
-                String row;
-                while ((row = reader.readLine()) != null) {
-                    final String[] col = row.split(",");
-                    final String userId = String.valueOf(col[headers.get("userId")]);
-                    final String username = String.valueOf(col[headers.get("username")]);
-                    final String password = String.valueOf(col[headers.get("password")]);
-                    final String color = String.valueOf(col[headers.get("color")]);
-                    final User user = userFactory.create(userId, username, password, color);
-                    accounts.put(userId, user);
-                }
-            }
-            catch (IOException ex) {
-                throw new RuntimeException(ex);
-            }
+        String row;
+        while ((row = reader.readLine()) != null) {
+          final String[] col = row.split(",");
+          final String userId = String.valueOf(col[headers.get("userId")]);
+          final String username = String.valueOf(col[headers.get("username")]);
+          final String password = String.valueOf(col[headers.get("password")]);
+          final String color = String.valueOf(col[headers.get("color")]);
+          final User user = userFactory.create(userId, username, password, color);
+          accounts.put(userId, user);
         }
+      } catch (IOException ex) {
+        throw new RuntimeException(ex);
+      }
     }
 
-    private void save() {
-        final BufferedWriter writer;
-        try {
-            writer = new BufferedWriter(new FileWriter(csvFile));
-            writer.write(String.join(",", headers.keySet()));
-            writer.newLine();
+    initializeDefaultUsers();
+  }
 
-            for (User user : accounts.values()) {
-                final String line = String.format("%s,%s,%s,%s",
-                        user.getUserId(), user.getName(), user.getPassword(), user.getColor());
-                writer.write(line);
-                writer.newLine();
-            }
+  private void save() {
+    final BufferedWriter writer;
+    try {
+      writer = new BufferedWriter(new FileWriter(csvFile));
+      writer.write(String.join(",", headers.keySet()));
+      writer.newLine();
 
-            writer.close();
+      for (User user : accounts.values()) {
+        final String line = String.format("%s,%s,%s,%s",
+            user.getUserId(), user.getName(), user.getPassword(), user.getColor());
+        writer.write(line);
+        writer.newLine();
+      }
 
-        }
-        catch (IOException ex) {
-            throw new RuntimeException(ex);
-        }
+      writer.close();
+
+    } catch (IOException ex) {
+      throw new RuntimeException(ex);
     }
+  }
 
-    @Override
-    public void save(User user) {
-        accounts.put(user.getUserId(), user);
-        this.save();
-    }
+  @Override
+  public void save(User user) {
+    accounts.put(user.getUserId(), user);
+    this.save();
+  }
 
-    @Override
-    public User getByUsername(String username) {
-        for (User user: accounts.values()) {
-            if (user.getName().equals(username)) {
-                return user;
-            }
-        }
-        return null;
+  @Override
+  public User getByUsername(String username) {
+    for (User user : accounts.values()) {
+      if (user.getName().equals(username)) {
+        return user;
+      }
     }
+    return null;
+  }
 
-    @Override
-    public String getCurrentUserId() {
-        return currentUserId;
-    }
+  @Override
+  public String getCurrentUserId() {
+    return currentUserId;
+  }
 
-    @Override
-    public void setCurrentUserId(String userId) {
-        this.currentUserId = userId;
-    }
+  @Override
+  public void setCurrentUserId(String userId) {
+    this.currentUserId = userId;
+  }
 
-    @Override
-    public User get(String userId) {
-        return accounts.get(userId);
-    }
+  @Override
+  public User get(String userId) {
+    return accounts.get(userId);
+  }
 
-    @Override
-    public void updatePassword(User user) {
-        accounts.put(user.getUserId(), user);
-        save();
-    }
+  @Override
+  public void updatePassword(User user) {
+    accounts.put(user.getUserId(), user);
+    save();
+  }
 
-    @Override
-    public void update(User user) {
-        accounts.put(user.getUserId(), user);
-        save();
-    }
+  @Override
+  public void update(User user) {
+    accounts.put(user.getUserId(), user);
+    save();
+  }
 
-    @Override
-    public void updateColor(User user) {
-        accounts.put(user.getUserId(), user);
-        save();
-    }
+  @Override
+  public void updateColor(User user) {
+    accounts.put(user.getUserId(), user);
+    save();
+  }
 
-    @Override
-    public void changePassword(User user) {
-        // Replace the User object in the map
-        accounts.put(user.getName(), user);
-        save();
-    }
+  @Override
+  public void changePassword(User user) {
+    // Replace the User object in the map
+    accounts.put(user.getName(), user);
+    save();
+  }
 
-    @Override
-    public boolean usernameTaken(String username){
-        return accounts.containsKey(username);
-    }
+  @Override
+  public boolean usernameTaken(String username) {
+    return accounts.containsKey(username);
+  }
 
-    @Override
-    public boolean existsByName(String username) {
-        for (User user : accounts.values()) {
-            if (user.getName().equals(username)) {
-                return true;
-            }
-        }
-        return false;
+  @Override
+  public boolean existsByName(String username) {
+    for (User user : accounts.values()) {
+      if (user.getName().equals(username)) {
+        return true;
+      }
     }
-    @Override
-    public boolean existsByUsername(String username) {
-        for (User user : accounts.values()) {
-            if (user.getName().equals(username)) {
-                return true;
-            }
-        }
-        return false;
+    return false;
+  }
+
+  @Override
+  public boolean existsByUsername(String username) {
+    for (User user : accounts.values()) {
+      if (user.getName().equals(username)) {
+        return true;
+      }
     }
+    return false;
+  }
+
+  private void initializeDefaultUsers() {
+    createDefaultUser("Alice");
+    createDefaultUser("Bob");
+    createDefaultUser("Charlie");
+    createDefaultUser("David");
+  }
+
+  private void createDefaultUser(String username) {
+    if (!existsByName(username)) {
+      User user = new User(
+          UUID.randomUUID().toString(),
+          username,
+          "demo123",
+          "#000000"
+      );
+
+      save(user);
+    }
+  }
 }

@@ -82,10 +82,11 @@ import view.trash.TrashView;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
+
 /**
  * Constructs and connects the application's views, controllers,
  * use cases, presenters, and data access objects.
- *
+ * <p>
  * Also configures the availability poll feature, including
  * creating polls, voting, and closing polls.
  */

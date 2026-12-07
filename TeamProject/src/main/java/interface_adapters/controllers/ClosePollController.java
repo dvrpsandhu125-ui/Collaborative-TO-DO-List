@@ -14,20 +14,21 @@ import use_case.create_poll.CreatePollInputData;
  * to the close poll use case.
  */
 public class ClosePollController {
-    private final ClosePollInputBoundary interactor;
+  private final ClosePollInputBoundary interactor;
 
-    public ClosePollController(ClosePollInputBoundary interactor){
-        this.interactor= interactor;
-    }
-    /**
-     * Sends the selected option to the close poll use case for confirmation.
-     *
-     * @param pollId the identifier of the poll
-     * @param user the user attempting to close the poll
-     * @param selectedOption the option being confirmed
-     */
-    public void closePoll(int pollId, User user, PollOption selectedOption) {
-        ClosePollInputData inputData= new ClosePollInputData(pollId, user, selectedOption);
-        interactor.closePoll(inputData);
-    }
+  public ClosePollController(ClosePollInputBoundary interactor) {
+    this.interactor = interactor;
+  }
+
+  /**
+   * Sends the selected option to the close poll use case for confirmation.
+   *
+   * @param pollId         the identifier of the poll
+   * @param user           the user attempting to close the poll
+   * @param selectedOption the option being confirmed
+   */
+  public void closePoll(int pollId, User user, PollOption selectedOption) {
+    ClosePollInputData inputData = new ClosePollInputData(pollId, user, selectedOption);
+    interactor.closePoll(inputData);
+  }
 }
