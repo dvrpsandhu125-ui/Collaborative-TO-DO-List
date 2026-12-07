@@ -5,12 +5,16 @@ import java.util.ArrayList;
 import java.util.List;
 import use_case.trash.TrashOutputBoundary;
 import use_case.trash.TrashOutputData;
+import interface_adapters.creating_editing_task.TaskTableViewModel;
+import interface_adapters.creating_editing_task.TaskTableState;
 
 public class TrashPresenter implements TrashOutputBoundary {
     private final TrashViewModel viewModel;
+    private final TaskTableViewModel taskTableViewModel;
 
-    public TrashPresenter(TrashViewModel viewModel) {
+    public TrashPresenter(TrashViewModel viewModel, TaskTableViewModel taskTableViewModel) {
         this.viewModel = viewModel;
+        this.taskTableViewModel= taskTableViewModel;
     }
 
     @Override
@@ -20,6 +24,12 @@ public class TrashPresenter implements TrashOutputBoundary {
                 toItems(outputData.getTrashedTasks()),
                 outputData.getMessage(),
                 false);
+
+        TaskTableState state = taskTableViewModel.getState();
+        state.getTasks().clear();
+        state.getTasks().addAll(outputData.getActiveTasks());
+
+        taskTableViewModel.notifyStateChanged();
     }
 
     @Override

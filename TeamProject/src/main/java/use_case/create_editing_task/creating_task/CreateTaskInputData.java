@@ -50,7 +50,7 @@ public class CreateTaskInputData {
         return location;
     }
 
-    public List<User> getAssignedMembers() {
+    public List<String> getAssignedMembers() {
         return assignedMembers;
     }
 

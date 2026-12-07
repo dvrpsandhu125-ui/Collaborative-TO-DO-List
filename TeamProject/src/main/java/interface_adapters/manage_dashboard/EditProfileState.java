@@ -22,6 +22,9 @@ public class EditProfileState {
         userIdError = copy.userIdError;
         usernameError = copy.usernameError;
         colorError = copy.colorError;
+
+        draftName = copy.draftName;
+        draftColor = copy.draftColor;
     }
 
     public EditProfileState() {}

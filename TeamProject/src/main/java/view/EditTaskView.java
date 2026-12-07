@@ -2,6 +2,8 @@ package view;
 
 import entity.User;
 import interface_adapters.creating_editing_task.*;
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -15,9 +17,6 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.awt.Color;
 import java.util.Objects;
-
-import org.jdatepicker.JDatePicker;
-import org.jdatepicker.LocalDateModel;
 
 
 public class EditTaskView extends JPanel implements ActionListener, EditTaskViewModelListener {
@@ -50,6 +49,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     private final JButton editButton = new JButton("Edit Task");
     private final JButton cancelButton = new JButton("Cancel");
+    private Runnable onCancel;
     private final JButton undoButton = new JButton("Undo");
 
     public EditTaskView(EditTaskViewModel editTaskViewModel) {
@@ -134,17 +134,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
                 }
             }
         });
-        cancelButton.addActionListener(
-                new ActionListener() {
-                    @Override
-                    public void actionPerformed(ActionEvent evt) {
-                        editTaskViewModel.clearHistory();
-            //need to switch to TasktableView here
-                    }
-                }
-        );
-
-        undoButton.addActionListener(evt -> {editTaskViewModel.undo();});
+        cancelButton.addActionListener(evt -> {
+            if (onCancel != null) {
+                onCancel.run();
+            }
+        });
 
         nameField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -341,4 +335,8 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
 
     public void setEditTaskController(EditTaskController editTaskController) {
         this.editTaskController = editTaskController; }
+
+    public void setOnCancel(Runnable onCancel) {
+        this.onCancel = onCancel;
+    }
 }

@@ -35,6 +35,8 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     private EditNameController editNameController;
     private EditPasswordController editPasswordController;
 
+    private boolean updatingFields= false;
+
     private final JButton backButton = new JButton("Back");
     private final JButton saveChangesButton = new JButton("Save Changes");
     private final JButton cancelButton = new JButton("Cancel");
@@ -77,8 +79,28 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final EditProfileState state = editProfileViewModel.getState();
         editUsernameInputField.setText(state.getName());
         editPasswordInputField.setText("");
+        String savedColor= state.getColor();
         if (!state.getColor().isEmpty()) {
-            editColorChooser.setColor(Color.decode(state.getColor()));
+            try{
+                if (savedColor.startsWith("#")){
+                    editColorChooser.setColor(Color.decode(savedColor));
+                } else {
+                    Color namedColor = switch (savedColor.toLowerCase()) {
+                        case "blue" -> Color.BLUE;
+                        case "red" -> Color.RED;
+                        case "green" -> Color.GREEN;
+                        case "yellow" -> Color.YELLOW;
+                        case "pink" -> Color.PINK;
+                        case "orange" -> Color.ORANGE;
+                        case "black" -> Color.BLACK;
+                        case "white" -> Color.WHITE;
+                        default -> Color.BLUE;
+                    };
+                    editColorChooser.setColor(namedColor);
+                }
+            } catch (IllegalArgumentException e){
+                editColorChooser.setColor(Color.BLUE);
+            }
         }
         usernameErrorLabel.setText("");
         passwordErrorLabel.setText("");
@@ -97,18 +119,26 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final String newName = editUsernameInputField.getText();
         final String newPassword = new String(editPasswordInputField.getPassword());
         final String newColor = toHex(editColorChooser.getColor());
-        String color = state.getColor();
 
         // Only call use cases for fields that changed. Name goes last,
         // since the other two need the current username.
         if (!newPassword.isEmpty()) {
             editPasswordController.execute(userId, newPassword);
+            if (!state.getPasswordError().isEmpty()) {
+                return;
+            }
         }
         if (!newColor.equalsIgnoreCase(state.getColor())) {
             editColorController.execute(userId, newColor);
+            if (!state.getColorError().isEmpty()) {
+                return;
+            }
         }
         if (!newName.equals(currentName)) {
             editNameController.execute(userId, currentName, newName);
+            if (!state.getNameError().isEmpty()) {
+                return;
+            }
         }
 
         // The controllers run immediately, so the presenters have already
@@ -191,7 +221,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
             new Color(0x6B3A6E),
             new Color(0x8A2F55),
             new Color(0x7A2E3A),
-            new Color(0x7A2E3A),
+            new Color(0x7A123A),
             new Color(0x8A3B1F),
             new Color(0x6E4A1E),
     };
@@ -199,7 +229,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     private static final String[] PRESET_NAMES = {
             "Midnight", "Navy", "Ocean", "Cobalt", "Indigo", "Steel Blue",
             "Deep Teal", "Teal", "Pine", "Forest", "Slate", "Charcoal",
-            "Violet", "Plum", "Berry", "Wine", "Rust", "Bronze",
+            "Violet", "Plum", "Berry", "Wine", "Rust", "Sunset", "Brown",
     };
 
     // A grid of clickable color squares that replaces the JColorChooser's default tabs.
@@ -270,6 +300,23 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
 
     public void setEditColorController(EditColorController controller) {
         this.editColorController = controller;
+    }
+
+    @Override
+    public void undoStateChanged() {
+        final EditProfileState state = editProfileViewModel.getState();
+
+        updatingFields = true;
+
+        editUsernameInputField.setText(state.getDraftName());
+
+        try {
+            editColorChooser.setColor(Color.decode(state.getDraftColor()));
+        } catch (IllegalArgumentException e) {
+            editColorChooser.setColor(Color.BLUE);
+        }
+
+        updatingFields = false;
     }
 
 }
