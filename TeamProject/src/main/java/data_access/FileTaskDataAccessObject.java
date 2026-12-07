@@ -76,12 +76,12 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                     final LocalDate deadline = deadlineText.isEmpty() ? null : LocalDate.parse(deadlineText);
                     final LocalDateTime scheduled = scheduledText.isEmpty() ? null : LocalDateTime.parse(scheduledText);
 
-                    final List<User> assignees = new ArrayList<>();
+                    final List<String> assignees = new ArrayList<>();
                     if (!assigneeText.isEmpty()) {
                         for (String userId : assigneeText.split(";")) {
                             final User user = userDataAccessObject.get(userId);
                             if (user != null) {
-                                assignees.add(user);
+                                assignees.add(userId);
                             }
                         }
                     }
@@ -112,17 +112,17 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
 
             for (Task task : tasks.values()) {
                 final List<String> assigneeIds = new ArrayList<>();
-                for (User user: task.getAssignedMembers()){
-                    assigneeIds.add(user.getUserId());
+                for (String userId: task.getAssignedMembers()){
+                    assigneeIds.add(userId);
                 }
                 final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
-                        task.getTask_id(),
                         task.getGroupId(),
+                        task.getTask_id(),
                         task.getTask_name(),
                         task.getTask_description() == null ? "" : task.getTask_description(),
                         task.getTask_status(),
-                        task.getDeadline() == null ? "" : task.getDeadline(),
                         task.getLocation() == null ? "" : task.getLocation(),
+                        task.getDeadline() == null ? "" : task.getDeadline(),
                         task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
                         String.join(";", assigneeIds),
                         task.isDeleted());
@@ -156,6 +156,6 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                 nextId = id + 1;
             }
         }
-        return nextId;
+        return nextId++;
     }
 }

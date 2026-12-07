@@ -1,10 +1,16 @@
 package view;
 
+import interface_adapters.ViewManagerModel;
 import interface_adapters.login.LoginController;
 import interface_adapters.login.LoginState;
 import interface_adapters.login.LoginViewModel;
 
 import interface_adapters.login.LoginViewModelListener;
+import interface_adapters.signup.SignupViewModel;
+
+import interface_adapters.ViewManagerModel;
+import interface_adapters.signup.SignupViewModel;
+
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -27,6 +33,8 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
     private final JButton logIn;
     private final JButton cancel;
     private LoginController loginController = null;
+    private SignupViewModel signupViewModel;
+    private ViewManagerModel viewManagerModel;
 
     public LoginView(LoginViewModel loginViewModel) {
 
@@ -46,6 +54,16 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         buttons.add(logIn);
         cancel = new JButton("cancel");
         buttons.add(cancel);
+
+        final JLabel signupPrompt= new JLabel("Don't have an account yet?");
+        signupPrompt.setAlignmentX(Component.CENTER_ALIGNMENT);
+        final JButton signupButton= new JButton("Sign up");
+
+        signupButton.addActionListener(evt -> {
+            viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+            viewManagerModel.notifyViewChanged();
+        });
+
 
         logIn.addActionListener(
                 new ActionListener() {
@@ -119,6 +137,9 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         this.add(loginErrorField);
         this.add(passwordInfo);
         this.add(buttons);
+        this.add(Box.createVerticalStrut(10));
+        this.add(signupPrompt);
+        this.add(signupButton);
     }
 
     /**
@@ -141,5 +162,10 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
 
     public void setLoginController(LoginController loginController) {
         this.loginController = loginController;
+    }
+
+    public void setSignupNavigation(SignupViewModel signupViewModel, ViewManagerModel viewManagerModel){
+        this.signupViewModel= signupViewModel;
+        this.viewManagerModel= viewManagerModel;
     }
 }

@@ -6,14 +6,16 @@ import use_case.change_password.ChangePasswordUserDataAccessInterface;
 import use_case.login.LoginUserDataAccessInterface;
 import use_case.logout.LogoutUserDataAccessInterface;
 import use_case.signup.SignupUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
+
+import use_case.create_edit_group.UserLookupInterface;
 
 import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
-import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
-import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
 
 /**
  * DAO for user data implemented using a File to persist the data.
@@ -21,6 +23,7 @@ import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterfa
 public class FileUserDataAccessObject implements
         SignupUserDataAccessInterface,
         LoginUserDataAccessInterface,
+        UserLookupInterface,
         ChangePasswordUserDataAccessInterface,
         LogoutUserDataAccessInterface,
         EditColorUserDataAccessInterface,
@@ -138,11 +141,6 @@ public class FileUserDataAccessObject implements
     }
 
     @Override
-    public boolean usernameTaken(String username) {
-        return existsByName(username);
-    }
-
-    @Override
     public void update(User user) {
         accounts.put(user.getUserId(), user);
         save();
@@ -155,14 +153,33 @@ public class FileUserDataAccessObject implements
     }
 
     @Override
-    public boolean existsByName(String identifier) {
-        return getByUsername(identifier) != null;
+    public void changePassword(User user) {
+        // Replace the User object in the map
+        accounts.put(user.getName(), user);
+        save();
     }
 
     @Override
-    public void changePassword(User user) {
-        // Replace the User object in the map
-        accounts.put(user.getUserId(), user);
-        save();
+    public boolean usernameTaken(String username){
+        return accounts.containsKey(username);
+    }
+
+    @Override
+    public boolean existsByName(String username) {
+        for (User user : accounts.values()) {
+            if (user.getName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
+    }
+    @Override
+    public boolean existsByUsername(String username) {
+        for (User user : accounts.values()) {
+            if (user.getName().equals(username)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

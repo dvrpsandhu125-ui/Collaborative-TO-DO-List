@@ -4,11 +4,14 @@ import data_access.PollDataAccessInterface;
 import interface_adapters.controllers.CreatePollController;
 import interface_adapters.controllers.VoteOnPollController;
 import interface_adapters.controllers.ClosePollController;
+import interface_adapters.view_models.PollViewModel;
 import view.CreatePollView;
 import view.PollView;
 import entity.AvailabilityPoll;
 import entity.Task;
 import entity.User;
+
+import java.util.ArrayList;
 
 import javax.swing.*;
 import java.awt.*;
@@ -23,18 +26,20 @@ public class PollDashboardView extends JPanel {
     private final ClosePollController closePollController;
     private final Task task;
     private final User creator;
+    private final PollViewModel viewModel;
 
     private List <AvailabilityPoll> polls;
 
     public PollDashboardView(PollDataAccessInterface dataAccess, CreatePollController createPollController,
                              VoteOnPollController voteController, ClosePollController closePollController,
-                             Task task, User creator){
+                             Task task, User creator, PollViewModel viewModel){
         this.dataAccess= dataAccess;
         this.createPollController = createPollController;
         this.voteController= voteController;
         this.closePollController= closePollController;
         this.task= task;
         this.creator = creator;
+        this.viewModel= viewModel;
 
         setLayout(new BorderLayout(10, 10));
 
@@ -54,7 +59,8 @@ public class PollDashboardView extends JPanel {
             frame.setSize(450, 400);
             frame.setLocationRelativeTo(this);
 
-            CreatePollView createPollView = new CreatePollView(createPollController, task, creator, this::refreshPolls);
+            CreatePollView createPollView = new CreatePollView(createPollController, task, creator,
+                    this::refreshPolls, viewModel);
 
             frame.add(createPollView);
             frame.setVisible(true);
@@ -133,8 +139,16 @@ public class PollDashboardView extends JPanel {
 
     private void refreshPolls() {
         pollListModel.clear();
-
         polls= dataAccess.getAll();
+
+        List<AvailabilityPoll> taskPolls = new ArrayList<>();
+
+        for (AvailabilityPoll poll : polls) {
+            if (poll.getTask().getTask_id() == task.getTask_id()) {
+                taskPolls.add(poll);
+            }
+        }
+        polls = taskPolls;
 
         for (AvailabilityPoll poll: polls){
             String status = poll.isClosed() ? "Closed" : "Open";

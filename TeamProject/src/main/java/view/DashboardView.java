@@ -27,12 +27,16 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     private final DashboardViewModel dashboardViewModel;
     private SwitchGroupsController switchGroupsController;
     private EditProfileView editProfileView;
+    private Runnable onAddGroup = () -> {};
+    private Runnable onManageGroups = () -> {};
+    private Runnable onLogout = () -> {};
 
     private final JLabel welcomeLabel = new JLabel();
     private final JButton editProfileLink = new JButton("<html><u>Edit profile</u></html>");
     private final JPanel groupListPanel = new JPanel();
     private final JButton addGroupButton = new JButton("Add group");
     private final JButton manageGroupsButton = new JButton("Manage groups");
+    private final JButton logoutButton = new JButton("Logout");
 
     public DashboardView(DashboardViewModel dashboardViewModel) {
         this.dashboardViewModel = dashboardViewModel;
@@ -63,11 +67,14 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
         manageGroupsButton.setActionCommand(MANAGE_GROUPS_COMMAND);
         addGroupButton.addActionListener(this);
         manageGroupsButton.addActionListener(this);
+        logoutButton.setActionCommand("logout");
+        logoutButton.addActionListener(this);
 
         final JPanel bottomButtons = new JPanel();
         bottomButtons.add(addGroupButton);
         bottomButtons.add(manageGroupsButton);
         bottomButtons.setAlignmentX(Component.CENTER_ALIGNMENT);
+        bottomButtons.add(logoutButton);
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
@@ -119,10 +126,13 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
             openEditProfile();
         }
         else if (ADD_GROUP_COMMAND.equals(command)) {
-            JOptionPane.showMessageDialog(this, "Add group not implemented yet.");
+            onAddGroup.run();
         }
         else if (MANAGE_GROUPS_COMMAND.equals(command)) {
-            JOptionPane.showMessageDialog(this, "Manage groups not implemented yet.");
+            onManageGroups.run();
+        }
+        else if ("logout".equals(command)) {
+            onLogout.run();
         }
         else {
             // Any other button is a group row; its action command is the group ID.
@@ -155,5 +165,17 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
 
     public void setEditProfileView(EditProfileView editProfileView) {
         this.editProfileView = editProfileView;
+    }
+
+    public void setOnAddGroup(Runnable onAddGroup) {
+        this.onAddGroup = onAddGroup;
+    }
+
+    public void setOnManageGroups(Runnable onManageGroups) {
+        this.onManageGroups = onManageGroups;
+    }
+
+    public void setOnLogout(Runnable onLogout) {
+        this.onLogout = onLogout;
     }
 }

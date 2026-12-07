@@ -5,6 +5,7 @@ import entity.Task;
 import entity.User;
 import interface_adapters.memento.MementoHistory;
 import interface_adapters.view_models.PollMemento;
+import interface_adapters.view_models.PollViewModel;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,21 +17,24 @@ public class CreatePollView extends JPanel{
     private final CreatePollController controller;
     private final Task task;
     private final User creator;
+    private final PollViewModel viewModel;
 
     private final JTextField dateTimeField;
     private final JTextField titleField;
     private final DefaultListModel<String> optionsModel;
+    private final JList<String> optionsList;
 
     private final List<LocalDateTime> options = new ArrayList<>();
 
     private final Runnable onPollCreated;
     private final MementoHistory<PollMemento> history = new MementoHistory<>();
 
-    public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated){
+    public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel){
         this.controller= controller;
         this.task= task;
         this.creator= creator;
         this.onPollCreated= onPollCreated;
+        this.viewModel= viewModel;
 
         setLayout(new BorderLayout());
 
@@ -58,14 +62,18 @@ public class CreatePollView extends JPanel{
 
         JButton addOptionButton = new JButton("Add Option");
         JButton createPollButton = new JButton("Create Poll");
+        JButton removeOptionButton = new JButton("Remove Selected Option");
 
         form.add(addOptionButton);
+        form.add(removeOptionButton);
         form.add(createPollButton);
 
         add(form, BorderLayout.NORTH);
-        add(new JScrollPane(new JList<>(optionsModel)), BorderLayout.CENTER);
+        optionsList = new JList<>(optionsModel);
+        add(new JScrollPane(optionsList), BorderLayout.CENTER);
 
         addOptionButton.addActionListener(e -> addOption());
+        removeOptionButton.addActionListener(e -> removeOption());
         createPollButton.addActionListener(e -> createPoll());
     }
 
@@ -88,12 +96,22 @@ public class CreatePollView extends JPanel{
 
     private void createPoll() {
         try {
+            viewModel.setSuccess(false);
+            viewModel.setMessage(null);
+
             controller.createPoll(titleField.getText(), task, creator, options);
             history.clear();
             onPollCreated.run();
 
             JOptionPane.showMessageDialog(this, "Poll successfully created!");
 
+
+            if (viewModel.isSuccess()) {
+                onPollCreated.run();
+                JOptionPane.showMessageDialog(this, "Poll successfully created!");
+            } else {
+                JOptionPane.showMessageDialog(this, viewModel.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -112,5 +130,16 @@ public class CreatePollView extends JPanel{
         for (LocalDateTime option : options) {
             optionsModel.addElement(option.toString());
         }
+    }
+    private void removeOption() {
+        int selectedIndex = optionsList.getSelectedIndex();
+
+        if (selectedIndex == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an option to remove.");
+            return;
+        }
+
+        options.remove(selectedIndex);
+        optionsModel.remove(selectedIndex);
     }
 }

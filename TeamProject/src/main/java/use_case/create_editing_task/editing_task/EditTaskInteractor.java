@@ -30,6 +30,7 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
             editTaskPresenter.prepareFailView("The description cannot exceed 200 characters.");
         }
         else{
+            Task existingTask = editTaskDataAccessObject.getTask(editTaskInputData.getTask_id());
             final Task task = new Task(editTaskInputData.getGroup_id(),
                     editTaskInputData.getTask_id(),
                     editTaskInputData.getName(),
@@ -39,6 +40,10 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
                     editTaskInputData.getLocation(),
                     editTaskInputData.getAssignedMembers()
             );
+
+            if (existingTask != null) {
+                task.setScheduledDateTime(existingTask.getScheduledDateTime());
+            }
 
             editTaskDataAccessObject.saveTask(task);
 
