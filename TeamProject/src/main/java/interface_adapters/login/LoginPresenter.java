@@ -59,6 +59,7 @@ public class LoginPresenter implements LoginOutputBoundary {
         dashboardState.setGroups(userGroups);
         dashboardViewModel.notifyStateChanged();
         final User user = userDataAccessObject.get(response.getUserId());
+        editProfileViewModel.getState().setUserId(user.getUserId());
         editProfileViewModel.getState().setName(user.getName());
         editProfileViewModel.getState().setColor(user.getColor());
         this.loggedInViewModel.notifyStateChanged();

@@ -35,6 +35,8 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     private EditNameController editNameController;
     private EditPasswordController editPasswordController;
 
+    private boolean updatingFields= false;
+
     private final JButton backButton = new JButton("Back");
     private final JButton saveChangesButton = new JButton("Save Changes");
     private final JButton cancelButton = new JButton("Cancel");
@@ -213,7 +215,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
             new Color(0x6B3A6E),
             new Color(0x8A2F55),
             new Color(0x7A2E3A),
-            new Color(0x7A2E3A),
+            new Color(0x7A123A),
             new Color(0x8A3B1F),
             new Color(0x6E4A1E),
     };
@@ -221,7 +223,7 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     private static final String[] PRESET_NAMES = {
             "Midnight", "Navy", "Ocean", "Cobalt", "Indigo", "Steel Blue",
             "Deep Teal", "Teal", "Pine", "Forest", "Slate", "Charcoal",
-            "Violet", "Plum", "Berry", "Wine", "Rust", "Bronze",
+            "Violet", "Plum", "Berry", "Wine", "Rust", "Sunset", "Brown",
     };
 
     // A grid of clickable color squares that replaces the JColorChooser's default tabs.
