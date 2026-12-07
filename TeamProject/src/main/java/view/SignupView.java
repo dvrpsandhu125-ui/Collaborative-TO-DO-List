@@ -190,84 +190,13 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
             public void removeUpdate(DocumentEvent e) {
                 documentListenerHelper();
             }
-          }
-        }
-    );
 
-    toLogin.addActionListener(
-        new ActionListener() {
-          public void actionPerformed(ActionEvent evt) {
-            signupController.switchToLoginView();
-          }
-        }
-    );
-
-    cancel.addActionListener(this);
-
-    addUsernameListener();
-    addPasswordListener();
-    addRepeatPasswordListener();
-
-    this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
-    this.add(title);
-    this.add(usernameInfo);
-    this.add(passwordInfo);
-    this.add(repeatPasswordInfo);
-    this.add(buttons);
-  }
-
-  private void addUsernameListener() {
-    usernameInputField.getDocument().addDocumentListener(new DocumentListener() {
-
-      private void documentListenerHelper() {
-        final SignupState currentState = signupViewModel.getState();
-        currentState.setUsername(usernameInputField.getText());
-        signupViewModel.setState(currentState);
-      }
-
-      @Override
-      public void insertUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
-
-      @Override
-      public void removeUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
-
-      @Override
-      public void changedUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                documentListenerHelper();
+            }
     });
-  }
-
-  private void addPasswordListener() {
-    passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
-
-      private void documentListenerHelper() {
-        final SignupState currentState = signupViewModel.getState();
-        currentState.setPassword(new String(passwordInputField.getPassword()));
-        signupViewModel.setState(currentState);
-      }
-
-      @Override
-      public void insertUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
-
-      @Override
-      public void removeUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
-
-      @Override
-      public void changedUpdate(DocumentEvent e) {
-        documentListenerHelper();
-      }
-    });
-  }
+}
 
   private void addRepeatPasswordListener() {
     repeatPasswordInputField.getDocument().addDocumentListener(new DocumentListener() {
