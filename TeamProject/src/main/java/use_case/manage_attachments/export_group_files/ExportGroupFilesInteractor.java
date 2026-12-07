@@ -26,15 +26,15 @@ public class ExportGroupFilesInteractor implements ExportGroupFilesInputBoundary
   private final FileDownloader downloader;
   private final ExportGroupFilesOutputBoundary presenter;
 
-  public ExportGroupFilesInteractor(GroupDataAccessInterface groupDataAccess,
-                                    InMemoryAttachmentDataAccessObject attachmentDataAccess,
-                                    FileDownloader downloader,
-                                    ExportGroupFilesOutputBoundary presenter) {
-    this.groupDataAccess = groupDataAccess;
-    this.attachmentDataAccess = attachmentDataAccess;
-    this.downloader = downloader;
-    this.presenter = presenter;
-  }
+    public ExportGroupFilesInteractor(GroupDataAccessInterface groupDataAccess,
+                                      AttachmentDataAccessInterface attachmentDataAccess,
+                                      FileDownloader downloader,
+                                      ExportGroupFilesOutputBoundary presenter) {
+        this.groupDataAccess = groupDataAccess;
+        this.attachmentDataAccess = attachmentDataAccess;
+        this.downloader = downloader;
+        this.presenter = presenter;
+    }
 
   @Override
   public void execute(ExportGroupFilesInputData inputData) {
