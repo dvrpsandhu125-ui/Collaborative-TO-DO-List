@@ -42,8 +42,8 @@ public final class UIStyle {
 
     private static void applyTo(Component component, boolean onSurface) {
         if (component instanceof JColorChooser) {
-            onSurface = true;
-            component.setBackground(SURFACE);
+            styleColorChooser((Container) component);
+            return;
         }
         if (component instanceof JScrollPane) {
             onSurface = true;
@@ -76,6 +76,15 @@ public final class UIStyle {
         if (component instanceof Container) {
             for (Component child : ((Container) component).getComponents()) {
                 applyTo(child, onSurface);
+            }
+        }
+    }
+
+    private static void styleColorChooser(Container container) {
+        container.setBackground(SURFACE);
+        for (Component child : container.getComponents()) {
+            if (child instanceof Container && ((Container) child).getComponentCount() > 0) {
+                styleColorChooser((Container) child);
             }
         }
     }
