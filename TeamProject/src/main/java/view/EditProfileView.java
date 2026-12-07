@@ -198,6 +198,23 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         colorErrorLabel.setText(editProfileViewModel.getState().getColorError());
     }
 
+    @Override
+    public void undoStateChanged() {
+        final EditProfileState state = editProfileViewModel.getState();
+
+        updatingFields = true;
+
+        editUsernameInputField.setText(state.getDraftName());
+
+        try {
+            editColorChooser.setColor(Color.decode(state.getDraftColor()));
+        } catch (IllegalArgumentException e) {
+            editColorChooser.setColor(Color.BLUE);
+        }
+
+        updatingFields = false;
+    }
+
 
     private static final Color[] PRESET_COLORS = {
             new Color(0x1C2541),

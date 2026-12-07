@@ -45,6 +45,8 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
         // "Welcome, name!"
         welcomeLabel.setFont(welcomeLabel.getFont().deriveFont(Font.BOLD, 22f));
         welcomeLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        welcomeLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
 
         // "Edit profile" styled as an underlined link under the greeting
         editProfileLink.setBorderPainted(false);
@@ -92,8 +94,16 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     /** Redraws the greeting and the group rows from the current state. */
     private void refresh() {
         final DashboardState state = dashboardViewModel.getState();
-        welcomeLabel.setText("Welcome, " + state.getUsername() + "!");
-
+        final String rawName = state.getUsername() == null ? "" : state.getUsername();
+        final String color = state.getColor();
+        if (color != null && !color.isEmpty()) {
+            // Escape < > & so a username can't break the HTML
+            final String safeName = rawName.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+            welcomeLabel.setText("<html>Welcome, <font color='" + color + "'>" + safeName + "</font>!</html>");
+        }
+        else {
+            welcomeLabel.setText("Welcome, " + rawName + "!");
+        }
         groupListPanel.removeAll();
         final Map<String, String> groups = state.getGroups();
 
