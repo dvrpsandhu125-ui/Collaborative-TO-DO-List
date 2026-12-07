@@ -59,6 +59,11 @@ public class AddMembersView extends JPanel implements GroupViewModelListener {
         errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
     }
 
+    @Override
+    public void undoStateChanged() {
+        // No action needed if AddMembersView does not use undo functionality.
+    }
+
     public String getViewName() { return viewName; }
     public void setController(GroupController controller) { this.controller = controller; }
     public void setOnBack(Runnable onBack) { this.onBack = onBack; }
