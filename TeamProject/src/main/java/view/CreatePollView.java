@@ -1,11 +1,11 @@
 package view;
 
-import interface_adapters.controllers.CreatePollController;
+import interface_adapters.poll.presenters.CreatePollController;
 import entity.Task;
 import entity.User;
 import interface_adapters.memento.MementoHistory;
-import interface_adapters.view_models.PollMemento;
-import interface_adapters.view_models.PollViewModel;
+import interface_adapters.poll.presenters.PollMemento;
+import interface_adapters.poll.presenters.PollViewModel;
 
 import javax.swing.*;
 import java.awt.*;

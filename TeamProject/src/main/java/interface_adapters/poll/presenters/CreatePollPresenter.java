@@ -1,6 +1,5 @@
-package interface_adapters.presenters;
+package interface_adapters.poll.presenters;
 
-import interface_adapters.view_models.PollViewModel;
 import use_case.create_poll.CreatePollOutputBoundary;
 import use_case.create_poll.CreatePollOutputData;
 

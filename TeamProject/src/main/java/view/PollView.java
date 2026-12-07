@@ -1,6 +1,6 @@
 package view;
 
-import interface_adapters.controllers.VoteOnPollController;
+import interface_adapters.poll.presenters.VoteOnPollController;
 import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.User;

@@ -1,4 +1,4 @@
-package interface_adapters.view_models;
+package interface_adapters.poll.presenters;
 
 import java.util.List;
 

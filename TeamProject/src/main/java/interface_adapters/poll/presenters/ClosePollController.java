@@ -1,13 +1,10 @@
-package interface_adapters.controllers;
+package interface_adapters.poll.presenters;
 
-import entity.Task;
 import use_case.close_poll.ClosePollInputBoundary;
 import use_case.close_poll.ClosePollInputData;
 
 import entity.PollOption;
 import entity.User;
-import use_case.create_poll.CreatePollInputBoundary;
-import use_case.create_poll.CreatePollInputData;
 
 /**
  * Receives requests to close an availability poll and passes them

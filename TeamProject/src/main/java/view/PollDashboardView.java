@@ -1,12 +1,10 @@
 package view;
 
 import data_access.PollDataAccessInterface;
-import interface_adapters.controllers.CreatePollController;
-import interface_adapters.controllers.VoteOnPollController;
-import interface_adapters.controllers.ClosePollController;
-import interface_adapters.view_models.PollViewModel;
-import view.CreatePollView;
-import view.PollView;
+import interface_adapters.poll.presenters.CreatePollController;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import interface_adapters.poll.presenters.ClosePollController;
+import interface_adapters.poll.presenters.PollViewModel;
 import entity.AvailabilityPoll;
 import entity.Task;
 import entity.User;

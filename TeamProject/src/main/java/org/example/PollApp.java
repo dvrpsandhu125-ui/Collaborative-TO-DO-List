@@ -5,21 +5,20 @@ import entity.User;
 
 import data_access.InMemoryPollDataAccessObject;
 
-import interface_adapters.view_models.PollViewModel;
-import interface_adapters.presenters.CreatePollPresenter;
-import interface_adapters.controllers.CreatePollController;
+import interface_adapters.poll.presenters.PollViewModel;
+import interface_adapters.poll.presenters.CreatePollPresenter;
+import interface_adapters.poll.presenters.CreatePollController;
 
-import interface_adapters.presenters.VoteOnPollPresenter;
-import interface_adapters.controllers.VoteOnPollController;
+import interface_adapters.poll.presenters.VoteOnPollPresenter;
+import interface_adapters.poll.presenters.VoteOnPollController;
 import use_case.vote_on_poll.VoteOnPollInteractor;
 
-import interface_adapters.presenters.ClosePollPresenter;
-import interface_adapters.controllers.ClosePollController;
+import interface_adapters.poll.presenters.ClosePollPresenter;
+import interface_adapters.poll.presenters.ClosePollController;
 import use_case.close_poll.ClosePollInteractor;
 
 import use_case.create_poll.CreatePollInteractor;
 
-import view.CreatePollView;
 import view.PollDashboardView;
 
 import entity.UserFactory;
