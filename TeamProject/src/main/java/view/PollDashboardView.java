@@ -18,10 +18,10 @@ import java.awt.*;
 import java.util.List;
 /**
  * Displays the availability polls available to the user.
- *
  * Allows users to view existing polls and access the actions
  * for creating, voting in, or closing a poll.
  */
+
 public class PollDashboardView extends JPanel {
     private final PollDataAccessInterface dataAccess;
     private final DefaultListModel<String> pollListModel;
@@ -57,6 +57,7 @@ public class PollDashboardView extends JPanel {
         JButton refreshButton = new JButton("Refresh");
         JButton createPollButton = new JButton("Create Poll");
         JButton closePollButton = new JButton("Close Selected Poll");
+        JButton backButton = new JButton("Back");
 
         createPollButton.addActionListener(e -> {
             JFrame frame = new JFrame("Create Availability Poll");
@@ -100,6 +101,13 @@ public class PollDashboardView extends JPanel {
 
             closeFrame.setVisible(true);
         });
+        backButton.addActionListener(e -> {
+            Window window = SwingUtilities.getWindowAncestor(this);
+
+            if(window != null) {
+                window.dispose();
+            }
+        });
 
         add(heading, BorderLayout.NORTH);
         add (new JScrollPane(pollList), BorderLayout.CENTER);
@@ -107,6 +115,7 @@ public class PollDashboardView extends JPanel {
         buttons.add(refreshButton);
         buttons.add(createPollButton);
         buttons.add(closePollButton);
+        buttons.add(backButton);
 
         add(buttons, BorderLayout.SOUTH);
 
@@ -157,7 +166,7 @@ public class PollDashboardView extends JPanel {
         }
         polls = taskPolls;
 
-        for (AvailabilityPoll poll: polls){
+        for (AvailabilityPoll poll : polls) {
             String status = poll.isClosed() ? "Closed" : "Open";
             String display = poll.getTitle() + " | Poll #" + poll.getPollId() + " | " + status;
             pollListModel.addElement(display);
