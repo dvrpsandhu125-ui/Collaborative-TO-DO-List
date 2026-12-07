@@ -15,8 +15,11 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import data_access.FileUserDataAccessObject;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 import use_case.create_editing_task.EditTaskDataAccessInterface;
+import use_case.manage_attachments.add_attachment.TaskLookupInterface;
+import use_case.trash.TrashDataAccessInterface;
 
 /**
  * Provides CSV-based persistence for task records.
@@ -26,7 +29,7 @@ import use_case.create_editing_task.EditTaskDataAccessInterface;
  * and deletion status.
  */
 public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
-    EditTaskDataAccessInterface {
+    EditTaskDataAccessInterface, TrashDataAccessInterface, TaskLookupInterface {
 
   private static final String HEADER =
       "groupId,task_id,task_name,task_description,task_status,location,deadline,"
@@ -140,13 +143,12 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
       for (Task task : tasks.values()) {
         final List<String> assigneeNames = new ArrayList<>(task.getAssignedMembers());
         final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
-            task.getTask_id(),
             task.getGroupId(),
+            task.getTask_id(),
             task.getTask_name(),
             task.getTask_description() == null ? "" : task.getTask_description(),
-            task.getTask_status(),
+            task.getTask_status(), task.getLocation() == null ? "" : task.getLocation(),
             task.getDeadline() == null ? "" : task.getDeadline(),
-            task.getLocation() == null ? "" : task.getLocation(),
             task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
             String.join(";", assigneeNames),
             task.isDeleted());
@@ -173,12 +175,29 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
   }
 
   @Override
+  public List<Task> getTasksByGroup(String groupId) {
+    final List<Task> result = new ArrayList<>();
+    for (Task task: tasks.values()) {
+      if (task.getGroupId().equals(groupId)) {
+        result.add(task);
+      }
+    }
+    return result;
+  }
+
+  @Override
   public int generateTaskId() {
     for (int id : tasks.keySet()) {
       if (id >= nextId) {
         nextId = id + 1;
       }
     }
-    return nextId;
+    return nextId++;
+  }
+
+  @Override
+  public String getGroupIdOfTask(int taskId) {
+    final Task task = tasks.get(taskId);
+    return task == null ? null : task.getGroupId();
   }
 }
