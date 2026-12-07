@@ -272,7 +272,8 @@ public class AppBuilder {
 
         taskTableView.setOnOpenPolls(task -> {
             String username = loggedInViewModel.getState().getUsername();
-            User currentUser = userDataAccessObject.get(username);
+            String userId = userDataAccessObject.getCurrentUserId();
+            User currentUser = userDataAccessObject.get(userId);
 
             if (currentUser == null) {
                 javax.swing.JOptionPane.showMessageDialog(
@@ -356,10 +357,7 @@ public class AppBuilder {
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
-            taskTableViewModel.getState().setGroupId(groupId);
-            taskTableViewModel.notifyStateChanged();
-
-            groupNavigator.navigateTo("task table");
+            switchGroupsController.execute(groupId);
         });
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);

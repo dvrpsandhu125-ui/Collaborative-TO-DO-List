@@ -4,6 +4,9 @@ import entity.Group;
 import use_case.manage_dashboard.switch_groups.SwitchGroupsOutputBoundary;
 import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class SwitchGroupsInteractor implements SwitchGroupsInputBoundary{
 
     private final SwitchGroupsUserDataAccessInterface groupDataAccessObject;
@@ -20,9 +23,18 @@ public class SwitchGroupsInteractor implements SwitchGroupsInputBoundary{
 
 
         Group groupSelected = groupDataAccessObject.getGroup(switchGroupsInputData.getGroupId());
+        if (groupSelected != null) {
 
-        final SwitchGroupsOutputData switchGroupsOutputData = new SwitchGroupsOutputData(groupSelected.getId(), groupSelected.getName());
+            List<String> members =
+                    new ArrayList<>(groupSelected.getMembers());
+
+            final SwitchGroupsOutputData switchGroupsOutputData =
+                    new SwitchGroupsOutputData(
+                            groupSelected.getId(),
+                            groupSelected.getName(),
+                            members
+                    );
         groupPresenter.prepareSuccessView(switchGroupsOutputData);
 
     }
-}
+}}

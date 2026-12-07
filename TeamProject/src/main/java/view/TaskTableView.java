@@ -53,8 +53,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         this.taskTableViewModel.addListener(this);
 
-        JPanel header = new JPanel(new GridLayout(1, 7));
-
+        JPanel header = new JPanel(new GridLayout(1, 8, 6, 0));
         header.setBackground(HEADER_COLOR);
 
         header.add(new JLabel("Task Name"));
@@ -62,6 +61,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         header.add(new JLabel("Status"));
         header.add(new JLabel("Deadline"));
         header.add(new JLabel("Location"));
+        header.add(new JLabel("Members"));
         header.add(new JLabel("Edit"));
         header.add(new JLabel("Polls"));
 
@@ -100,8 +100,13 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         this.add(scrollPane, BorderLayout.CENTER);
         JPanel topPanel = new JPanel(new BorderLayout());
 
+        JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
+        createButton.setPreferredSize(new Dimension(150, 30));
+        centerPanel.add(createButton);
+
         topPanel.add(backButton, BorderLayout.WEST);
-        topPanel.add(createButton, BorderLayout.CENTER);
+        topPanel.add(centerPanel, BorderLayout.CENTER);
         topPanel.add(trashButton, BorderLayout.EAST);
 
         this.add(topPanel, BorderLayout.NORTH);
@@ -153,7 +158,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     private JPanel createTaskRow(Task task) {
 
-        JPanel row = new JPanel(new GridLayout(1, 7, 6, 0));
+        JPanel row = new JPanel(new GridLayout(1, 8, 6, 0));
         row.setPreferredSize(new Dimension(0, 40));
         row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
@@ -168,6 +173,9 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         ));
 
         row.add(new JLabel(task.getLocation()));
+        row.add(new JLabel(
+                String.join(", ", task.getAssignedMembers())
+        ));
 
         JButton editButton = new JButton("Edit");
 
@@ -214,6 +222,10 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
                 new ArrayList<>(
                         taskTableViewModel.getState().getAvailableMembers()
                 )
+        );
+
+        state.setAssignedMembers(
+                new ArrayList<>(task.getAssignedMembers())
         );
         editTaskViewModel.clearHistory();
         editTaskViewModel.setState(state);

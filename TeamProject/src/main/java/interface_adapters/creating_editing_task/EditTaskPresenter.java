@@ -48,6 +48,7 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
         editTaskViewModel.clearHistory();
         editTaskViewModel.setState(new EditTaskState());
         editTaskViewModel.notifyStateChanged();
+        onSuccess.run();
 
     }
 
@@ -56,6 +57,5 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
         final EditTaskState editTaskState = editTaskViewModel.getState();
         editTaskState.setError(error);
         editTaskViewModel.notifyStateChanged();
-        onSuccess.run();
     }
 }

@@ -37,6 +37,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
     private final JTextArea descriptionField = new JTextArea(5, 20);
     private final JComboBox<String> statusBox =
             new JComboBox<>(new String[]{
+                    "",
                     "Not Started",
                     "In Progress",
                     "Completed"
@@ -45,7 +46,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
     private final JDatePicker deadlinePicker = new JDatePicker(deadlineModel);
     private final JTextField locationField = new JTextField(20);
     private final JList<String> assignedMembersList = new JList<>();
-    private final JLabel errorLabel = new JLabel();
+    private final JLabel errorLabel = new JLabel("");
 
     private final JButton createButton = new JButton("Create Task");
     private final JButton cancelButton = new JButton("Cancel");
@@ -82,6 +83,11 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         add(new JScrollPane(assignedMembersList));
 
         add(errorLabel);
+        errorLabel.setPreferredSize(new Dimension(0, 25));
+        errorLabel.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 25));
+        errorLabel.setForeground(Color.RED);
+
 
         nameField.setBackground(FIELD_COLOR);
         descriptionField.setBackground(FIELD_COLOR);
@@ -258,6 +264,26 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
         );
 
         add(buttons);
+        nameField.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 35));
+
+        locationField.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 35));
+
+        statusBox.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 35));
+
+        deadlinePicker.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, 35));
+
+        for (Component component : getComponents()) {
+            if (component instanceof JComponent) {
+                ((JComponent) component).setAlignmentX(
+                        Component.CENTER_ALIGNMENT
+                );
+
+            }
+        }
     }
 
     public void actionPerformed(ActionEvent evt) {
