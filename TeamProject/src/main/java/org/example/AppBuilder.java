@@ -120,7 +120,7 @@ public class AppBuilder {
 
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
-    private final JPanel views = new JPanel(new CardLayout());
+    private final JPanel views = new Gradient(new CardLayout());
     private final CardLayout cardLayout = (CardLayout) views.getLayout();
 
     private final EditProfileViewModel editProfileViewModel = new EditProfileViewModel();
