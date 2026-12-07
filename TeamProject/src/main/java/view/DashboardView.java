@@ -155,7 +155,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
         final Window owner = SwingUtilities.getWindowAncestor(this);
         final JDialog dialog = new JDialog(owner, "Edit profile", Dialog.ModalityType.APPLICATION_MODAL);
         editProfileView.loadCurrentProfile();
-        dialog.setContentPane(editProfileView);
+        dialog.setContentPane(new Gradient(new java.awt.BorderLayout()));
+        UIStyle.applyTo(editProfileView);
+        dialog.add(editProfileView);
         dialog.pack();
         dialog.setLocationRelativeTo(this);
         // Modal: waits here until Save succeeds or Back/Cancel is clicked.
