@@ -52,10 +52,12 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
         presenter.prepareFailView("File is too large (max 10 MB).");
     } else if (!ALLOWED_EXTENSIONS.contains(extensionOf(file.getName()))) {
         presenter.prepareFailView("File type not allowed.");
-    } else if (isAlreadyAttached(inputData.getTaskId(), file.getName())) {
+    } else if (isAlreadyAttached(inputData.getTaskId(), group.getId(), inputData.getRequesterUsername(), file.getName())) {
         presenter.prepareFailView("\"" + file.getName() + "\" is already attached to this task.");
-    } else if (attachmentDataAccess.getByTaskId(inputData.getTaskId()).size() >= MAX_ATTACHMENTS_PER_TASK) {
-        presenter.prepareFailView("A task can have at most " + MAX_ATTACHMENTS_PER_TASK + " attachments.");
+    } else if (countUserAttachments(inputData.getTaskId(), group.getId(), inputData.getRequesterUsername())
+            >= MAX_ATTACHMENTS_PER_TASK) {
+        presenter.prepareFailView("You can attach at most " + MAX_ATTACHMENTS_PER_TASK +
+                " files to this task.");
     } else {
         upload(inputData, group, file);
     }
@@ -91,14 +93,31 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
                 new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl()));
     }
 
-    private boolean isAlreadyAttached ( int taskId, String fileName){
-    for (Attachment existing : attachmentDataAccess.getByTaskId(taskId)) {
-      if (existing.getFileName().equalsIgnoreCase(fileName)) {
-        return true;
+    private int countUserAttachments(int taskId, String groupId, String username) {
+        int count = 0;
+
+        for (Attachment attachment : attachmentDataAccess.getByTaskId(taskId)) {
+            if (attachment.getGroupId().equals(groupId)
+                    && attachment.getUploadedBy().equals(username)) {
+                count++;
+            }
         }
-      }
-      return false;
-  }
+
+        return count;
+    }
+
+    private boolean isAlreadyAttached(int taskId, String groupId,
+                                      String username, String fileName) {
+        for (Attachment existing : attachmentDataAccess.getByTaskId(taskId)) {
+            if (existing.getGroupId().equals(groupId)
+                    && existing.getUploadedBy().equals(username)
+                    && existing.getFileName().equalsIgnoreCase(fileName)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
   private static String extensionOf(String fileName) {
     final int dot = fileName.lastIndexOf('.');
