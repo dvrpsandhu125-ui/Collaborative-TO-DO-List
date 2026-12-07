@@ -52,6 +52,8 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
             presenter.prepareFailView("File is too large (max 10 MB).");
         } else if (!ALLOWED_EXTENSIONS.contains(extensionOf(file.getName()))) {
             presenter.prepareFailView("File type not allowed.");
+        } else if (isAlreadyAttached(inputData.getTaskId(), file.getName())) {
+            presenter.prepareFailView("\"" + file.getName() + "\" is already attached to this task.");
         } else if (attachmentDataAccess.getByTaskId(inputData.getTaskId()).size() >= MAX_ATTACHMENTS_PER_TASK) {
             presenter.prepareFailView("A task can have at most " + MAX_ATTACHMENTS_PER_TASK + " attachments.");
         } else {
@@ -84,6 +86,15 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
         }
         presenter.prepareSuccessView(
                 new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl()));
+    }
+
+    private boolean isAlreadyAttached(int taskId, String fileName) {
+        for (Attachment existing : attachmentDataAccess.getByTaskId(taskId)) {
+            if (existing.getFileName().equalsIgnoreCase(fileName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static String extensionOf(String fileName) {

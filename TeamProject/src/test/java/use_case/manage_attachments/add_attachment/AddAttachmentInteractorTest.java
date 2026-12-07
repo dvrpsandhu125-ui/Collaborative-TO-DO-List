@@ -199,4 +199,44 @@ class AddAttachmentInteractorTest {
         assertEquals(1, storage.uploads);
         assertEquals(1, storage.deletes);       // uploaded file cleaned up
     }
+    @Test
+    void sameFileNameOnTheSameTaskIsRejectedTest() throws IOException {
+        interactor.execute(new AddAttachmentInputData("alice", 1, file("plan.pdf", 100)));
+        presenter.success = null;
+
+        interactor.execute(new AddAttachmentInputData("alice", 1, file("plan.pdf", 100)));
+
+        assertNull(presenter.success);
+        assertEquals("\"plan.pdf\" is already attached to this task.", presenter.failure);
+        assertEquals(1, attachments.getByTaskId(1).size());
+        assertEquals(1, storage.uploads);               // the duplicate was never uploaded
+    }
+
+    @Test
+    void duplicateCheckIgnoresCaseTest() throws IOException {
+        interactor.execute(new AddAttachmentInputData("alice", 1, file("plan.pdf", 100)));
+        presenter.success = null;
+
+        final Path other = tempDir.resolve("other");
+        Files.createDirectory(other);
+        Files.write(other.resolve("PLAN.PDF"), new byte[10]);
+        interactor.execute(new AddAttachmentInputData("alice", 1, other.resolve("PLAN.PDF").toFile()));
+
+        assertNull(presenter.success);
+        assertEquals("\"PLAN.PDF\" is already attached to this task.", presenter.failure);
+    }
+
+    @Test
+    void sameFileNameOnAnotherTaskIsAllowedTest() throws IOException {
+        final TaskLookupInterface twoTasks = taskId -> taskId <= 2 ? groupId : null;
+        final AddAttachmentInteractor both = new AddAttachmentInteractor(twoTasks, groups, attachments, storage, presenter);
+
+        both.execute(new AddAttachmentInputData("alice", 1, file("plan.pdf", 100)));
+        both.execute(new AddAttachmentInputData("alice", 2, file("plan.pdf", 100)));
+
+        assertNull(presenter.failure);
+        assertEquals(1, attachments.getByTaskId(1).size());
+        assertEquals(1, attachments.getByTaskId(2).size());
+    }
+
 }

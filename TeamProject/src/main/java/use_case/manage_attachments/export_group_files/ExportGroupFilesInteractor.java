@@ -27,7 +27,7 @@ public class ExportGroupFilesInteractor implements ExportGroupFilesInputBoundary
     private final ExportGroupFilesOutputBoundary presenter;
 
     public ExportGroupFilesInteractor(GroupDataAccessInterface groupDataAccess,
-                                      InMemoryAttachmentDataAccessObject attachmentDataAccess,
+                                      AttachmentDataAccessInterface attachmentDataAccess,
                                       FileDownloader downloader,
                                       ExportGroupFilesOutputBoundary presenter) {
         this.groupDataAccess = groupDataAccess;

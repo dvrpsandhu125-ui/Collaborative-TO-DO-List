@@ -1,7 +1,9 @@
 package org.example;
 
+import data_access.*;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.login.LoginViewModel;
+import interface_adapters.manage_attachments.*;
 import interface_adapters.signup.SignupViewModel;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.manage_dashboard.DashboardViewModel;
@@ -49,6 +51,7 @@ import interface_adapters.trash.TrashPresenter;
 
 import use_case.logout.LogoutInteractor;
 import use_case.login.LoginInteractor;
+import use_case.manage_attachments.add_attachment.FileStorageGateway;
 import use_case.signup.SignupInteractor;
 import use_case.change_password.ChangePasswordInteractor;
 import use_case.manage_dashboard.edit_name.EditNameInteractor;
@@ -64,27 +67,15 @@ import use_case.create_poll.CreatePollInteractor;
 import use_case.vote_on_poll.VoteOnPollInteractor;
 import use_case.close_poll.ClosePollInteractor;
 import use_case.trash.TrashInteractor;
+import use_case.manage_attachments.AttachmentDataAccessInterface;
+import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
+import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 import entity.User;
 import entity.UserFactory;
-import data_access.FileUserDataAccessObject;
 import use_case.create_edit_group.GroupDataAccessInterface;
-import data_access.InMemoryGroupDataAccessObject;
-import data_access.InMemoryTaskDataAccessObject;
-import data_access.InMemoryPollDataAccessObject;
 
-import view.ViewManager;
-import view.LoginView;
-import view.SignupView;
-import view.LoggedInView;
-import view.DashboardView;
-import view.EditProfileView;
-import view.CreateGroupView;
-import view.ManageGroupsView;
-import view.TaskTableView;
-import view.CreateTaskView;
-import view.EditTaskView;
-import view.PollDashboardView;
+import view.*;
 import view.trash.TrashView;
 
 
@@ -110,6 +101,10 @@ public class AppBuilder {
     private final EditTaskViewModel editTaskViewModel = new EditTaskViewModel();
     private final PollViewModel pollViewModel = new PollViewModel();
     private final TrashViewModel trashViewModel = new TrashViewModel();
+    private final AttachmentViewModel attachmentViewModel =
+            new AttachmentViewModel();
+    private final AttachmentsPanel attachmentsPanel = new AttachmentsPanel(attachmentViewModel);
+
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
     private final JPanel views = new JPanel(new CardLayout());
@@ -142,6 +137,24 @@ public class AppBuilder {
     private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
     private final InMemoryPollDataAccessObject pollDataAccessObject =
             new InMemoryPollDataAccessObject();
+
+    private final FileAttachmentDataAccessObject attachmentDataAccessObject =
+            new FileAttachmentDataAccessObject("attachments.csv");
+    private final FileStorageGateway fileStorage = createFileStorage();
+    private static FileStorageGateway createFileStorage() {
+        try {
+            return new CloudinaryFileStorage();
+        } catch (IllegalStateException ex) {
+            System.err.println("Attachments disabled: " + ex.getMessage());
+            return new UnavailableFileStorage(ex.getMessage());
+        }
+    }
+
+    private final AttachmentTaskLookupAdapter attachmentTaskLookupAdapter =
+            new AttachmentTaskLookupAdapter(taskDataAccessObject);
+
+    private final HttpFileDownloader httpFileDownloader =
+            new HttpFileDownloader();
 
     private final LoginPresenter loginPresenter = new LoginPresenter(
             viewManagerModel,
@@ -241,6 +254,34 @@ public class AppBuilder {
     private final GroupController groupController =
             new GroupController(createGroupInteractor, addMemberInteractor, editGroupNameInteractor);
 
+    private final AddAttachmentPresenter addAttachmentPresenter =
+            new AddAttachmentPresenter(attachmentViewModel);
+    private final AddAttachmentInteractor addAttachmentInteractor =
+            new AddAttachmentInteractor(
+                    attachmentTaskLookupAdapter,
+                    groupDataAccessObject,
+                    attachmentDataAccessObject,
+                    fileStorage,
+                    addAttachmentPresenter
+            );
+
+
+    private final ExportGroupFilesPresenter exportGroupFilesPresenter =
+            new ExportGroupFilesPresenter(attachmentViewModel);
+    private final ExportGroupFilesInteractor exportGroupFilesInteractor =
+            new ExportGroupFilesInteractor(
+                    groupDataAccessObject,
+                    attachmentDataAccessObject,
+                    httpFileDownloader,
+                    exportGroupFilesPresenter
+            );
+
+    private final AttachmentController attachmentController =
+            new AttachmentController(
+                    addAttachmentInteractor,
+                    exportGroupFilesInteractor
+            );
+
 
     public AppBuilder(){
         views.add(loginView, LoginViewModel.VIEW_NAME);
@@ -275,6 +316,8 @@ public class AppBuilder {
         taskTableView.setOnCreateTask(() -> groupNavigator.navigateTo("create task"));
         taskTableView.setOnEditTask(() -> groupNavigator.navigateTo("edit task"));
         taskTableView.setOnBack(() -> groupNavigator.navigateTo("manage groups"));
+        attachmentsPanel.setController(attachmentController);
+
 
         taskTableView.setOnOpenPolls(task -> {
             String username = loggedInViewModel.getState().getUsername();
@@ -303,6 +346,41 @@ public class AppBuilder {
             pollFrame.setLocationRelativeTo(frame);
             pollFrame.add(pollDashboardView);
             pollFrame.setVisible(true);
+        });
+
+        taskTableView.setOnOpenAttachments(task -> {
+
+            String username =
+                    loggedInViewModel.getState().getUsername();
+
+            AttachmentState state = attachmentViewModel.getState();
+
+            state.setUsername(username);
+            state.setTaskId(task.getTask_id());
+            state.setGroupId(task.getGroupId());
+
+            state.getRows().clear();
+
+            for (entity.Attachment attachment :
+                    attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
+
+                state.getRows().add(
+                        new AttachmentState.Row(
+                                attachment.getFileName(),
+                                attachment.getUrl()
+                        )
+                );
+            }
+
+            state.setMessage("", false);
+            attachmentViewModel.fireStateChanged();
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    frame,
+                    attachmentsPanel,
+                    "Task Attachments",
+                    javax.swing.JOptionPane.PLAIN_MESSAGE
+            );
         });
 
         taskTableView.setOnOpenTrash(groupId -> {TrashView trashView = new TrashView(

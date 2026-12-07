@@ -80,8 +80,16 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
             return;
         }
         try {
+            if (!Desktop.isDesktopSupported()
+                    || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+                throw new UnsupportedOperationException();
+            }
+
             Desktop.getDesktop().browse(URI.create(row.getUrl()));
-        } catch (IOException | UnsupportedOperationException | IllegalArgumentException e) {
+
+        } catch (IOException | UnsupportedOperationException
+                 | IllegalArgumentException e) {
+
             messageLabel.setForeground(Color.RED);
             messageLabel.setText("Could not open the file.");
         }
@@ -108,6 +116,7 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
 
     private void setButtonsEnabled(boolean enabled) {
         attachButton.setEnabled(enabled);
+        openButton.setEnabled(enabled);
         exportButton.setEnabled(enabled);
     }
 
