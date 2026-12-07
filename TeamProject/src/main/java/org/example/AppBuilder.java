@@ -112,7 +112,7 @@ public class AppBuilder {
     private final TrashViewModel trashViewModel = new TrashViewModel();
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
-    private final JPanel views = new JPanel(new CardLayout());
+    private final JPanel views = new view.Gradient(new CardLayout());
     private final CardLayout cardLayout = (CardLayout) views.getLayout();
 
     private final EditProfileViewModel editProfileViewModel = new EditProfileViewModel();
@@ -299,9 +299,11 @@ public class AppBuilder {
             );
 
             JFrame pollFrame = new JFrame("Availability Polls - " + task.getTask_name());
+            pollFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
             pollFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             pollFrame.setSize(500, 400);
             pollFrame.setLocationRelativeTo(frame);
+            view.UIStyle.applyTo(pollDashboardView);
             pollFrame.add(pollDashboardView);
             pollFrame.setVisible(true);
         });
@@ -312,7 +314,9 @@ public class AppBuilder {
                 groupId);
 
             JFrame trashFrame = new JFrame("Trash");
+            trashFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
             trashFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            view.UIStyle.applyTo(trashView);
             trashFrame.add(trashView);
             trashFrame.setSize(700, 400);
             trashFrame.setLocationRelativeTo(null);
