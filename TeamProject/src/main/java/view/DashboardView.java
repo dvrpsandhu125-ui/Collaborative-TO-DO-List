@@ -156,7 +156,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     final Window owner = SwingUtilities.getWindowAncestor(this);
     final JDialog dialog = new JDialog(owner, "Edit profile", Dialog.ModalityType.APPLICATION_MODAL);
     editProfileView.loadCurrentProfile();
-    dialog.setContentPane(editProfileView);
+    dialog.setContentPane(new Gradient(new java.awt.BorderLayout()));
+    UIStyle.applyTo(editProfileView);
+    dialog.add(editProfileView);
     dialog.pack();
     dialog.setLocationRelativeTo(this);
     // Modal: waits here until Save succeeds or Back/Cancel is clicked.
@@ -170,27 +172,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     refresh();
   }
 
-<<<<<<< HEAD
-    /** Opens EditProfileView in a popup window on top of the dashboard. */
-    private void openEditProfile() {
-        final Window owner = SwingUtilities.getWindowAncestor(this);
-        final JDialog dialog = new JDialog(owner, "Edit profile", Dialog.ModalityType.APPLICATION_MODAL);
-        editProfileView.loadCurrentProfile();
-        dialog.setContentPane(new Gradient(new java.awt.BorderLayout()));
-        UIStyle.applyTo(editProfileView);
-        dialog.add(editProfileView);
-        dialog.pack();
-        dialog.setLocationRelativeTo(this);
-        // Modal: waits here until Save succeeds or Back/Cancel is clicked.
-        dialog.setVisible(true);
-        // Redraw in case the username changed.
-        refresh();
-    }
-=======
   public void setSwitchGroupsController(SwitchGroupsController controller) {
     this.switchGroupsController = controller;
   }
->>>>>>> origin/main
 
   public void setEditProfileView(EditProfileView editProfileView) {
     this.editProfileView = editProfileView;

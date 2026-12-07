@@ -15,16 +15,10 @@ import java.util.List;
  * NOT persist data between runs of the program.
  */
 public class InMemoryTaskDataAccessObject implements
-<<<<<<< HEAD
-        CreateTaskDataAccessInterface,
-        EditTaskDataAccessInterface,
-        use_case.trash.TrashDataAccessInterface,
-        TaskLookupInterface {
-=======
     CreateTaskDataAccessInterface,
     EditTaskDataAccessInterface,
-    use_case.trash.TrashDataAccessInterface {
->>>>>>> origin/main
+    use_case.trash.TrashDataAccessInterface,
+    TaskLookupInterface {
 
   private final Map<Integer, Task> tasks = new HashMap<>();
   private int nextId = 1;
@@ -58,10 +52,9 @@ public class InMemoryTaskDataAccessObject implements
     return result;
   }
 
-    @Override
-    public String getGroupIdOfTask(int taskId) {
-        Task task = tasks.get(taskId);
-        return task == null ? null : task.getGroupId();
-    }
+  @Override
+  public String getGroupIdOfTask(int taskId) {
+    Task task = tasks.get(taskId);
+    return task == null ? null : task.getGroupId();
+  }
 }
-

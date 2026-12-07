@@ -25,17 +25,9 @@ public class ViewManager implements ViewManagerModelListener {
   }
 
 
-<<<<<<< HEAD
-    @Override
-    public void viewChanged() {
-        cardLayout.show(views, viewManagerModel.getCurrentViewName());
-        UIStyle.applyTo(views);
-    }
-
-=======
   @Override
   public void viewChanged() {
     cardLayout.show(views, viewManagerModel.getCurrentViewName());
+    UIStyle.applyTo(views);
   }
->>>>>>> origin/main
 }

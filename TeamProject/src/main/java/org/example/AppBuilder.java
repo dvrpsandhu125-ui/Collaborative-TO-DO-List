@@ -124,15 +124,9 @@ public class AppBuilder {
   private final PollViewModel pollViewModel = new PollViewModel();
   private final TrashViewModel trashViewModel = new TrashViewModel();
 
-<<<<<<< HEAD
-    private final JFrame frame = new JFrame("Collaborative To-Do List");
-    private final JPanel views = new view.Gradient(new CardLayout());
-    private final CardLayout cardLayout = (CardLayout) views.getLayout();
-=======
   private final JFrame frame = new JFrame("Collaborative To-Do List");
-  private final JPanel views = new JPanel(new CardLayout());
+  private final JPanel views = new view.Gradient(new CardLayout());
   private final CardLayout cardLayout = (CardLayout) views.getLayout();
->>>>>>> origin/main
 
   private final EditProfileViewModel editProfileViewModel = new EditProfileViewModel();
 
@@ -155,24 +149,16 @@ public class AppBuilder {
 
   private final UserFactory userFactory = new UserFactory();
 
-<<<<<<< HEAD
-    private final FileUserDataAccessObject userDataAccessObject =
-            new FileUserDataAccessObject("users.csv", userFactory);
-    private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
-    private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
-    private final InMemoryAttachmentDataAccessObject attachmentDataAccessObject = new InMemoryAttachmentDataAccessObject();
-    private final AttachmentViewModel attachmentViewModel = new AttachmentViewModel();
-    private final AttachmentsPanel attachmentsPanel = new AttachmentsPanel(attachmentViewModel);
-    private final InMemoryPollDataAccessObject pollDataAccessObject =
-            new InMemoryPollDataAccessObject();
-=======
   private final FileUserDataAccessObject userDataAccessObject =
       new FileUserDataAccessObject("users.csv", userFactory);
   private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
   private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
+  private final InMemoryAttachmentDataAccessObject attachmentDataAccessObject =
+      new InMemoryAttachmentDataAccessObject();
+  private final AttachmentViewModel attachmentViewModel = new AttachmentViewModel();
+  private final AttachmentsPanel attachmentsPanel = new AttachmentsPanel(attachmentViewModel);
   private final InMemoryPollDataAccessObject pollDataAccessObject =
       new InMemoryPollDataAccessObject();
->>>>>>> origin/main
 
   private final LoginPresenter loginPresenter = new LoginPresenter(
       viewManagerModel,
@@ -329,86 +315,55 @@ public class AppBuilder {
           pollViewModel
       );
 
-<<<<<<< HEAD
-            JFrame pollFrame = new JFrame("Availability Polls - " + task.getTask_name());
-            pollFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
-            pollFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            pollFrame.setSize(500, 400);
-            pollFrame.setLocationRelativeTo(frame);
-            view.UIStyle.applyTo(pollDashboardView);
-            pollFrame.add(pollDashboardView);
-            pollFrame.setVisible(true);
-        });
-
-        taskTableView.setOnOpenAttachments(task -> {
-            // Without the CLOUDINARY_URL setting, show a message instead of crashing
-            CloudinaryFileStorage storage;
-            try {
-                storage = new CloudinaryFileStorage();
-            } catch (IllegalStateException e) {
-                javax.swing.JOptionPane.showMessageDialog(frame,
-                        "Attachments need the CLOUDINARY_URL setting.");
-                return;
-            }
-
-            AddAttachmentInteractor addAttachmentInteractor = new AddAttachmentInteractor(
-                    taskDataAccessObject, groupDataAccessObject, attachmentDataAccessObject,
-                    storage, new AddAttachmentPresenter(attachmentViewModel));
-            ExportGroupFilesInteractor exportGroupFilesInteractor = new ExportGroupFilesInteractor(
-                    groupDataAccessObject, attachmentDataAccessObject, new HttpFileDownloader(),
-                    new ExportGroupFilesPresenter(attachmentViewModel));
-            attachmentsPanel.setController(
-                    new AttachmentController(addAttachmentInteractor, exportGroupFilesInteractor));
-
-            AttachmentState state = attachmentViewModel.getState();
-            state.setUsername(dashboardViewModel.getState().getUsername());
-            state.setGroupId(task.getGroupId());
-            state.setTaskId(task.getTask_id());
-            state.getRows().clear();
-            for (Attachment attachment : attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
-                state.getRows().add(new AttachmentState.Row(attachment.getFileName(), attachment.getUrl()));
-            }
-            state.setMessage(" ", false);
-            attachmentViewModel.fireStateChanged();
-
-            JFrame attachmentsFrame = new JFrame("Files - " + task.getTask_name());
-            attachmentsFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
-            attachmentsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            view.UIStyle.applyTo(attachmentsPanel);
-            attachmentsFrame.add(attachmentsPanel);
-            attachmentsFrame.setSize(450, 350);
-            attachmentsFrame.setLocationRelativeTo(frame);
-            attachmentsFrame.setVisible(true);
-        });
-
-        taskTableView.setOnOpenTrash(groupId -> {TrashView trashView = new TrashView(
-                trashController,
-                trashViewModel,
-                groupId);
-
-            JFrame trashFrame = new JFrame("Trash");
-            trashFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
-            trashFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-            view.UIStyle.applyTo(trashView);
-            trashFrame.add(trashView);
-            trashFrame.setSize(700, 400);
-            trashFrame.setLocationRelativeTo(null);
-            trashFrame.addWindowListener(new java.awt.event.WindowAdapter() {
-                @Override
-                public void windowClosed(java.awt.event.WindowEvent e) {
-                    taskTableViewModel.notifyStateChanged();
-                }
-            });
-            trashFrame.setVisible(true);
-            trashController.showTrash(groupId);
-        });
-=======
       JFrame pollFrame = new JFrame("Availability Polls - " + task.getTask_name());
+      pollFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
       pollFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
       pollFrame.setSize(500, 400);
       pollFrame.setLocationRelativeTo(frame);
+      view.UIStyle.applyTo(pollDashboardView);
       pollFrame.add(pollDashboardView);
       pollFrame.setVisible(true);
+    });
+
+    taskTableView.setOnOpenAttachments(task -> {
+      // Without the CLOUDINARY_URL setting, show a message instead of crashing
+      CloudinaryFileStorage storage;
+      try {
+        storage = new CloudinaryFileStorage();
+      } catch (IllegalStateException e) {
+        javax.swing.JOptionPane.showMessageDialog(frame,
+            "Attachments need the CLOUDINARY_URL setting.");
+        return;
+      }
+
+      AddAttachmentInteractor addAttachmentInteractor = new AddAttachmentInteractor(
+          taskDataAccessObject, groupDataAccessObject, attachmentDataAccessObject,
+          storage, new AddAttachmentPresenter(attachmentViewModel));
+      ExportGroupFilesInteractor exportGroupFilesInteractor = new ExportGroupFilesInteractor(
+          groupDataAccessObject, attachmentDataAccessObject, new HttpFileDownloader(),
+          new ExportGroupFilesPresenter(attachmentViewModel));
+      attachmentsPanel.setController(
+          new AttachmentController(addAttachmentInteractor, exportGroupFilesInteractor));
+
+      AttachmentState state = attachmentViewModel.getState();
+      state.setUsername(dashboardViewModel.getState().getUsername());
+      state.setGroupId(task.getGroupId());
+      state.setTaskId(task.getTask_id());
+      state.getRows().clear();
+      for (Attachment attachment : attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
+        state.getRows().add(new AttachmentState.Row(attachment.getFileName(), attachment.getUrl()));
+      }
+      state.setMessage(" ", false);
+      attachmentViewModel.fireStateChanged();
+
+      JFrame attachmentsFrame = new JFrame("Files - " + task.getTask_name());
+      attachmentsFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
+      attachmentsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+      view.UIStyle.applyTo(attachmentsPanel);
+      attachmentsFrame.add(attachmentsPanel);
+      attachmentsFrame.setSize(450, 350);
+      attachmentsFrame.setLocationRelativeTo(frame);
+      attachmentsFrame.setVisible(true);
     });
 
     taskTableView.setOnOpenTrash(groupId -> {
@@ -418,7 +373,9 @@ public class AppBuilder {
           groupId);
 
       JFrame trashFrame = new JFrame("Trash");
+      trashFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
       trashFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+      view.UIStyle.applyTo(trashView);
       trashFrame.add(trashView);
       trashFrame.setSize(700, 400);
       trashFrame.setLocationRelativeTo(null);
@@ -431,7 +388,6 @@ public class AppBuilder {
       trashFrame.setVisible(true);
       trashController.showTrash(groupId);
     });
->>>>>>> origin/main
 
     createGroupView.setOnBack(() -> groupNavigator.navigateTo(DashboardViewModel.VIEW_NAME));
     manageGroupsView.setOnBack(() -> groupNavigator.navigateTo(DashboardViewModel.VIEW_NAME));

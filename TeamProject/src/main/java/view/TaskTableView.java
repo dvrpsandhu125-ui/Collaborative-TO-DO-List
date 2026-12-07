@@ -33,19 +33,6 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   private final CreateTaskViewModel createTaskViewModel;
   private final EditTaskViewModel editTaskViewModel;
 
-<<<<<<< HEAD
-    private final JPanel tasksPanel = new JPanel();
-    private final JButton createButton =
-            new JButton("Create Task");
-    private final JButton backButton = new JButton("Back");
-    private final JButton trashButton= new JButton("Trash");
-    private Runnable onBack = () -> {};
-    private Runnable onCreateTask = () -> {};
-    private Runnable onEditTask = () -> {};
-    private java.util.function.Consumer<Task> onOpenPolls = task -> {};
-    private java.util.function.Consumer<String> onOpenTrash = groupId -> {};
-    private java.util.function.Consumer<Task> onOpenAttachments = task -> {};
-=======
   private final JPanel tasksPanel = new JPanel();
   private final JButton createButton =
       new JButton("Create Task");
@@ -61,7 +48,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   };
   private java.util.function.Consumer<String> onOpenTrash = groupId -> {
   };
->>>>>>> origin/main
+  private java.util.function.Consumer<Task> onOpenAttachments = task -> {
+  };
 
   public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
                        EditTaskViewModel editTaskViewModel) {
@@ -73,21 +61,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     this.taskTableViewModel.addListener(this);
 
-<<<<<<< HEAD
-        JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
-        header.setBackground(HEADER_COLOR);
-
-        header.add(new JLabel("Task Name"));
-        header.add(new JLabel("Description"));
-        header.add(new JLabel("Status"));
-        header.add(new JLabel("Deadline"));
-        header.add(new JLabel("Location"));
-        header.add(new JLabel("Members"));
-        header.add(new JLabel("Edit"));
-        header.add(new JLabel("Polls"));
-        header.add(new JLabel("Files"));
-=======
-    JPanel header = new JPanel(new GridLayout(1, 8, 6, 0));
+    JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
     header.setBackground(HEADER_COLOR);
 
     header.add(new JLabel("Task Name"));
@@ -98,7 +72,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     header.add(new JLabel("Members"));
     header.add(new JLabel("Edit"));
     header.add(new JLabel("Polls"));
->>>>>>> origin/main
+    header.add(new JLabel("Files"));
 
     header.setPreferredSize(new Dimension(0, 35));
 
@@ -189,15 +163,9 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     tasksPanel.repaint();
   }
 
-<<<<<<< HEAD
-        JPanel row = new JPanel(new GridLayout(1, 9, 6, 0));
-        row.setPreferredSize(new Dimension(0, 40));
-        row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-=======
   private JPanel createTaskRow(Task task) {
->>>>>>> origin/main
 
-    JPanel row = new JPanel(new GridLayout(1, 8, 6, 0));
+    JPanel row = new JPanel(new GridLayout(1, 9, 6, 0));
     row.setPreferredSize(new Dimension(0, 40));
     row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
@@ -222,18 +190,13 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     row.add(editButton);
 
-<<<<<<< HEAD
-        JButton filesButton = new JButton("Files");
-        filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
-        row.add(filesButton);
-
-        return row;
-    }
-=======
     JButton pollButton = new JButton("Polls");
     pollButton.addActionListener(evt -> onOpenPolls.accept(task));
     row.add(pollButton);
->>>>>>> origin/main
+
+    JButton filesButton = new JButton("Files");
+    filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
+    row.add(filesButton);
 
     return row;
   }
@@ -285,23 +248,6 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     this.onCreateTask = callback;
   }
 
-<<<<<<< HEAD
-    public void setOnEditTask(Runnable callback) {
-        this.onEditTask = callback;
-    }
-    public void setOnBack(Runnable callback) {
-        this.onBack = callback;
-    }
-    public void setOnOpenPolls(java.util.function.Consumer<Task> callback) {
-        this.onOpenPolls = callback;
-    }
-    public void setOnOpenAttachments(java.util.function.Consumer<Task> callback) {
-        this.onOpenAttachments = callback;
-    }
-    public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
-        this.onOpenTrash = callback;
-    }
-=======
   public void setOnEditTask(Runnable callback) {
     this.onEditTask = callback;
   }
@@ -317,5 +263,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
     this.onOpenTrash = callback;
   }
->>>>>>> origin/main
+
+  public void setOnOpenAttachments(java.util.function.Consumer<Task> callback) {
+    this.onOpenAttachments = callback;
+  }
 }
