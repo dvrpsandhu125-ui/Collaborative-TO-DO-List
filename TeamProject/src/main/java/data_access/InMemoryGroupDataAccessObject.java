@@ -7,6 +7,8 @@ import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterfa
 import java.util.HashMap;
 import java.util.Map;
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.List;
 
 public class InMemoryGroupDataAccessObject implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
     private final Map<String, Group> groups = new HashMap<>();
@@ -31,6 +33,18 @@ public class InMemoryGroupDataAccessObject implements GroupDataAccessInterface, 
         for (Group group : groups.values()) {
             if (group.isMember(username)) {
                 userGroups.put(group.getId(), group.getName());
+            }
+        }
+
+        return userGroups;
+    }
+    @Override
+    public List<Group> getGroupsByMember(String username) {
+        List<Group> userGroups = new ArrayList<>();
+
+        for (Group group : groups.values()) {
+            if (group.isMember(username)) {
+                userGroups.add(group);
             }
         }
 

@@ -168,6 +168,25 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
         return result;
     }
 
+    @Override
+    public Map<String, String> getGroupsForUser(String username) {
+        Map<String, String> result = new LinkedHashMap<>();
+
+        final String userId = users.idOf(username);
+        if (userId == null) {
+            return result;
+        }
+
+        for (Row row : rows.values()) {
+            if (row.memberIds.contains(userId)
+                    || row.adminId.equals(userId)) {
+                result.put(row.groupId, row.groupName);
+            }
+        }
+
+        return result;
+    }
+
     /** Builds a Group with current usernames; members whose account no longer resolves are left out. */
     private Group toGroup(Row row) {
         final String adminName = users.nameOf(row.adminId);
