@@ -1,9 +1,7 @@
-package interface_adapters.presenters;
+package interface_adapters.poll.presenters;
 
-import interface_adapters.view_models.PollViewModel;
 import use_case.close_poll.ClosePollOutputBoundary;
 import use_case.close_poll.ClosePollOutputData;
-import use_case.create_poll.CreatePollOutputData;
 
 /**
  * Presents the result of the close poll use case by updating the poll view model.
