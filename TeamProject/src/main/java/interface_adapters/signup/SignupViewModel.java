@@ -16,29 +16,29 @@ public class SignupViewModel {
     public static final String SIGNUP_BUTTON_LABEL = "Sign Up";
     public static final String CANCEL_BUTTON_LABEL = "Cancel";
 
-    public static final String TO_LOGIN_BUTTON_LABEL = "Go to Login";
+  public static final String TO_LOGIN_BUTTON_LABEL = "Go to Login";
 
-    private final List<SignupViewModelListener> listeners = new ArrayList<>();
+  private final List<SignupViewModelListener> listeners = new ArrayList<>();
 
     public static final String VIEW_NAME = "Sign up";
 
-    private SignupState state = new SignupState();
+  private SignupState state = new SignupState();
 
-    public SignupState getState() {
-        return this.state;
-    }
+  public SignupState getState() {
+    return this.state;
+  }
 
-    public void setState(SignupState state) {
-        this.state = state;
-    }
+  public void setState(SignupState state) {
+    this.state = state;
+  }
 
-    public void addListener(SignupViewModelListener listener) {
-        listeners.add(listener);
-    }
+  public void addListener(SignupViewModelListener listener) {
+    listeners.add(listener);
+  }
 
-    public void notifyStateChanged() {
-        for (SignupViewModelListener listener : listeners) {
-            listener.stateChanged();
-        }
+  public void notifyStateChanged() {
+    for (SignupViewModelListener listener : listeners) {
+      listener.stateChanged();
     }
+  }
 }

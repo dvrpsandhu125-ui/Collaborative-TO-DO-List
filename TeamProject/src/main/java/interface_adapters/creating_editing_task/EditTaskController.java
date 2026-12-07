@@ -11,23 +11,23 @@ import java.util.List;
 
 public class EditTaskController {
 
-    private final EditTaskInputBoundary editTaskUseCaseInteractor;
+  private final EditTaskInputBoundary editTaskUseCaseInteractor;
 
-    public EditTaskController( EditTaskInputBoundary interactor){
-        editTaskUseCaseInteractor = interactor;
-    }
+  public EditTaskController(EditTaskInputBoundary interactor) {
+    editTaskUseCaseInteractor = interactor;
+  }
 
-    public void execute( String groupId,
-                         int taskId,
-                         String name,
-                         String description,
-                         String status,
-                         LocalDate deadline,
-                         String location,
-                         List<String> assignedMembers){
+  public void execute(String groupId,
+                      int taskId,
+                      String name,
+                      String description,
+                      String status,
+                      LocalDate deadline,
+                      String location,
+                      List<String> assignedMembers) {
 
-        final EditTaskInputData inputData = new EditTaskInputData(groupId, taskId, name, description, status, deadline, location,
-                assignedMembers);
-        editTaskUseCaseInteractor.execute( inputData );
-    }
+    final EditTaskInputData inputData = new EditTaskInputData(groupId, taskId, name, description, status, deadline, location,
+        assignedMembers);
+    editTaskUseCaseInteractor.execute(inputData);
+  }
 }

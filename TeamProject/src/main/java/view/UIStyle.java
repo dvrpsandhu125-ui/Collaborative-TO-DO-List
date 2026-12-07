@@ -7,6 +7,7 @@ import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JViewport;
+import javax.swing.JColorChooser;
 import javax.swing.text.JTextComponent;
 import java.awt.Color;
 import java.awt.Component;
@@ -40,6 +41,10 @@ public final class UIStyle {
     }
 
     private static void applyTo(Component component, boolean onSurface) {
+        if (component instanceof JColorChooser) {
+            styleColorChooser((Container) component);
+            return;
+        }
         if (component instanceof JScrollPane) {
             onSurface = true;
             ((JScrollPane) component).getViewport().setBackground(SURFACE);
@@ -71,6 +76,15 @@ public final class UIStyle {
         if (component instanceof Container) {
             for (Component child : ((Container) component).getComponents()) {
                 applyTo(child, onSurface);
+            }
+        }
+    }
+
+    private static void styleColorChooser(Container container) {
+        container.setBackground(SURFACE);
+        for (Component child : container.getComponents()) {
+            if (child instanceof Container && ((Container) child).getComponentCount() > 0) {
+                styleColorChooser((Container) child);
             }
         }
     }

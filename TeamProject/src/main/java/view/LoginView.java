@@ -23,12 +23,12 @@ import java.awt.event.ActionListener;
  */
 public class LoginView extends JPanel implements ActionListener, LoginViewModelListener {
 
-    private final LoginViewModel loginViewModel;
+  private final LoginViewModel loginViewModel;
 
-    private final JTextField usernameInputField = new JTextField(15);
-    private final JLabel loginErrorField = new JLabel();
+  private final JTextField usernameInputField = new JTextField(15);
+  private final JLabel loginErrorField = new JLabel();
 
-    private final JPasswordField passwordInputField = new JPasswordField(15);
+  private final JPasswordField passwordInputField = new JPasswordField(15);
 
     private final JButton logIn;
     //private final JButton cancel;
@@ -36,10 +36,10 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
     private SignupViewModel signupViewModel;
     private ViewManagerModel viewManagerModel;
 
-    public LoginView(LoginViewModel loginViewModel) {
+  public LoginView(LoginViewModel loginViewModel) {
 
-        this.loginViewModel = loginViewModel;
-        this.loginViewModel.addListener(this);
+    this.loginViewModel = loginViewModel;
+    this.loginViewModel.addListener(this);
 
         final JLabel title = new JLabel("Log In");
         title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
@@ -80,18 +80,17 @@ public class LoginView extends JPanel implements ActionListener, LoginViewModelL
         final JButton signupButton= new JButton("Sign up");
          */
 
-        signupButton.addActionListener(evt -> {
-            viewManagerModel.setState(SignupViewModel.VIEW_NAME);
-            viewManagerModel.notifyViewChanged();
-        });
+    signupButton.addActionListener(evt -> {
+      viewManagerModel.setState(SignupViewModel.VIEW_NAME);
+      viewManagerModel.notifyViewChanged();
+    });
 
 
-        logIn.addActionListener(
-                new ActionListener() {
-                    public void actionPerformed(ActionEvent evt) {
-                        if (evt.getSource().equals(logIn)) {
-                            final LoginState currentState = loginViewModel.getState();
-
+    logIn.addActionListener(
+        new ActionListener() {
+          public void actionPerformed(ActionEvent evt) {
+            if (evt.getSource().equals(logIn)) {
+              final LoginState currentState = loginViewModel.getState();
                             loginController.execute(
                                     currentState.getUsername(),
                                     currentState.getPassword()

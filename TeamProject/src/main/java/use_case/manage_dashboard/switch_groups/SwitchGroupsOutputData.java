@@ -7,25 +7,27 @@ import java.util.List;
  */
 
 public class SwitchGroupsOutputData {
-    private final String groupId;
-    private final String groupName;
-    private final List<String> members;
+  private final String groupId;
+  private final String groupName;
+  private final List<String> members;
 
-    public SwitchGroupsOutputData(String groupId, String groupName, List<String> members) {
-        this.groupId = groupId;
-        this.groupName = groupName;
-        this.members = members;
-    }
+  public SwitchGroupsOutputData(String groupId, String groupName, List<String> members) {
+    this.groupId = groupId;
+    this.groupName = groupName;
+    this.members = members;
+  }
 
-    public String getGroupId() {
-        return groupId;
-    }
+  public String getGroupId() {
+    return groupId;
+  }
 
-    public String getGroupName() {
-        return groupName;
-    }
+  public String getGroupName() {
+    return groupName;
+  }
 
-    public List<String> getMembers() { return members; }
+  public List<String> getMembers() {
+    return members;
+  }
 
 
 }

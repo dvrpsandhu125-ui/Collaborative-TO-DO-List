@@ -4,7 +4,7 @@ import entity.Task;
 
 public interface EditTaskDataAccessInterface {
 
-    void saveTask(Task task);
+  void saveTask(Task task);
 
-    Task getTask(int task_id);
+  Task getTask(int task_id);
 }

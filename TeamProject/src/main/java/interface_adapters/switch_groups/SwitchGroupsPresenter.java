@@ -8,27 +8,27 @@ import use_case.manage_dashboard.switch_groups.SwitchGroupsOutputData;
 
 public class SwitchGroupsPresenter implements SwitchGroupsOutputBoundary {
 
-    private final DashboardViewModel dashboardViewModel;
-    private final TaskTableViewModel taskTableViewModel;
-    private final ViewManagerModel viewManagerModel;
+  private final DashboardViewModel dashboardViewModel;
+  private final TaskTableViewModel taskTableViewModel;
+  private final ViewManagerModel viewManagerModel;
 
-    public SwitchGroupsPresenter(DashboardViewModel dashboardViewModel,
-                                 TaskTableViewModel taskTableViewModel,
-                                 ViewManagerModel viewManagerModel) {
-        this.dashboardViewModel = dashboardViewModel;
-        this.taskTableViewModel = taskTableViewModel;
-        this.viewManagerModel = viewManagerModel;
-    }
+  public SwitchGroupsPresenter(DashboardViewModel dashboardViewModel,
+                               TaskTableViewModel taskTableViewModel,
+                               ViewManagerModel viewManagerModel) {
+    this.dashboardViewModel = dashboardViewModel;
+    this.taskTableViewModel = taskTableViewModel;
+    this.viewManagerModel = viewManagerModel;
+  }
 
-    @Override
-    public void prepareSuccessView(SwitchGroupsOutputData outputData) {
-        taskTableViewModel.getState().setGroupId(outputData.getGroupId());
-        taskTableViewModel.getState()
-                .setAvailableMembers(outputData.getMembers());
-        taskTableViewModel.notifyStateChanged();
+  @Override
+  public void prepareSuccessView(SwitchGroupsOutputData outputData) {
+    taskTableViewModel.getState().setGroupId(outputData.getGroupId());
+    taskTableViewModel.getState()
+        .setAvailableMembers(outputData.getMembers());
+    taskTableViewModel.notifyStateChanged();
 
-        viewManagerModel.setState("task table");
-        viewManagerModel.notifyViewChanged();
+    viewManagerModel.setState("task table");
+    viewManagerModel.notifyViewChanged();
 
-    }
+  }
 }
