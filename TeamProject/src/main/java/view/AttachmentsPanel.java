@@ -62,6 +62,7 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
 
   private void chooseAndExport() {
     final JFileChooser chooser = new JFileChooser();
+    final AttachmentState state = viewModel.getState();
     chooser.setSelectedFile(new File("group-files.zip"));
     if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
       return;
@@ -70,29 +71,32 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
     if (!destination.getName().toLowerCase().endsWith(".zip")) {
       destination = new File(destination.getPath() + ".zip");
     }
+    final File finalDestination = destination;
     runInBackground("Preparing ZIP...",
         () -> controller.exportGroupFiles(state.getUsername(), state.getGroupId(), finalDestination));
   }
 
-    private void openSelected() {
-        final AttachmentState.Row row = list.getSelectedValue();
-        if (row == null) {
-            return;
-        }
-        try {
-            if (!Desktop.isDesktopSupported()
-                    || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-                throw new UnsupportedOperationException();
-            }
+  private void openSelected() {
+      final AttachmentState.Row row = list.getSelectedValue();
+      if (row == null) {
+          return;
+      }
+      try {
+          if (!Desktop.isDesktopSupported()
+                  || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+              throw new UnsupportedOperationException();
+          }
 
-            Desktop.getDesktop().browse(URI.create(row.getUrl()));
+          Desktop.getDesktop().browse(URI.create(row.getUrl()));
 
-        } catch (IOException | UnsupportedOperationException
-                 | IllegalArgumentException e) {
+      } catch (IOException | UnsupportedOperationException
+               | IllegalArgumentException e) {
 
-            messageLabel.setForeground(Color.RED);
-            messageLabel.setText("Could not open the file.");
-        }
+          messageLabel.setForeground(Color.RED);
+          messageLabel.setText("Could not open the file.");
+      }
+  }
+
     
 
   /**
