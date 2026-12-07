@@ -38,6 +38,7 @@ public class CreatePollView extends JPanel{
     private final MementoHistory<PollMemento> history = new MementoHistory<>();
     private boolean updatingFields = false;
     private String currentTitle = "";
+    private String currentDateTime = "";
 
     public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel){
         this.controller= controller;
@@ -112,7 +113,35 @@ public class CreatePollView extends JPanel{
                 updateTitle();
             }
         });
+
+        dateTimeField.getDocument().addDocumentListener(new DocumentListener() {
+
+            private void updateDateTime() {
+                if (updatingFields) {
+                    return;
+                }
+
+                history.save(createMemento());
+                currentDateTime = dateTimeField.getText();
+            }
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updateDateTime();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateDateTime();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updateDateTime();
+            }
+        });
     }
+
     /**
      * Adds a new date and time option to the poll creation form.
      */
@@ -124,8 +153,11 @@ public class CreatePollView extends JPanel{
 
             options.add(dateTime);
             optionsModel.addElement(dateTime.toString());
+            updatingFields = true;
 
+            currentDateTime = "";
             dateTimeField.setText("");
+            updatingFields = false;
 
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Please enter a valid date and time.",
@@ -139,10 +171,6 @@ public class CreatePollView extends JPanel{
             viewModel.setMessage(null);
 
             controller.createPoll(titleField.getText(), task, creator, options);
-            history.clear();
-
-            JOptionPane.showMessageDialog(this, "Poll successfully created!");
-
 
             if (viewModel.isSuccess()) {
                 history.clear();
@@ -157,7 +185,7 @@ public class CreatePollView extends JPanel{
     }
 
     private PollMemento createMemento() {
-        return new PollMemento(currentTitle, options);
+        return new PollMemento(currentTitle, currentDateTime, options);
     }
 
     private void restoreMemento(PollMemento memento) {
@@ -166,6 +194,9 @@ public class CreatePollView extends JPanel{
         try {
             currentTitle = memento.getTitle();
             titleField.setText(currentTitle);
+
+            currentDateTime = memento.getDateTime();
+            dateTimeField.setText(currentDateTime);
 
             options.clear();
             options.addAll(memento.getOptions());
