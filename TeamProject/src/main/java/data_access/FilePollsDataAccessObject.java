@@ -1,15 +1,22 @@
 package data_access;
 
-import entity.*;
-
+import entity.AvailabilityPoll;
+import entity.AvailabilityVote;
+import entity.PollOption;
+import entity.User;
+import entity.Task;
 import java.io.*;
 import java.time.LocalDateTime;
 import java.util.*;
 
+/**
+ * Data persistence class for polls.
+ **/
 
 public class FilePollsDataAccessObject implements PollDataAccessInterface {
 
-    private static final String POLLS_HEADER = "pollId,title,taskId,creatorId,closed,confirmedOptionId";
+    private static final String POLLS_HEADER =
+            "pollId,title,taskId,creatorId,closed,confirmedOptionId";
     private static final String OPTIONS_HEADER = "pollId,optionId,dateTime";
     private static final String VOTES_HEADER = "pollId,optionId,userId";
 
@@ -22,12 +29,14 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
 
     /**
      * Construct this DAO for saving to and reading from a local file.
+     *
      * @param pollsPath the path of the polls file to save to
      * @param optionsPath the path of the options file to save to
      * @param votesPath the path of the votes file to save to
      * @param userDataAccessObject used to turn saved vote user IDs into user objects
      * @param taskDataAccessObject used to turn saved availability poll task IDs into task objects
      * @throws RuntimeException if there is an IOException when accessing the file
+     *
      */
     public FilePollsDataAccessObject(String pollsPath, String optionsPath, String votesPath,
                                      FileUserDataAccessObject userDataAccessObject,
