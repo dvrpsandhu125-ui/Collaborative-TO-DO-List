@@ -16,6 +16,7 @@ import java.io.*;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * DAO for user data implemented using a File to persist the data.
@@ -79,6 +80,8 @@ public class FileUserDataAccessObject implements
                 throw new RuntimeException(ex);
             }
         }
+
+        initializeDefaultUsers();
     }
 
     private void save() {
@@ -181,5 +184,25 @@ public class FileUserDataAccessObject implements
             }
         }
         return false;
+    }
+
+    private void initializeDefaultUsers() {
+        createDefaultUser("Alice");
+        createDefaultUser("Bob");
+        createDefaultUser("Charlie");
+        createDefaultUser("David");
+    }
+
+    private void createDefaultUser(String username) {
+        if (!existsByName(username)) {
+            User user = new User(
+                    UUID.randomUUID().toString(),
+                    username,
+                    "demo123",
+                    "#000000"
+            );
+
+            save(user);
+        }
     }
 }
