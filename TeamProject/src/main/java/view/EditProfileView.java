@@ -198,11 +198,6 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         colorErrorLabel.setText(editProfileViewModel.getState().getColorError());
     }
 
-    @Override
-    public void undoStateChanged() {
-
-    }
-
 
     private static final Color[] PRESET_COLORS = {
             new Color(0x1C2541),

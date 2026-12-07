@@ -173,7 +173,7 @@ public class AppBuilder {
             new EditPasswordInteractor(userDataAccessObject, editPasswordPresenter, userFactory);
     private final EditPasswordController editPasswordController = new EditPasswordController(editPasswordInteractor);
 
-    private final EditColorPresenter editColorPresenter = new EditColorPresenter(editProfileViewModel);
+    private final EditColorPresenter editColorPresenter = new EditColorPresenter(editProfileViewModel, dashboardViewModel);
     private final EditColorInteractor editColorInteractor =
             new EditColorInteractor(userDataAccessObject, editColorPresenter, userFactory);
     private final EditColorController editColorController = new EditColorController(editColorInteractor);
