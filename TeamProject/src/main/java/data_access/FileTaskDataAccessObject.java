@@ -81,7 +81,7 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                         for (String userId : assigneeText.split(";")) {
                             final User user = userDataAccessObject.get(userId);
                             if (user != null) {
-                                assignees.add(userId);
+                                assignees.add(user.getName());
                             }
                         }
                     }
@@ -111,20 +111,17 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
             writer.newLine();
 
             for (Task task : tasks.values()) {
-                final List<String> assigneeIds = new ArrayList<>();
-                for (String userId: task.getAssignedMembers()){
-                    assigneeIds.add(userId);
-                }
+                final List<String> assigneeNames = new ArrayList<>(task.getAssignedMembers());
                 final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
-                        task.getGroupId(),
                         task.getTask_id(),
+                        task.getGroupId(),
                         task.getTask_name(),
                         task.getTask_description() == null ? "" : task.getTask_description(),
                         task.getTask_status(),
-                        task.getLocation() == null ? "" : task.getLocation(),
                         task.getDeadline() == null ? "" : task.getDeadline(),
+                        task.getLocation() == null ? "" : task.getLocation(),
                         task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
-                        String.join(";", assigneeIds),
+                        String.join(";", assigneeNames),
                         task.isDeleted());
                 writer.write(line);
                 writer.newLine();
@@ -156,6 +153,6 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface, 
                 nextId = id + 1;
             }
         }
-        return nextId++;
+        return nextId;
     }
 }

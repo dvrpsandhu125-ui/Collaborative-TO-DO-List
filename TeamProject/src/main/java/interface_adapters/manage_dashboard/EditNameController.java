@@ -11,6 +11,7 @@ public class EditNameController {
 
     public EditNameController(EditNameInputBoundary editNameUseCaseInteractor) {
         this.editNameUseCaseInteractor = editNameUseCaseInteractor;
+
     }
 
     /**

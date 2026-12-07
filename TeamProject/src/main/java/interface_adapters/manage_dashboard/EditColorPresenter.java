@@ -6,9 +6,13 @@ import use_case.manage_dashboard.edit_color.EditColorOutputData;
 
 public class EditColorPresenter implements EditColorOutputBoundary {
     private final EditProfileViewModel editProfileViewModel;
+    private final DashboardViewModel dashboardViewModel;
 
-    public EditColorPresenter(EditProfileViewModel editProfileViewModel) {
+
+    public EditColorPresenter(EditProfileViewModel editProfileViewModel, DashboardViewModel dashboardViewModel) {
         this.editProfileViewModel = editProfileViewModel;
+        this.dashboardViewModel = dashboardViewModel;
+
     }
 
     @Override
@@ -16,6 +20,9 @@ public class EditColorPresenter implements EditColorOutputBoundary {
         editProfileViewModel.getState().setColor(outputData.getColor());
         editProfileViewModel.getState().setColorError("");
         editProfileViewModel.notifyColorChangeUpdate();
+
+        dashboardViewModel.getState().setColor(outputData.getColor());
+        dashboardViewModel.notifyStateChanged();
     }
 
     @Override
