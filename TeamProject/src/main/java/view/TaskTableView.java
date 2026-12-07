@@ -200,6 +200,10 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         row.add(attachmentButton);
 
+    JButton filesButton = new JButton("Files");
+    filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
+    row.add(filesButton);
+
     return row;
   }
 
@@ -265,9 +269,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
     this.onOpenTrash = callback;
   }
-  public void setOnOpenAttachments(
-            java.util.function.Consumer<Task> callback) {
-        this.onOpenAttachments = callback;
-    }
 
+  public void setOnOpenAttachments(java.util.function.Consumer<Task> callback) {
+    this.onOpenAttachments = callback;
+  }
 }

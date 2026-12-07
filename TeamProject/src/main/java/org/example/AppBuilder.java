@@ -77,6 +77,18 @@ import use_case.create_edit_group.GroupDataAccessInterface;
 
 import view.*;
 import view.trash.TrashView;
+import view.AttachmentsPanel;
+import data_access.CloudinaryFileStorage;
+import data_access.HttpFileDownloader;
+import data_access.InMemoryAttachmentDataAccessObject;
+import entity.Attachment;
+import interface_adapters.manage_attachments.AddAttachmentPresenter;
+import interface_adapters.manage_attachments.AttachmentController;
+import interface_adapters.manage_attachments.AttachmentState;
+import interface_adapters.manage_attachments.AttachmentViewModel;
+import interface_adapters.manage_attachments.ExportGroupFilesPresenter;
+import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
+import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 
 import javax.swing.JFrame;

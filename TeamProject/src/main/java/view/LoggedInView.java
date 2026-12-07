@@ -34,8 +34,8 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
     this.loggedInViewModel = loggedInViewModel;
     this.loggedInViewModel.addListener(this);
 
-    final JLabel title = new JLabel("Logged In Screen");
-    title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        final JLabel title = new JLabel("Logged In");
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     final LabelTextPanel passwordInfo = new LabelTextPanel(
         new JLabel("Password"), passwordInputField);

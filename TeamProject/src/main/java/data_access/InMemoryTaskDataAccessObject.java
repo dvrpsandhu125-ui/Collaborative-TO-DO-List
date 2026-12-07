@@ -3,6 +3,7 @@ package data_access;
 import entity.Task;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 import use_case.create_editing_task.EditTaskDataAccessInterface;
+import use_case.manage_attachments.add_attachment.TaskLookupInterface;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -16,7 +17,8 @@ import java.util.List;
 public class InMemoryTaskDataAccessObject implements
     CreateTaskDataAccessInterface,
     EditTaskDataAccessInterface,
-    use_case.trash.TrashDataAccessInterface {
+    use_case.trash.TrashDataAccessInterface,
+    TaskLookupInterface {
 
   private final Map<Integer, Task> tasks = new HashMap<>();
   private int nextId = 1;
@@ -50,5 +52,9 @@ public class InMemoryTaskDataAccessObject implements
     return result;
   }
 
-
+  @Override
+  public String getGroupIdOfTask(int taskId) {
+    Task task = tasks.get(taskId);
+    return task == null ? null : task.getGroupId();
+  }
 }
