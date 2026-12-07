@@ -16,7 +16,12 @@ import java.util.ArrayList;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-
+/**
+ * Displays the availability polls available to the user.
+ *
+ * Allows users to view existing polls and access the actions
+ * for creating, voting in, or closing a poll.
+ */
 public class PollDashboardView extends JPanel {
     private final PollDataAccessInterface dataAccess;
     private final DefaultListModel<String> pollListModel;
@@ -136,7 +141,9 @@ public class PollDashboardView extends JPanel {
             }
         });
     }
-
+    /**
+     * Refreshes the displayed list of availability polls.
+     */
     private void refreshPolls() {
         pollListModel.clear();
         polls= dataAccess.getAll();

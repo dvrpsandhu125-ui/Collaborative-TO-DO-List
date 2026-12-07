@@ -12,7 +12,12 @@ import java.awt.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Provides the interface for creating an availability poll.
+ *
+ * Allows users to enter a poll title, add date and time options,
+ * remove options, create the poll, and undo previous changes.
+ */
 public class CreatePollView extends JPanel{
     private final CreatePollController controller;
     private final Task task;
@@ -76,7 +81,9 @@ public class CreatePollView extends JPanel{
         removeOptionButton.addActionListener(e -> removeOption());
         createPollButton.addActionListener(e -> createPoll());
     }
-
+    /**
+     * Adds a new date and time option to the poll creation form.
+     */
     private void addOption() {
         try {
             LocalDateTime dateTime = LocalDateTime.parse(dateTimeField.getText());
@@ -131,6 +138,9 @@ public class CreatePollView extends JPanel{
             optionsModel.addElement(option.toString());
         }
     }
+    /**
+     * Removes a selected date and time option from the form.
+     */
     private void removeOption() {
         int selectedIndex = optionsList.getSelectedIndex();
 

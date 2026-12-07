@@ -9,7 +9,12 @@ import interface_adapters.controllers.VoteOnPollController;
 import javax.swing.*;
 import java.awt.*;
 import java.util.List;
-
+/**
+ * Provides the interface for closing an availability poll.
+ *
+ * Allows the poll creator to select and confirm one of the
+ * available options as the final scheduled date and time.
+ */
 public class ClosePollView extends JPanel {
     private final AvailabilityPoll poll;
     private final User user;
@@ -45,7 +50,9 @@ public class ClosePollView extends JPanel {
 
         closeButton.addActionListener(e -> closePoll());
     }
-
+    /**
+     * Submits the selected option for confirmation and closes the poll.
+     */
     private void closePoll() {
         int selectedIndex = optionBox.getSelectedIndex();
 

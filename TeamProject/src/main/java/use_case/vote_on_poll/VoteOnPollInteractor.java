@@ -3,7 +3,12 @@ package use_case.vote_on_poll;
 import data_access.PollDataAccessInterface;
 import entity.AvailabilityPoll;
 import entity.PollOption;
-
+/**
+ * Implements the vote on poll use case.
+ *
+ * Retrieves the selected poll and option, submits the user's vote,
+ * and saves the updated poll.
+ */
 public class VoteOnPollInteractor implements VoteOnPollInputBoundary {
     private final PollDataAccessInterface pollDataAccess;
     private final VoteOnPollOutputBoundary presenter;
@@ -12,7 +17,11 @@ public class VoteOnPollInteractor implements VoteOnPollInputBoundary {
         this.pollDataAccess= pollDataAccess;
         this.presenter= presenter;
     }
-
+    /**
+     * Processes a user's vote in an availability poll.
+     *
+     * @param inputData the information required to submit the vote
+     */
     @Override
     public void vote(VoteOnPollInputData inputData) {
         AvailabilityPoll poll= pollDataAccess.get(inputData.getPollId());

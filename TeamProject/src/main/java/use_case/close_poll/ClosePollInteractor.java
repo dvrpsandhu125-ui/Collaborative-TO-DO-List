@@ -2,7 +2,12 @@ package use_case.close_poll;
 
 import data_access.PollDataAccessInterface;
 import entity.AvailabilityPoll;
-
+/**
+ * Implements the close poll use case.
+ *
+ * Retrieves the poll, confirms the selected option, and saves the updated poll.
+ * The selected date and time is used to schedule the associated task.
+ */
 public class ClosePollInteractor implements ClosePollInputBoundary {
     private final PollDataAccessInterface pollDataAccess;
     private final ClosePollOutputBoundary presenter;
@@ -11,7 +16,11 @@ public class ClosePollInteractor implements ClosePollInputBoundary {
         this.pollDataAccess= pollDataAccess;
         this.presenter= presenter;
     }
-
+    /**
+     * Confirms an option and closes the availability poll.
+     *
+     * @param inputData the information required to close the poll
+     */
     @Override
     public void closePoll(ClosePollInputData inputData){
         AvailabilityPoll poll= pollDataAccess.get(inputData.getPollId());
