@@ -23,6 +23,8 @@ public class SwitchGroupsPresenter implements SwitchGroupsOutputBoundary {
     @Override
     public void prepareSuccessView(SwitchGroupsOutputData outputData) {
         taskTableViewModel.getState().setGroupId(outputData.getGroupId());
+        taskTableViewModel.getState()
+                .setAvailableMembers(outputData.getMembers());
         taskTableViewModel.notifyStateChanged();
 
         viewManagerModel.setState("task table");
