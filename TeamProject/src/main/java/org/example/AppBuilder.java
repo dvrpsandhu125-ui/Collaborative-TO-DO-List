@@ -334,7 +334,7 @@ public class AppBuilder {
 
         taskTableView.setOnOpenPolls(task -> {
             String username = loggedInViewModel.getState().getUsername();
-            User currentUser = userDataAccessObject.get(username);
+            User currentUser = userDataAccessObject.getByUsername(username);
 
             if (currentUser == null) {
                 javax.swing.JOptionPane.showMessageDialog(
