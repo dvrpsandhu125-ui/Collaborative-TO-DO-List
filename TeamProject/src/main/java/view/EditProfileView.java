@@ -173,29 +173,26 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         final String newName = editUsernameInputField.getText();
         final String newPassword = new String(editPasswordInputField.getPassword());
         final String newColor = toHex(editColorChooser.getColor());
-        String password = state.getPassword();
-        String color = state.getColor();
 
         // Only call use cases for fields that changed. Name goes last,
         // since the other two need the current username.
         if (!newPassword.isEmpty()) {
-            editPasswordController.execute(currentName, newPassword, state.getColor());
+            editPasswordController.execute(userId, newPassword);
             if (!state.getPasswordError().isEmpty()) {
                 return;
             }
-            password = newPassword;
-            editPasswordController.execute(userId, newPassword);
         }
         if (!newColor.equalsIgnoreCase(state.getColor())) {
             editColorController.execute(userId, newColor);
-            editColorController.execute(currentName, password, newColor);
             if (!state.getColorError().isEmpty()) {
                 return;
             }
         }
         if (!newName.equals(currentName)) {
             editNameController.execute(userId, currentName, newName);
-            editNameController.execute(currentName, newName, password, newColor);
+            if (!state.getNameError().isEmpty()) {
+                return;
+            }
         }
 
         // The controllers run immediately, so the presenters have already
@@ -271,6 +268,23 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
 
     public void setEditColorController(EditColorController controller) {
         this.editColorController = controller;
+    }
+
+    @Override
+    public void undoStateChanged() {
+        final EditProfileState state = editProfileViewModel.getState();
+
+        updatingFields = true;
+
+        editUsernameInputField.setText(state.getDraftName());
+
+        try {
+            editColorChooser.setColor(Color.decode(state.getDraftColor()));
+        } catch (IllegalArgumentException e) {
+            editColorChooser.setColor(Color.BLUE);
+        }
+
+        updatingFields = false;
     }
 
 }

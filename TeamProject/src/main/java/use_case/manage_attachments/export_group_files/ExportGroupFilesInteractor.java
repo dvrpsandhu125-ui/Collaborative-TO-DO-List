@@ -1,6 +1,6 @@
 package use_case.manage_attachments.export_group_files;
 
-import data_access.AttachmentDataAccessInterface;
+import use_case.manage_attachments.AttachmentDataAccessInterface;
 import data_access.InMemoryAttachmentDataAccessObject;
 import use_case.create_edit_group.GroupDataAccessInterface;
 import entity.Attachment;

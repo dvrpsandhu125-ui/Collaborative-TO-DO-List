@@ -68,7 +68,7 @@ import use_case.trash.TrashInteractor;
 import entity.User;
 import entity.UserFactory;
 import data_access.FileUserDataAccessObject;
-import data_access.GroupDataAccessInterface;
+import use_case.create_edit_group.GroupDataAccessInterface;
 import data_access.InMemoryGroupDataAccessObject;
 import data_access.InMemoryTaskDataAccessObject;
 import data_access.InMemoryPollDataAccessObject;

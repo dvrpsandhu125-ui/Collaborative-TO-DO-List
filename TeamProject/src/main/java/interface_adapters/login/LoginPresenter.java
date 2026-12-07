@@ -5,12 +5,10 @@ import interface_adapters.logged_in.LoggedInState;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.manage_dashboard.DashboardViewModel;
 import interface_adapters.manage_dashboard.EditProfileViewModel;
-import interface_adapters.manage_dashboard.DashboardViewModel;
 import interface_adapters.manage_dashboard.DashboardState;
 import data_access.FileUserDataAccessObject;
-import data_access.GroupDataAccessInterface;
+import use_case.create_edit_group.GroupDataAccessInterface;
 import interface_adapters.manage_dashboard.EditProfileState;
-import interface_adapters.manage_dashboard.EditProfileViewModel;
 import use_case.login.LoginOutputBoundary;
 import use_case.login.LoginOutputData;
 
@@ -60,15 +58,10 @@ public class LoginPresenter implements LoginOutputBoundary {
 
         dashboardState.setGroups(userGroups);
         dashboardViewModel.notifyStateChanged();
-        final User user = userDataAccessObject.get(response.getUsername());
+        final User user = userDataAccessObject.get(response.getUserId());
         editProfileViewModel.getState().setName(user.getName());
         editProfileViewModel.getState().setColor(user.getColor());
-        editProfileViewModel.getState().setPassword(user.getPassword());
         this.loggedInViewModel.notifyStateChanged();
-
-        final EditProfileState editState = editProfileViewModel.getState();
-        editState.setUserId(response.getUserId());
-        editState.setName(response.getUsername());
 
         // and clear everything from the LoginViewModel's state
         this.loginViewModel.setState(new LoginState());

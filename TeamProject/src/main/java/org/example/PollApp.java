@@ -34,7 +34,7 @@ public class PollApp
         SwingUtilities.invokeLater(() -> {
 
             UserFactory userFactory= new UserFactory();
-            User user = new User("testUser", "password", "blue");
+            User user = userFactory.create("testUser", "password");
             Task task = new Task(1, "group1", "Project Meeting", "Discuss project progress");
 
             InMemoryPollDataAccessObject dataAccess = new InMemoryPollDataAccessObject();
