@@ -154,11 +154,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
             if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
                 tasksPanel.add(createTaskRow(task));
             }
-          
-        tasksPanel.revalidate();
-        tasksPanel.repaint();
+
+            tasksPanel.revalidate();
+            tasksPanel.repaint();
 
         }
+    }
 
 
   private JPanel createTaskRow(Task task) {
