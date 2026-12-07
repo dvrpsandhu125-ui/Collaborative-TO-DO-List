@@ -42,20 +42,23 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
     final Group group = groupId == null ? null : groupDataAccess.get(groupId);
     final File file = inputData.getFile();
 
-    if (group == null) {
-      presenter.prepareFailView("Task not found.");
-    } else if (!group.isMember(inputData.getRequesterUsername())) {
-      presenter.prepareFailView("Only group members can add attachments.");
-    } else if (file == null || !file.isFile() || !file.canRead()) {
-      presenter.prepareFailView("File not found.");
-    } else if (file.length() > MAX_FILE_BYTES) {
-      presenter.prepareFailView("File is too large (max 10 MB).");
-    } else if (!ALLOWED_EXTENSIONS.contains(extensionOf(file.getName()))) {
-      presenter.prepareFailView("File type not allowed.");
-    } else if (attachmentDataAccess.getByTaskId(inputData.getTaskId()).size() >= MAX_ATTACHMENTS_PER_TASK) {
-      presenter.prepareFailView("A task can have at most " + MAX_ATTACHMENTS_PER_TASK + " attachments.");
-    } else {
-      upload(inputData, group, file);
+        if (group == null) {
+            presenter.prepareFailView("Task not found.");
+        } else if (!group.isMember(inputData.getRequesterUsername())) {
+            presenter.prepareFailView("Only group members can add attachments.");
+        } else if (file == null || !file.isFile() || !file.canRead()) {
+            presenter.prepareFailView("File not found.");
+        } else if (file.length() > MAX_FILE_BYTES) {
+            presenter.prepareFailView("File is too large (max 10 MB).");
+        } else if (!ALLOWED_EXTENSIONS.contains(extensionOf(file.getName()))) {
+            presenter.prepareFailView("File type not allowed.");
+        } else if (isAlreadyAttached(inputData.getTaskId(), file.getName())) {
+            presenter.prepareFailView("\"" + file.getName() + "\" is already attached to this task.");
+        } else if (attachmentDataAccess.getByTaskId(inputData.getTaskId()).size() >= MAX_ATTACHMENTS_PER_TASK) {
+            presenter.prepareFailView("A task can have at most " + MAX_ATTACHMENTS_PER_TASK + " attachments.");
+        } else {
+            upload(inputData, group, file);
+        }
     }
   }
 
@@ -68,6 +71,18 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
       return;
     }
 
+    private boolean isAlreadyAttached(int taskId, String fileName) {
+        for (Attachment existing : attachmentDataAccess.getByTaskId(taskId)) {
+            if (existing.getFileName().equalsIgnoreCase(fileName)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static String extensionOf(String fileName) {
+        final int dot = fileName.lastIndexOf('.');
+        return dot < 0 ? "" : fileName.substring(dot + 1).toLowerCase(Locale.ROOT);
     final Attachment attachment = new Attachment(inputData.getTaskId(), group.getId(), file.getName(),
         stored.getUrl(), stored.getPublicId(), stored.getResourceType(),
         stored.getSizeBytes(), inputData.getRequesterUsername());
