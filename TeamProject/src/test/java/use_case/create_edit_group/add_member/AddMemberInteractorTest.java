@@ -9,96 +9,100 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class AddMemberInteractorTest {
 
-    private static class RecordingPresenter implements AddMemberOutputBoundary {
-        AddMemberOutputData success;
-        String failure;
+  private static class RecordingPresenter implements AddMemberOutputBoundary {
+    AddMemberOutputData success;
+    String failure;
 
-        @Override
-        public void prepareSuccessView(AddMemberOutputData outputData) { success = outputData; }
-
-        @Override
-        public void prepareFailView(String errorMessage) { failure = errorMessage; }
+    @Override
+    public void prepareSuccessView(AddMemberOutputData outputData) {
+      success = outputData;
     }
 
-    private InMemoryGroupDataAccessObject repo;
-    private RecordingPresenter presenter;
-    private AddMemberInteractor interactor;
-    private Group group;
-
-    @BeforeEach
-    void setUp() {
-        repo = new InMemoryGroupDataAccessObject();
-        group = new Group("Study Group", "alice");
-        repo.save(group);
-
-        UserLookupInterface users = username ->
-                username.equals("alice") || username.equals("bob") || username.equals("carol");
-
-        presenter = new RecordingPresenter();
-        interactor = new AddMemberInteractor(repo, users, presenter);
+    @Override
+    public void prepareFailView(String errorMessage) {
+      failure = errorMessage;
     }
+  }
 
-    @Test
-    void successTest() {
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
+  private InMemoryGroupDataAccessObject repo;
+  private RecordingPresenter presenter;
+  private AddMemberInteractor interactor;
+  private Group group;
 
-        assertNull(presenter.failure);
-        assertNotNull(presenter.success);
-        assertEquals("bob", presenter.success.getAddedUsername());
-        assertEquals(group.getId(), presenter.success.getGroupId());
-        assertTrue(repo.get(group.getId()).isMember("bob"));
-    }
+  @BeforeEach
+  void setUp() {
+    repo = new InMemoryGroupDataAccessObject();
+    group = new Group("Study Group", "alice");
+    repo.save(group);
 
-    @Test
-    void usernameIsTrimmedTest() {
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "  bob "));
+    UserLookupInterface users = username ->
+        username.equals("alice") || username.equals("bob") || username.equals("carol");
 
-        assertNull(presenter.failure);
-        assertTrue(repo.get(group.getId()).isMember("bob"));
-    }
+    presenter = new RecordingPresenter();
+    interactor = new AddMemberInteractor(repo, users, presenter);
+  }
 
-    @Test
-    void groupNotFoundTest() {
-        interactor.execute(new AddMemberInputData("alice", "no-such-id", "bob"));
+  @Test
+  void successTest() {
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
 
-        assertNull(presenter.success);
-        assertEquals("Group not found.", presenter.failure);
-    }
+    assertNull(presenter.failure);
+    assertNotNull(presenter.success);
+    assertEquals("bob", presenter.success.getAddedUsername());
+    assertEquals(group.getId(), presenter.success.getGroupId());
+    assertTrue(repo.get(group.getId()).isMember("bob"));
+  }
 
-    @Test
-    void requesterNotMemberTest() {
-        interactor.execute(new AddMemberInputData("carol", group.getId(), "bob"));
+  @Test
+  void usernameIsTrimmedTest() {
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "  bob "));
 
-        assertNull(presenter.success);
-        assertEquals("Only group members can add other users.", presenter.failure);
-        assertFalse(repo.get(group.getId()).isMember("bob"));
-    }
+    assertNull(presenter.failure);
+    assertTrue(repo.get(group.getId()).isMember("bob"));
+  }
 
-    @Test
-    void usernameDoesNotExistTest() {
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "ghost"));
+  @Test
+  void groupNotFoundTest() {
+    interactor.execute(new AddMemberInputData("alice", "no-such-id", "bob"));
 
-        assertNull(presenter.success);
-        assertEquals("User \"ghost\" does not exist. Please try again.", presenter.failure);
-        assertFalse(repo.get(group.getId()).isMember("ghost"));
-    }
+    assertNull(presenter.success);
+    assertEquals("Group not found.", presenter.failure);
+  }
 
-    @Test
-    void alreadyMemberTest() {
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
-        presenter.success = null;
+  @Test
+  void requesterNotMemberTest() {
+    interactor.execute(new AddMemberInputData("carol", group.getId(), "bob"));
 
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
+    assertNull(presenter.success);
+    assertEquals("Only group members can add other users.", presenter.failure);
+    assertFalse(repo.get(group.getId()).isMember("bob"));
+  }
 
-        assertNull(presenter.success);
-        assertEquals("\"bob\" is already in this group.", presenter.failure);
-    }
+  @Test
+  void usernameDoesNotExistTest() {
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "ghost"));
 
-    @Test
-    void addingYourselfFailsTest() {
-        interactor.execute(new AddMemberInputData("alice", group.getId(), "alice"));
+    assertNull(presenter.success);
+    assertEquals("User \"ghost\" does not exist. Please try again.", presenter.failure);
+    assertFalse(repo.get(group.getId()).isMember("ghost"));
+  }
 
-        assertNull(presenter.success);
-        assertEquals("\"alice\" is already in this group.", presenter.failure);
-    }
+  @Test
+  void alreadyMemberTest() {
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
+    presenter.success = null;
+
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "bob"));
+
+    assertNull(presenter.success);
+    assertEquals("\"bob\" is already in this group.", presenter.failure);
+  }
+
+  @Test
+  void addingYourselfFailsTest() {
+    interactor.execute(new AddMemberInputData("alice", group.getId(), "alice"));
+
+    assertNull(presenter.success);
+    assertEquals("\"alice\" is already in this group.", presenter.failure);
+  }
 }

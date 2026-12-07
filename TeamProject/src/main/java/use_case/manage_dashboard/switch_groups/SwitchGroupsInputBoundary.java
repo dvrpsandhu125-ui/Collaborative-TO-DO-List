@@ -7,10 +7,11 @@ import use_case.manage_dashboard.edit_password.EditPasswordInputData;
  */
 
 public interface SwitchGroupsInputBoundary {
-    /**
-     * Execute the Switch Groups Use Case.
-     * @param switchGroupsInputData the input data for this use case.
-     */
+  /**
+   * Execute the Switch Groups Use Case.
+   *
+   * @param switchGroupsInputData the input data for this use case.
+   */
 
-    void execute(SwitchGroupsInputData switchGroupsInputData);
+  void execute(SwitchGroupsInputData switchGroupsInputData);
 }

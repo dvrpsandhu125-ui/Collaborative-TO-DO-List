@@ -1,7 +1,8 @@
 package interface_adapters.create_edit_group;
 
 public interface GroupViewModelListener {
-    void stateChanged();
+  void stateChanged();
 
-    default void undoStateChanged(){}
+  default void undoStateChanged() {
+  }
 }

@@ -11,119 +11,125 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 
-/** Attachments for one task, plus a "Download group files" button. Swing only. */
+/**
+ * Attachments for one task, plus a "Download group files" button. Swing only.
+ */
 public class AttachmentsPanel extends JPanel implements AttachmentViewModelListener {
-    private final AttachmentViewModel viewModel;
-    private AttachmentController controller;
+  private final AttachmentViewModel viewModel;
+  private AttachmentController controller;
 
-    private final DefaultListModel<AttachmentState.Row> listModel = new DefaultListModel<>();
-    private final JList<AttachmentState.Row> list = new JList<>(listModel);
-    private final JLabel messageLabel = new JLabel(" ");
-    private final JButton attachButton = new JButton("Attach file");
-    private final JButton openButton = new JButton("Open");
-    private final JButton exportButton = new JButton("Download group files (ZIP)");
+  private final DefaultListModel<AttachmentState.Row> listModel = new DefaultListModel<>();
+  private final JList<AttachmentState.Row> list = new JList<>(listModel);
+  private final JLabel messageLabel = new JLabel(" ");
+  private final JButton attachButton = new JButton("Attach file");
+  private final JButton openButton = new JButton("Open");
+  private final JButton exportButton = new JButton("Download group files (ZIP)");
 
-    public AttachmentsPanel(AttachmentViewModel viewModel) {
-        this.viewModel = viewModel;
-        viewModel.addListener(this);
+  public AttachmentsPanel(AttachmentViewModel viewModel) {
+    this.viewModel = viewModel;
+    viewModel.addListener(this);
 
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
-        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        buttons.add(attachButton);
-        buttons.add(openButton);
+    final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    buttons.add(attachButton);
+    buttons.add(openButton);
 
-        final JPanel exportRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        exportRow.add(exportButton);
+    final JPanel exportRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    exportRow.add(exportButton);
 
-        add(new JLabel("Attachments:"));
-        add(new JScrollPane(list));
-        add(buttons);
-        add(messageLabel);
-        add(exportRow);
+    add(new JLabel("Attachments:"));
+    add(new JScrollPane(list));
+    add(buttons);
+    add(messageLabel);
+    add(exportRow);
 
-        attachButton.addActionListener(e -> chooseAndAttach());
-        openButton.addActionListener(e -> openSelected());
-        exportButton.addActionListener(e -> chooseAndExport());
+    attachButton.addActionListener(e -> chooseAndAttach());
+    openButton.addActionListener(e -> openSelected());
+    exportButton.addActionListener(e -> chooseAndExport());
+  }
+
+  private void chooseAndAttach() {
+    final JFileChooser chooser = new JFileChooser();
+    if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
+      return;                                   // cancelled: nothing changes
     }
+    final File file = chooser.getSelectedFile();
+    final AttachmentState state = viewModel.getState();
+    runInBackground("Uploading " + file.getName() + "...",
+        () -> controller.addAttachment(state.getUsername(), state.getTaskId(), file));
+  }
 
-    private void chooseAndAttach() {
-        final JFileChooser chooser = new JFileChooser();
-        if (chooser.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
-            return;                                   // cancelled: nothing changes
-        }
-        final File file = chooser.getSelectedFile();
-        final AttachmentState state = viewModel.getState();
-        runInBackground("Uploading " + file.getName() + "...",
-                () -> controller.addAttachment(state.getUsername(), state.getTaskId(), file));
+  private void chooseAndExport() {
+    final JFileChooser chooser = new JFileChooser();
+    chooser.setSelectedFile(new File("group-files.zip"));
+    if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+      return;
     }
-
-    private void chooseAndExport() {
-        final JFileChooser chooser = new JFileChooser();
-        chooser.setSelectedFile(new File("group-files.zip"));
-        if (chooser.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
-            return;
-        }
-        File destination = chooser.getSelectedFile();
-        if (!destination.getName().toLowerCase().endsWith(".zip")) {
-            destination = new File(destination.getPath() + ".zip");
-        }
-        final File finalDestination = destination;
-        final AttachmentState state = viewModel.getState();
-        runInBackground("Preparing ZIP...",
-                () -> controller.exportGroupFiles(state.getUsername(), state.getGroupId(), finalDestination));
+    File destination = chooser.getSelectedFile();
+    if (!destination.getName().toLowerCase().endsWith(".zip")) {
+      destination = new File(destination.getPath() + ".zip");
     }
+    final File finalDestination = destination;
+    final AttachmentState state = viewModel.getState();
+    runInBackground("Preparing ZIP...",
+        () -> controller.exportGroupFiles(state.getUsername(), state.getGroupId(), finalDestination));
+  }
 
-    private void openSelected() {
-        final AttachmentState.Row row = list.getSelectedValue();
-        if (row == null) {
-            return;
-        }
-        try {
-            Desktop.getDesktop().browse(URI.create(row.getUrl()));
-        } catch (IOException | UnsupportedOperationException | IllegalArgumentException e) {
-            messageLabel.setForeground(Color.RED);
-            messageLabel.setText("Could not open the file.");
-        }
+  private void openSelected() {
+    final AttachmentState.Row row = list.getSelectedValue();
+    if (row == null) {
+      return;
     }
-
-    /** Runs the use case off the Swing thread; presenters fire the listener when it finishes. */
-    private void runInBackground(String busyText, Runnable work) {
-        messageLabel.setForeground(Color.DARK_GRAY);
-        messageLabel.setText(busyText);
-        setButtonsEnabled(false);
-        new SwingWorker<Void, Void>() {
-            @Override
-            protected Void doInBackground() {
-                work.run();
-                return null;
-            }
-
-            @Override
-            protected void done() {
-                setButtonsEnabled(true);
-            }
-        }.execute();
+    try {
+      Desktop.getDesktop().browse(URI.create(row.getUrl()));
+    } catch (IOException | UnsupportedOperationException | IllegalArgumentException e) {
+      messageLabel.setForeground(Color.RED);
+      messageLabel.setText("Could not open the file.");
     }
+  }
 
-    private void setButtonsEnabled(boolean enabled) {
-        attachButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled);
-    }
+  /**
+   * Runs the use case off the Swing thread; presenters fire the listener when it finishes.
+   */
+  private void runInBackground(String busyText, Runnable work) {
+    messageLabel.setForeground(Color.DARK_GRAY);
+    messageLabel.setText(busyText);
+    setButtonsEnabled(false);
+    new SwingWorker<Void, Void>() {
+      @Override
+      protected Void doInBackground() {
+        work.run();
+        return null;
+      }
 
-    @Override
-    public void stateChanged() {
-        // Presenters run on the background thread, so hop back to the Swing thread.
-        SwingUtilities.invokeLater(() -> {
-            final AttachmentState state = viewModel.getState();
-            listModel.clear();
-            for (AttachmentState.Row row : state.getRows()) {
-                listModel.addElement(row);
-            }
-            messageLabel.setForeground(state.isError() ? Color.RED : new Color(0, 110, 0));
-            messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
-        });
-    }
+      @Override
+      protected void done() {
+        setButtonsEnabled(true);
+      }
+    }.execute();
+  }
 
-    public void setController(AttachmentController controller) { this.controller = controller; }
+  private void setButtonsEnabled(boolean enabled) {
+    attachButton.setEnabled(enabled);
+    exportButton.setEnabled(enabled);
+  }
+
+  @Override
+  public void stateChanged() {
+    // Presenters run on the background thread, so hop back to the Swing thread.
+    SwingUtilities.invokeLater(() -> {
+      final AttachmentState state = viewModel.getState();
+      listModel.clear();
+      for (AttachmentState.Row row : state.getRows()) {
+        listModel.addElement(row);
+      }
+      messageLabel.setForeground(state.isError() ? Color.RED : new Color(0, 110, 0));
+      messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
+    });
+  }
+
+  public void setController(AttachmentController controller) {
+    this.controller = controller;
+  }
 }

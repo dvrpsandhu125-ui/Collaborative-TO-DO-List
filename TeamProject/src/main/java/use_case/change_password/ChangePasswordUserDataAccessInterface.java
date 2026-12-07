@@ -7,11 +7,13 @@ import entity.User;
  */
 public interface ChangePasswordUserDataAccessInterface {
 
-    /**
-     * Updates the system to record this user's password.
-     * @param user the user whose password is to be updated
-     */
+  /**
+   * Updates the system to record this user's password.
+   *
+   * @param user the user whose password is to be updated
+   */
 
-    User get(String username);
-    void changePassword(User user);
+  User get(String username);
+
+  void changePassword(User user);
 }

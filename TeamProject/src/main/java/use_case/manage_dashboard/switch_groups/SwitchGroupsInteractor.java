@@ -7,34 +7,35 @@ import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterfa
 import java.util.ArrayList;
 import java.util.List;
 
-public class SwitchGroupsInteractor implements SwitchGroupsInputBoundary{
+public class SwitchGroupsInteractor implements SwitchGroupsInputBoundary {
 
-    private final SwitchGroupsUserDataAccessInterface groupDataAccessObject;
-    private final SwitchGroupsOutputBoundary groupPresenter;
+  private final SwitchGroupsUserDataAccessInterface groupDataAccessObject;
+  private final SwitchGroupsOutputBoundary groupPresenter;
 
-    public SwitchGroupsInteractor(SwitchGroupsUserDataAccessInterface groupDataAccessObject, SwitchGroupsOutputBoundary groupPresenter) {
-        this.groupDataAccessObject = groupDataAccessObject;
-        this.groupPresenter = groupPresenter;
+  public SwitchGroupsInteractor(SwitchGroupsUserDataAccessInterface groupDataAccessObject, SwitchGroupsOutputBoundary groupPresenter) {
+    this.groupDataAccessObject = groupDataAccessObject;
+    this.groupPresenter = groupPresenter;
+  }
+
+  @Override
+  public void execute(SwitchGroupsInputData switchGroupsInputData) {
+    // simply return the group that is selected
+
+
+    Group groupSelected = groupDataAccessObject.getGroup(switchGroupsInputData.getGroupId());
+    if (groupSelected != null) {
+
+      List<String> members =
+          new ArrayList<>(groupSelected.getMembers());
+
+      final SwitchGroupsOutputData switchGroupsOutputData =
+          new SwitchGroupsOutputData(
+              groupSelected.getId(),
+              groupSelected.getName(),
+              members
+          );
+      groupPresenter.prepareSuccessView(switchGroupsOutputData);
+
     }
-
-    @Override
-    public void execute(SwitchGroupsInputData switchGroupsInputData) {
-        // simply return the group that is selected
-
-
-        Group groupSelected = groupDataAccessObject.getGroup(switchGroupsInputData.getGroupId());
-        if (groupSelected != null) {
-
-            List<String> members =
-                    new ArrayList<>(groupSelected.getMembers());
-
-            final SwitchGroupsOutputData switchGroupsOutputData =
-                    new SwitchGroupsOutputData(
-                            groupSelected.getId(),
-                            groupSelected.getName(),
-                            members
-                    );
-        groupPresenter.prepareSuccessView(switchGroupsOutputData);
-
-    }
-}}
+  }
+}

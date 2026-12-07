@@ -15,184 +15,185 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class EditingTaskInteractorTest {
 
-    InMemoryTaskDataAccessObject taskRepository =
-            new InMemoryTaskDataAccessObject();
+  InMemoryTaskDataAccessObject taskRepository =
+      new InMemoryTaskDataAccessObject();
 
-    Task originalTask = new Task(
-            "1",
-            1,
-            "Cleaning",
-            "Clean bathroom",
-            "Not Started",
-            null,
-            "Home",
-            new ArrayList<>()
+  Task originalTask = new Task(
+      "1",
+      1,
+      "Cleaning",
+      "Clean bathroom",
+      "Not Started",
+      null,
+      "Home",
+      new ArrayList<>()
+  );
+
+
+  @Test
+  void succesTest() {
+    taskRepository.saveTask(originalTask);
+
+    EditTaskInputData inputData = new EditTaskInputData(
+        "1",
+        1,
+        "Shopping",
+        "Buy groceries",
+        "In Progress",
+        LocalDate.of(2026, 12, 5),
+        "Supermarket",
+        new ArrayList<>()
     );
 
+    EditTaskOutputBoundary successPresenter = new EditTaskOutputBoundary() {
 
-    @Test
-    void succesTest(){
-        taskRepository.saveTask(originalTask);
+      @Override
+      public void prepareSuccessView(EditTaskOutputData response) {
 
-        EditTaskInputData inputData = new EditTaskInputData(
-                "1",
-                1,
-                "Shopping",
-                "Buy groceries",
-                "In Progress",
-                LocalDate.of(2026, 12, 5),
-                "Supermarket",
-                new ArrayList<>()
-        );
+        Task task = taskRepository.getTask(1);
 
-        EditTaskOutputBoundary successPresenter = new EditTaskOutputBoundary(){
+        assertNotNull(task);
+        assertEquals(1, task.getTask_id());
+        assertEquals("1", task.getGroupId());
+        assertEquals("Shopping", task.getTask_name());
+        assertEquals("Buy groceries", task.getTask_description());
+        assertEquals(LocalDate.of(2026, 12, 5), task.getDeadline());
+        assertEquals("In Progress", task.getTask_status());
+        assertEquals("Supermarket", task.getLocation());
+        assertTrue(task.getAssignedMembers().isEmpty());
+      }
 
-                @Override
-                public void prepareSuccessView(EditTaskOutputData response){
-
-                     Task task= taskRepository.getTask(1);
-
-                     assertNotNull(task);
-                    assertEquals(1, task.getTask_id());
-                    assertEquals("1", task.getGroupId());
-                     assertEquals("Shopping", task.getTask_name());
-                     assertEquals("Buy groceries", task.getTask_description());
-                     assertEquals(LocalDate.of(2026, 12, 5), task.getDeadline());
-                     assertEquals("In Progress", task.getTask_status());
-                     assertEquals("Supermarket", task.getLocation());
-                    assertTrue(task.getAssignedMembers().isEmpty());
-                 }
-
-                @Override
-                public void prepareFailView(String response) {
-                    fail("Use case fail is unexpected");
-                }
-        };
-        EditTaskInteractor editTaskInteractor = new EditTaskInteractor(taskRepository, successPresenter);
-        editTaskInteractor.execute(inputData);
-    }
-
-    @Test
-    void failureDescriptionLimitTest(){
-        taskRepository.saveTask(originalTask);
-
-        EditTaskInputData inputData = new EditTaskInputData(
-                "1",
-                1,
-                "Shopping",
-                "a".repeat(201),
-                "In Progress",
-                LocalDate.of(2026, 12, 5),
-                "Supermarket",
-                new ArrayList<>()
-        );
-
-        EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
-            @Override
-            public void prepareSuccessView(EditTaskOutputData response) {
-                fail("Use case success is unexpected");
-            }
-
-            @Override
-            public void prepareFailView(String response) {
-                assertEquals("The description cannot exceed 200 characters.", response);
-                Task task = taskRepository.getTask(1);
-
-                assertNotNull(task);
-                assertEquals("Cleaning", task.getTask_name());
-                assertEquals("Clean bathroom", task.getTask_description());
-                assertEquals("Not Started", task.getTask_status());
-                assertNull(task.getDeadline());
-                assertEquals("Home", task.getLocation());
-                assertTrue(task.getAssignedMembers().isEmpty());
-            }
+      @Override
+      public void prepareFailView(String response) {
+        fail("Use case fail is unexpected");
+      }
     };
-        EditTaskInteractor editTaskInteractor = new EditTaskInteractor(taskRepository, failurePresenter);
-        editTaskInteractor.execute(inputData);
-}
-    @Test
-    void failureEmptyNameTest() {
-        taskRepository.saveTask(originalTask);
+    EditTaskInteractor editTaskInteractor = new EditTaskInteractor(taskRepository, successPresenter);
+    editTaskInteractor.execute(inputData);
+  }
 
-        EditTaskInputData inputData = new EditTaskInputData(
-                "1",
-                1,
-                "",
-                "Buy groceries",
-                "In Progress",
-                LocalDate.of(2026, 12, 5),
-                "Supermarket",
-                new ArrayList<>()
-        );
+  @Test
+  void failureDescriptionLimitTest() {
+    taskRepository.saveTask(originalTask);
 
-        EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
-            @Override
-            public void prepareSuccessView(EditTaskOutputData response) {
-                fail("Use case success is unexpected");
-            }
+    EditTaskInputData inputData = new EditTaskInputData(
+        "1",
+        1,
+        "Shopping",
+        "a".repeat(201),
+        "In Progress",
+        LocalDate.of(2026, 12, 5),
+        "Supermarket",
+        new ArrayList<>()
+    );
 
-            @Override
-            public void prepareFailView(String response) {
-                assertEquals("Task name cannot be empty.", response);
+    EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
+      @Override
+      public void prepareSuccessView(EditTaskOutputData response) {
+        fail("Use case success is unexpected");
+      }
 
-                Task task = taskRepository.getTask(1);
+      @Override
+      public void prepareFailView(String response) {
+        assertEquals("The description cannot exceed 200 characters.", response);
+        Task task = taskRepository.getTask(1);
 
-                assertNotNull(task);
-                assertEquals("Cleaning", task.getTask_name());
-                assertEquals("Clean bathroom", task.getTask_description());
-                assertEquals("Not Started", task.getTask_status());
-                assertNull(task.getDeadline());
-                assertEquals("Home", task.getLocation());
-                assertTrue(task.getAssignedMembers().isEmpty());
-            }
-        };
+        assertNotNull(task);
+        assertEquals("Cleaning", task.getTask_name());
+        assertEquals("Clean bathroom", task.getTask_description());
+        assertEquals("Not Started", task.getTask_status());
+        assertNull(task.getDeadline());
+        assertEquals("Home", task.getLocation());
+        assertTrue(task.getAssignedMembers().isEmpty());
+      }
+    };
+    EditTaskInteractor editTaskInteractor = new EditTaskInteractor(taskRepository, failurePresenter);
+    editTaskInteractor.execute(inputData);
+  }
 
-        EditTaskInteractor editTaskInteractor =
-                new EditTaskInteractor(taskRepository, failurePresenter);
+  @Test
+  void failureEmptyNameTest() {
+    taskRepository.saveTask(originalTask);
 
-        editTaskInteractor.execute(inputData);
-    }
+    EditTaskInputData inputData = new EditTaskInputData(
+        "1",
+        1,
+        "",
+        "Buy groceries",
+        "In Progress",
+        LocalDate.of(2026, 12, 5),
+        "Supermarket",
+        new ArrayList<>()
+    );
 
-    @Test
-    void failureEmptyDescriptionTest() {
-        taskRepository.saveTask(originalTask);
+    EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
+      @Override
+      public void prepareSuccessView(EditTaskOutputData response) {
+        fail("Use case success is unexpected");
+      }
 
-        EditTaskInputData inputData = new EditTaskInputData(
-                "1",
-                1,
-                "Shopping",
-                "",
-                "In Progress",
-                LocalDate.of(2026, 12, 5),
-                "Supermarket",
-                new ArrayList<>()
-        );
+      @Override
+      public void prepareFailView(String response) {
+        assertEquals("Task name cannot be empty.", response);
 
-        EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
-            @Override
-            public void prepareSuccessView(EditTaskOutputData response) {
-                fail("Use case success is unexpected");
-            }
+        Task task = taskRepository.getTask(1);
 
-            @Override
-            public void prepareFailView(String response) {
-                assertEquals("Task description cannot be empty.", response);
+        assertNotNull(task);
+        assertEquals("Cleaning", task.getTask_name());
+        assertEquals("Clean bathroom", task.getTask_description());
+        assertEquals("Not Started", task.getTask_status());
+        assertNull(task.getDeadline());
+        assertEquals("Home", task.getLocation());
+        assertTrue(task.getAssignedMembers().isEmpty());
+      }
+    };
 
-                Task task = taskRepository.getTask(1);
+    EditTaskInteractor editTaskInteractor =
+        new EditTaskInteractor(taskRepository, failurePresenter);
 
-                assertNotNull(task);
-                assertEquals("Cleaning", task.getTask_name());
-                assertEquals("Clean bathroom", task.getTask_description());
-                assertEquals("Not Started", task.getTask_status());
-                assertNull(task.getDeadline());
-                assertEquals("Home", task.getLocation());
-                assertTrue(task.getAssignedMembers().isEmpty());
-            }
-        };
+    editTaskInteractor.execute(inputData);
+  }
 
-        EditTaskInteractor editTaskInteractor =
-                new EditTaskInteractor(taskRepository, failurePresenter);
+  @Test
+  void failureEmptyDescriptionTest() {
+    taskRepository.saveTask(originalTask);
 
-        editTaskInteractor.execute(inputData);
-    }
+    EditTaskInputData inputData = new EditTaskInputData(
+        "1",
+        1,
+        "Shopping",
+        "",
+        "In Progress",
+        LocalDate.of(2026, 12, 5),
+        "Supermarket",
+        new ArrayList<>()
+    );
+
+    EditTaskOutputBoundary failurePresenter = new EditTaskOutputBoundary() {
+      @Override
+      public void prepareSuccessView(EditTaskOutputData response) {
+        fail("Use case success is unexpected");
+      }
+
+      @Override
+      public void prepareFailView(String response) {
+        assertEquals("Task description cannot be empty.", response);
+
+        Task task = taskRepository.getTask(1);
+
+        assertNotNull(task);
+        assertEquals("Cleaning", task.getTask_name());
+        assertEquals("Clean bathroom", task.getTask_description());
+        assertEquals("Not Started", task.getTask_status());
+        assertNull(task.getDeadline());
+        assertEquals("Home", task.getLocation());
+        assertTrue(task.getAssignedMembers().isEmpty());
+      }
+    };
+
+    EditTaskInteractor editTaskInteractor =
+        new EditTaskInteractor(taskRepository, failurePresenter);
+
+    editTaskInteractor.execute(inputData);
+  }
 }

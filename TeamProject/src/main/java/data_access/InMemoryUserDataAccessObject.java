@@ -17,49 +17,49 @@ import java.util.Map;
  * NOT persist data between runs of the program.
  */
 public class InMemoryUserDataAccessObject implements
-        SignupUserDataAccessInterface,
-        LoginUserDataAccessInterface,
-        ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface,
-        EditColorUserDataAccessInterface,
-        EditPasswordUserDataAccessInterface,
-        EditNameUserDataAccessInterface {
+    SignupUserDataAccessInterface,
+    LoginUserDataAccessInterface,
+    ChangePasswordUserDataAccessInterface,
+    LogoutUserDataAccessInterface,
+    EditColorUserDataAccessInterface,
+    EditPasswordUserDataAccessInterface,
+    EditNameUserDataAccessInterface {
 
-    private final Map<String, User> users = new HashMap<>();
+  private final Map<String, User> users = new HashMap<>();
 
-    private String currentUserId;
+  private String currentUserId;
 
 
-    @Override
-    public void save(User user) {
-        users.put(user.getUserId(), user);
+  @Override
+  public void save(User user) {
+    users.put(user.getUserId(), user);
+  }
+
+  @Override
+  public User get(String userId) {
+    return users.get(userId);
+  }
+
+  @Override
+  public User getByUsername(String username) {
+    for (User user : users.values()) {
+      if (user.getName().equals(username)) {
+        return user;
+      }
     }
+    return null;
+  }
 
-    @Override
-    public User get(String userId) {
-        return users.get(userId);
-    }
+  @Override
+  public void setCurrentUserId(String userId) {
+    this.currentUserId = userId;
 
-    @Override
-    public User getByUsername(String username) {
-        for (User user: users.values()) {
-            if (user.getName().equals(username)) {
-                return user;
-            }
-        }
-        return null;
-    }
+  }
 
-    @Override
-    public void setCurrentUserId(String userId) {
-        this.currentUserId = userId;
-
-    }
-
-    @Override
-    public String getCurrentUserId() {
-        return currentUserId;
-    }
+  @Override
+  public String getCurrentUserId() {
+    return currentUserId;
+  }
 
     /*
     @Override
@@ -80,34 +80,34 @@ public class InMemoryUserDataAccessObject implements
 
      */
 
-    @Override
-    public void updateColor(User user) {
-        users.put(user.getColor(), user);
-    }
+  @Override
+  public void updateColor(User user) {
+    users.put(user.getColor(), user);
+  }
 
-    @Override
-    public void updatePassword(User user) {
-        users.put(user.getUserId(), user);
-    }
+  @Override
+  public void updatePassword(User user) {
+    users.put(user.getUserId(), user);
+  }
 
 
-    @Override
-    public void update(User user) {
-        users.put(user.getUserId(), user);
-    }
+  @Override
+  public void update(User user) {
+    users.put(user.getUserId(), user);
+  }
 
-    @Override
-    public void changePassword(User user) {
-        users.put(user.getUserId(), user);
-    }
+  @Override
+  public void changePassword(User user) {
+    users.put(user.getUserId(), user);
+  }
 
-    @Override
-    public boolean existsByName(String identifier) {
-        return getByUsername(identifier) != null;
-    }
+  @Override
+  public boolean existsByName(String identifier) {
+    return getByUsername(identifier) != null;
+  }
 
-    @Override
-    public boolean usernameTaken(String username){
-        return existsByName(username);
-    }
+  @Override
+  public boolean usernameTaken(String username) {
+    return existsByName(username);
+  }
 }

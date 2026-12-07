@@ -1,5 +1,5 @@
 package entity;
 
 public interface Deletable {
-    void delete();
+  void delete();
 }
