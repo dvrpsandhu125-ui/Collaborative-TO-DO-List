@@ -7,6 +7,7 @@ import java.util.Map;
 public class DashboardState {
 
     private String username = "";
+    private String color = "";
     private Map<String, String> groups = new LinkedHashMap<>();
 
 
@@ -18,6 +19,10 @@ public class DashboardState {
     public String getUsername() {
         return username;
     }
+
+    public void setColor(String color) { this.color = color; }
+
+    public String getColor() { return color; }
 
     public void setGroups (Map<String, String> groups) {
         this.groups = groups;

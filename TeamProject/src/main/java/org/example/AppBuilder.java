@@ -91,7 +91,13 @@ import view.trash.TrashView;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
-
+/**
+ * Constructs and connects the application's views, controllers,
+ * use cases, presenters, and data access objects.
+ *
+ * Also configures the availability poll feature, including
+ * creating polls, voting, and closing polls.
+ */
 public class AppBuilder {
     private final ViewManagerModel viewManagerModel= new ViewManagerModel();
     private final LoginViewModel loginViewModel= new LoginViewModel();
@@ -173,7 +179,7 @@ public class AppBuilder {
             new EditPasswordInteractor(userDataAccessObject, editPasswordPresenter, userFactory);
     private final EditPasswordController editPasswordController = new EditPasswordController(editPasswordInteractor);
 
-    private final EditColorPresenter editColorPresenter = new EditColorPresenter(editProfileViewModel);
+    private final EditColorPresenter editColorPresenter = new EditColorPresenter(editProfileViewModel, dashboardViewModel);
     private final EditColorInteractor editColorInteractor =
             new EditColorInteractor(userDataAccessObject, editColorPresenter, userFactory);
     private final EditColorController editColorController = new EditColorController(editColorInteractor);

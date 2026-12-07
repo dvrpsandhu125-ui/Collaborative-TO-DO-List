@@ -3,6 +3,16 @@ package entity;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a poll to determine availability associated with a task.
+ *
+ * A poll is created by a user and contains multiple date and time options that other users can vote on.
+ * Each user can submit one vote, and submitting another vote replaces their previous vote.
+ *
+ * The poll creator can confirm one of the available options to close the poll.
+ * The confirmed date and time is then assigned to the task.
+ */
+
 public class AvailabilityPoll {
     private final int pollId;
     private final Task task;
@@ -12,6 +22,17 @@ public class AvailabilityPoll {
     private final List<AvailabilityVote> votes;
     private PollOption confirmedOption;
     private final String title;
+
+    /**
+     * Creates a new availability poll.
+     *
+     * @param pollId the unique identifier of the poll
+     * @param title the title of the poll
+     * @param task the task associated with the poll
+     * @param creator the user who created the poll
+     * @throws IllegalArgumentException if the task or creator is null
+     */
+
 
     public AvailabilityPoll(int pollId, String title, Task task, User creator) {
         if (task == null || creator == null) {
@@ -28,22 +49,27 @@ public class AvailabilityPoll {
         this.confirmedOption = null;
     }
 
+    /** @return the unique identifier of this poll */
     public int getPollId() {
         return pollId;
     }
 
+    /** @return the title of this poll */
     public String getTitle(){
         return title;
     }
 
+    /** @return the task associated with this poll */
     public Task getTask() {
         return task;
     }
 
+    /** @return the user who created this poll */
     public User getCreator() {
         return creator;
     }
 
+    /** @return the list of available poll options */
     public List<PollOption> getOptions() {
         return new ArrayList<>(options);
     }
@@ -56,6 +82,11 @@ public class AvailabilityPoll {
         return confirmedOption;
     }
 
+    /**
+     * Adds a new date and time option to the poll.
+     *
+     * @param option the option to add
+     */
     public void addOption(PollOption option) {
         if (closed) {
             throw new IllegalStateException("Poll is closed.");
@@ -110,6 +141,15 @@ public class AvailabilityPoll {
         task.setScheduledDateTime(selectedOption.getDateTime());
         closed= true;
     }
+
+    /**
+     * Submits a vote for an option.
+     *
+     * If the user has already voted, their previous vote is replaced.
+     *
+     * @param user the user submitting the vote
+     * @param option the selected option
+     */
 
     public void submitVote(User user, PollOption option) {
         if (closed) {

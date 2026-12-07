@@ -6,7 +6,12 @@ import entity.PollOption;
 import entity.User;
 import javax.swing.*;
 import java.awt.*;
-
+/**
+ * Displays the details of an availability poll.
+ *
+ * Shows the available options and vote counts and allows users
+ * to submit a vote when the poll is open.
+ */
 public class PollView extends JPanel {
     private final AvailabilityPoll poll;
     private final User user;
@@ -60,7 +65,9 @@ public class PollView extends JPanel {
 
         voteButton.addActionListener(e -> submitVote());
     }
-
+    /**
+     * Submits the user's selected option as a vote.
+     */
     private void submitVote() {
         ButtonModel selected = buttonGroup.getSelection();
 
@@ -82,7 +89,9 @@ public class PollView extends JPanel {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
-
+    /**
+     * Refreshes the displayed poll information and vote counts.
+     */
     private void refreshVoteCounts() {
         PollOption[] options = poll.getOptions().toArray(new PollOption[0]);
 

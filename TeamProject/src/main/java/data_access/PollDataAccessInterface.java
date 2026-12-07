@@ -2,10 +2,25 @@ package data_access;
 
 import entity.AvailabilityPoll;
 import java.util.List;
-
+/**
+ * Defines the operations required to save, retrieve, and manage availability polls.
+ */
 public interface PollDataAccessInterface {
+    /** @return a newly generated unique poll identifier */
     int generatePollId();
+    /**
+     * Saves an availability poll.
+     *
+     * @param poll the poll to save
+     */
     void save(AvailabilityPoll poll);
+    /**
+     * Retrieves a poll using its identifier.
+     *
+     * @param pollId the identifier of the poll
+     * @return the requested poll, or null if it cannot be found
+     */
     AvailabilityPoll get(int pollId);
+    /** @return all availability polls stored by the data access object */
     List<AvailabilityPoll> getAll();
 }

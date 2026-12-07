@@ -6,7 +6,13 @@ import entity.PollOption;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-
+/**
+ * Implements the create poll use case.
+ *
+ * Validates the supplied poll information, creates an availability poll,
+ * saves it through the data access interface, and informs the presenter
+ * of the result.
+ */
 public class CreatePollInteractor implements CreatePollInputBoundary {
     private final PollDataAccessInterface pollDataAccess;
     private final CreatePollOutputBoundary presenter;
@@ -15,7 +21,14 @@ public class CreatePollInteractor implements CreatePollInputBoundary {
         this.pollDataAccess = pollDataAccess;
         this.presenter = presenter;
     }
-
+    /**
+     * Creates and saves a new availability poll.
+     *
+     * Validates the proposed options and ensures that the poll contains
+     * acceptable future date and time options before saving it.
+     *
+     * @param inputData the information required to create the poll
+     */
     @Override
     public void createPoll(CreatePollInputData inputData) {
         try{
