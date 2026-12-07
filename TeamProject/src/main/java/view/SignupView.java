@@ -24,7 +24,7 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
     private SignupController signupController = null;
 
     private final JButton signUp;
-    private final JButton cancel;
+    // private final JButton cancel;
     private final JButton toLogin;
 
     public SignupView(SignupViewModel signupViewModel) {
@@ -32,22 +32,38 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
         signupViewModel.addListener(this);
 
         final JLabel title = new JLabel(SignupViewModel.TITLE_LABEL);
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
+        /*
         final LabelTextPanel usernameInfo = new LabelTextPanel(
                 new JLabel(SignupViewModel.USERNAME_LABEL), usernameInputField);
         final LabelTextPanel passwordInfo = new LabelTextPanel(
                 new JLabel(SignupViewModel.PASSWORD_LABEL), passwordInputField);
         final LabelTextPanel repeatPasswordInfo = new LabelTextPanel(
                 new JLabel(SignupViewModel.REPEAT_PASSWORD_LABEL), repeatPasswordInputField);
+         */
 
-        final JPanel buttons = new JPanel();
+        final JPanel form = new JPanel(new GridBagLayout());
+        addFormRow(form, 0, SignupViewModel.USERNAME_LABEL, usernameInputField);
+        addFormRow(form, 1, SignupViewModel.PASSWORD_LABEL, passwordInputField);
+        addFormRow(form, 2, SignupViewModel.REPEAT_PASSWORD_LABEL, repeatPasswordInputField);
+
         toLogin = new JButton(SignupViewModel.TO_LOGIN_BUTTON_LABEL);
-        buttons.add(toLogin);
         signUp = new JButton(SignupViewModel.SIGNUP_BUTTON_LABEL);
+        matchButtonSizes(toLogin, signUp);
+
+        final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.CENTER, 16, 0));
+        buttons.add(toLogin);
         buttons.add(signUp);
-        cancel = new JButton(SignupViewModel.CANCEL_BUTTON_LABEL);
-        buttons.add(cancel);
+        buttons.setAlignmentX(Component.CENTER_ALIGNMENT);
+        buttons.setMaximumSize(buttons.getPreferredSize());
+        //toLogin = new JButton(SignupViewModel.TO_LOGIN_BUTTON_LABEL);
+        //buttons.add(toLogin);
+       // signUp = new JButton(SignupViewModel.SIGNUP_BUTTON_LABEL);
+        //buttons.add(signUp);
+        //cancel = new JButton(SignupViewModel.CANCEL_BUTTON_LABEL);
+        //buttons.add(cancel);
 
         signUp.addActionListener(
                 // This creates an anonymous subclass of ActionListener and instantiates it.
@@ -74,7 +90,7 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
                 }
         );
 
-        cancel.addActionListener(this);
+        //cancel.addActionListener(this);
 
         addUsernameListener();
         addPasswordListener();
@@ -82,11 +98,51 @@ public class SignupView extends JPanel implements ActionListener, SignupViewMode
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
 
+        /*
         this.add(title);
         this.add(usernameInfo);
         this.add(passwordInfo);
         this.add(repeatPasswordInfo);
         this.add(buttons);
+         */
+        this.setBorder(BorderFactory.createEmptyBorder(40,40,40,40));
+        this.add(Box.createVerticalGlue());
+        this.add(title);
+        this.add(Box.createVerticalStrut(30));
+        this.add(form);
+        this.add(Box.createVerticalStrut(20));
+        this.add(buttons);
+        this.add(Box.createVerticalGlue());
+
+        UIStyle.applyTo(this);
+        form.setMaximumSize(form.getPreferredSize());
+    }
+
+    private static void addFormRow(JPanel form, int row, String labelText, JComponent field) {
+        final GridBagConstraints c = new GridBagConstraints();
+        c.gridy = row;
+        c.insets = new Insets(8, 8, 8, 8);
+
+        c.gridx = 0;
+        c.anchor = GridBagConstraints.EAST;
+        form.add(new JLabel(labelText), c);
+
+        c.gridx = 1;
+        c.anchor = GridBagConstraints.WEST;
+        form.add(field, c);
+    }
+
+    private static void matchButtonSizes(JButton... buttons) {
+        int width = 0;
+        int height = 0;
+        for (JButton b : buttons) {
+            width = Math.max(width, b.getPreferredSize().width);
+            height = Math.max(height, b.getPreferredSize().height);
+        }
+        final Dimension size = new Dimension(width + 20, height);
+        for (JButton b: buttons) {
+            b.setPreferredSize(size);
+        }
     }
 
     private void addUsernameListener() {
