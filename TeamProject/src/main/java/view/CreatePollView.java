@@ -12,6 +12,9 @@ import java.awt.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+
 /**
  * Provides the interface for creating an availability poll.
  *
@@ -33,6 +36,8 @@ public class CreatePollView extends JPanel{
 
     private final Runnable onPollCreated;
     private final MementoHistory<PollMemento> history = new MementoHistory<>();
+    private boolean updatingFields = false;
+    private String currentTitle = "";
 
     public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel){
         this.controller= controller;
@@ -51,7 +56,6 @@ public class CreatePollView extends JPanel{
 
         JButton undoButton = new JButton("Undo");
 
-        form.add(undoButton);
 
         undoButton.addActionListener(e -> {
             if (history.canUndo()) {
@@ -71,6 +75,7 @@ public class CreatePollView extends JPanel{
 
         form.add(addOptionButton);
         form.add(removeOptionButton);
+        form.add(undoButton);
         form.add(createPollButton);
 
         add(form, BorderLayout.NORTH);
@@ -80,6 +85,33 @@ public class CreatePollView extends JPanel{
         addOptionButton.addActionListener(e -> addOption());
         removeOptionButton.addActionListener(e -> removeOption());
         createPollButton.addActionListener(e -> createPoll());
+
+        titleField.getDocument().addDocumentListener(new DocumentListener() {
+
+            private void updateTitle() {
+                if (updatingFields) {
+                    return;
+                }
+
+                history.save(createMemento());
+                currentTitle = titleField.getText();
+            }
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+        });
     }
     /**
      * Adds a new date and time option to the poll creation form.
@@ -108,12 +140,12 @@ public class CreatePollView extends JPanel{
 
             controller.createPoll(titleField.getText(), task, creator, options);
             history.clear();
-            onPollCreated.run();
 
             JOptionPane.showMessageDialog(this, "Poll successfully created!");
 
 
             if (viewModel.isSuccess()) {
+                history.clear();
                 onPollCreated.run();
                 JOptionPane.showMessageDialog(this, "Poll successfully created!");
             } else {
@@ -125,17 +157,26 @@ public class CreatePollView extends JPanel{
     }
 
     private PollMemento createMemento() {
-        return new PollMemento(options);
+        return new PollMemento(currentTitle, options);
     }
 
     private void restoreMemento(PollMemento memento) {
-        options.clear();
-        options.addAll(memento.getOptions());
+        updatingFields = true;
 
-        optionsModel.clear();
+        try {
+            currentTitle = memento.getTitle();
+            titleField.setText(currentTitle);
 
-        for (LocalDateTime option : options) {
-            optionsModel.addElement(option.toString());
+            options.clear();
+            options.addAll(memento.getOptions());
+
+            optionsModel.clear();
+
+            for (LocalDateTime option : options) {
+                optionsModel.addElement(option.toString());
+            }
+        } finally {
+            updatingFields = false;
         }
     }
     /**
@@ -148,7 +189,7 @@ public class CreatePollView extends JPanel{
             JOptionPane.showMessageDialog(this, "Please select an option to remove.");
             return;
         }
-
+        history.save(createMemento());
         options.remove(selectedIndex);
         optionsModel.remove(selectedIndex);
     }
