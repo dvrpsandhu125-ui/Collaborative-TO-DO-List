@@ -48,6 +48,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   };
   private java.util.function.Consumer<String> onOpenTrash = groupId -> {
   };
+  private java.util.function.Consumer<Task> onOpenAttachments = task -> {
+  };
 
   public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
                        EditTaskViewModel editTaskViewModel) {
@@ -59,7 +61,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     this.taskTableViewModel.addListener(this);
 
-    JPanel header = new JPanel(new GridLayout(1, 8, 6, 0));
+    JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
     header.setBackground(HEADER_COLOR);
 
     header.add(new JLabel("Task Name"));
@@ -70,6 +72,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     header.add(new JLabel("Members"));
     header.add(new JLabel("Edit"));
     header.add(new JLabel("Polls"));
+    header.add(new JLabel("Files"));
 
     header.setPreferredSize(new Dimension(0, 35));
 
@@ -162,7 +165,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
   private JPanel createTaskRow(Task task) {
 
-    JPanel row = new JPanel(new GridLayout(1, 8, 6, 0));
+    JPanel row = new JPanel(new GridLayout(1, 9, 6, 0));
     row.setPreferredSize(new Dimension(0, 40));
     row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
@@ -190,6 +193,10 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     JButton pollButton = new JButton("Polls");
     pollButton.addActionListener(evt -> onOpenPolls.accept(task));
     row.add(pollButton);
+
+    JButton filesButton = new JButton("Files");
+    filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
+    row.add(filesButton);
 
     return row;
   }
@@ -255,5 +262,9 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
   public void setOnOpenTrash(java.util.function.Consumer<String> callback) {
     this.onOpenTrash = callback;
+  }
+
+  public void setOnOpenAttachments(java.util.function.Consumer<Task> callback) {
+    this.onOpenAttachments = callback;
   }
 }
