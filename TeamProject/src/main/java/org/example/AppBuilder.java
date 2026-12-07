@@ -86,6 +86,18 @@ import view.CreateTaskView;
 import view.EditTaskView;
 import view.PollDashboardView;
 import view.trash.TrashView;
+import view.AttachmentsPanel;
+import data_access.CloudinaryFileStorage;
+import data_access.HttpFileDownloader;
+import data_access.InMemoryAttachmentDataAccessObject;
+import entity.Attachment;
+import interface_adapters.manage_attachments.AddAttachmentPresenter;
+import interface_adapters.manage_attachments.AttachmentController;
+import interface_adapters.manage_attachments.AttachmentState;
+import interface_adapters.manage_attachments.AttachmentViewModel;
+import interface_adapters.manage_attachments.ExportGroupFilesPresenter;
+import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
+import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 
 import javax.swing.JFrame;
@@ -140,6 +152,9 @@ public class AppBuilder {
             new FileUserDataAccessObject("users.csv", userFactory);
     private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
     private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
+    private final InMemoryAttachmentDataAccessObject attachmentDataAccessObject = new InMemoryAttachmentDataAccessObject();
+    private final AttachmentViewModel attachmentViewModel = new AttachmentViewModel();
+    private final AttachmentsPanel attachmentsPanel = new AttachmentsPanel(attachmentViewModel);
     private final InMemoryPollDataAccessObject pollDataAccessObject =
             new InMemoryPollDataAccessObject();
 
@@ -306,6 +321,47 @@ public class AppBuilder {
             view.UIStyle.applyTo(pollDashboardView);
             pollFrame.add(pollDashboardView);
             pollFrame.setVisible(true);
+        });
+
+        taskTableView.setOnOpenAttachments(task -> {
+            // Without the CLOUDINARY_URL setting, show a message instead of crashing
+            CloudinaryFileStorage storage;
+            try {
+                storage = new CloudinaryFileStorage();
+            } catch (IllegalStateException e) {
+                javax.swing.JOptionPane.showMessageDialog(frame,
+                        "Attachments need the CLOUDINARY_URL setting.");
+                return;
+            }
+
+            AddAttachmentInteractor addAttachmentInteractor = new AddAttachmentInteractor(
+                    taskDataAccessObject, groupDataAccessObject, attachmentDataAccessObject,
+                    storage, new AddAttachmentPresenter(attachmentViewModel));
+            ExportGroupFilesInteractor exportGroupFilesInteractor = new ExportGroupFilesInteractor(
+                    groupDataAccessObject, attachmentDataAccessObject, new HttpFileDownloader(),
+                    new ExportGroupFilesPresenter(attachmentViewModel));
+            attachmentsPanel.setController(
+                    new AttachmentController(addAttachmentInteractor, exportGroupFilesInteractor));
+
+            AttachmentState state = attachmentViewModel.getState();
+            state.setUsername(dashboardViewModel.getState().getUsername());
+            state.setGroupId(task.getGroupId());
+            state.setTaskId(task.getTask_id());
+            state.getRows().clear();
+            for (Attachment attachment : attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
+                state.getRows().add(new AttachmentState.Row(attachment.getFileName(), attachment.getUrl()));
+            }
+            state.setMessage(" ", false);
+            attachmentViewModel.fireStateChanged();
+
+            JFrame attachmentsFrame = new JFrame("Files - " + task.getTask_name());
+            attachmentsFrame.setContentPane(new view.Gradient(new java.awt.BorderLayout()));
+            attachmentsFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+            view.UIStyle.applyTo(attachmentsPanel);
+            attachmentsFrame.add(attachmentsPanel);
+            attachmentsFrame.setSize(450, 350);
+            attachmentsFrame.setLocationRelativeTo(frame);
+            attachmentsFrame.setVisible(true);
         });
 
         taskTableView.setOnOpenTrash(groupId -> {TrashView trashView = new TrashView(
