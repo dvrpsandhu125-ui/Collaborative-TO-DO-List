@@ -25,3 +25,8 @@ replay_pid*
 
 # other files #
 users.csv
+groups.csv
+poll_votes.csv
+polls.csv
+polls_options.csv
+tasks.csv

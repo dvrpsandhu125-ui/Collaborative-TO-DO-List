@@ -146,10 +146,19 @@ public class AppBuilder {
 
     private final FileUserDataAccessObject userDataAccessObject =
             new FileUserDataAccessObject("users.csv", userFactory);
-    private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
-    private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
-    private final InMemoryPollDataAccessObject pollDataAccessObject =
-            new InMemoryPollDataAccessObject();
+    private final FileGroupDataAccessObject groupDataAccessObject =
+            new FileGroupDataAccessObject("groups.csv", userDataAccessObject);
+    private final FileTaskDataAccessObject taskDataAccessObject =
+            new FileTaskDataAccessObject("tasks.csv", userDataAccessObject);
+    private final FilePollsDataAccessObject pollDataAccessObject =
+            new FilePollsDataAccessObject(
+                    "polls.csv",
+                    "polls_options.csv",
+                    "poll_votes.csv",
+                    userDataAccessObject,
+                    taskDataAccessObject
+            );
+
 
     private final FileAttachmentDataAccessObject attachmentDataAccessObject =
             new FileAttachmentDataAccessObject("attachments.csv");
@@ -334,7 +343,7 @@ public class AppBuilder {
 
         taskTableView.setOnOpenPolls(task -> {
             String username = loggedInViewModel.getState().getUsername();
-            User currentUser = userDataAccessObject.get(username);
+            User currentUser = userDataAccessObject.getByUsername(username);
 
             if (currentUser == null) {
                 javax.swing.JOptionPane.showMessageDialog(
