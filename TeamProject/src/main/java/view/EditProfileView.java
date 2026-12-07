@@ -302,21 +302,4 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
         this.editColorController = controller;
     }
 
-    @Override
-    public void undoStateChanged() {
-        final EditProfileState state = editProfileViewModel.getState();
-
-        updatingFields = true;
-
-        editUsernameInputField.setText(state.getDraftName());
-
-        try {
-            editColorChooser.setColor(Color.decode(state.getDraftColor()));
-        } catch (IllegalArgumentException e) {
-            editColorChooser.setColor(Color.BLUE);
-        }
-
-        updatingFields = false;
-    }
-
 }
