@@ -8,20 +8,20 @@ import entity.User;
 
 public interface EditColorUserDataAccessInterface {
 
-    /**
-     * Returns the user with the given username, or null if none exists.
-     *
-     * @param userId the user ID to look up
-     * @return the matching user, or null
-     */
+  /**
+   * Returns the user with the given username, or null if none exists.
+   *
+   * @param userId the user ID to look up
+   * @return the matching user, or null
+   */
 
-    User get(String userId);
+  User get(String userId);
 
-    /**
-     * Updates the system to record this user's color.
-     *
-     * @param user the user whose color are to be updated/edited.
-     */
+  /**
+   * Updates the system to record this user's color.
+   *
+   * @param user the user whose color are to be updated/edited.
+   */
 
-    void updateColor(User user);
+  void updateColor(User user);
 }

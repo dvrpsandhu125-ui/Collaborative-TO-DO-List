@@ -6,12 +6,14 @@ package use_case.manage_dashboard.edit_name;
 
 public class EditNameOutputData {
 
-    private final String username;
+  private final String username;
 
-    public EditNameOutputData(String username) {
-        this.username = username;
-    }
+  public EditNameOutputData(String username) {
+    this.username = username;
+  }
 
-    public String getUsername() { return username; }
+  public String getUsername() {
+    return username;
+  }
 
 }

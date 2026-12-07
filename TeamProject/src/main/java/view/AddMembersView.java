@@ -9,62 +9,71 @@ import javax.swing.*;
 import java.awt.*;
 
 public class AddMembersView extends JPanel implements GroupViewModelListener {
-    private final String viewName = "invite members";
-    private final GroupViewModel viewModel;
-    private GroupController controller;
-    private Runnable onBack = () -> { };
+  private final String viewName = "invite members";
+  private final GroupViewModel viewModel;
+  private GroupController controller;
+  private Runnable onBack = () -> {
+  };
 
-    private final JTextField usernameField = new JTextField(15);
-    private final DefaultListModel<String> membersModel = new DefaultListModel<>();
-    private final JLabel errorLabel = new JLabel(" ");
-    private final JButton backButton = new JButton("\u2190 Back");
-    private final JButton addButton = new JButton("Add");
+  private final JTextField usernameField = new JTextField(15);
+  private final DefaultListModel<String> membersModel = new DefaultListModel<>();
+  private final JLabel errorLabel = new JLabel(" ");
+  private final JButton backButton = new JButton("\u2190 Back");
+  private final JButton addButton = new JButton("Add");
 
-    public AddMembersView(GroupViewModel viewModel) {
-        this.viewModel = viewModel;
-        viewModel.addListener(this);
+  public AddMembersView(GroupViewModel viewModel) {
+    this.viewModel = viewModel;
+    viewModel.addListener(this);
 
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        errorLabel.setForeground(Color.RED);
+    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    errorLabel.setForeground(Color.RED);
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        top.add(backButton);
+    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    top.add(backButton);
 
-        JPanel searchRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        searchRow.add(new JLabel("Search username:"));
-        searchRow.add(usernameField);
-        searchRow.add(addButton);
+    JPanel searchRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    searchRow.add(new JLabel("Search username:"));
+    searchRow.add(usernameField);
+    searchRow.add(addButton);
 
-        add(top);
-        add(searchRow);
-        add(errorLabel);
-        add(new JLabel("Members:"));
-        add(new JScrollPane(new JList<>(membersModel)));
+    add(top);
+    add(searchRow);
+    add(errorLabel);
+    add(new JLabel("Members:"));
+    add(new JScrollPane(new JList<>(membersModel)));
 
-        addButton.addActionListener(e -> {
-            GroupState s = viewModel.getState();
-            controller.addMember(s.getUsername(), s.getGroupId(), usernameField.getText());
-            usernameField.setText("");
-        });
-        backButton.addActionListener(e -> onBack.run());
+    addButton.addActionListener(e -> {
+      GroupState s = viewModel.getState();
+      controller.addMember(s.getUsername(), s.getGroupId(), usernameField.getText());
+      usernameField.setText("");
+    });
+    backButton.addActionListener(e -> onBack.run());
+  }
+
+  @Override
+  public void stateChanged() {
+    GroupState s = viewModel.getState();
+    membersModel.clear();
+    for (String member : s.getMembers()) {
+      membersModel.addElement(member);
     }
+    errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
+  }
 
-    @Override
-    public void stateChanged() {
-        GroupState s = viewModel.getState();
-        membersModel.clear();
-        for (String member : s.getMembers()) {
-            membersModel.addElement(member);
-        }
-        errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
-    }
+  @Override
+  public void undoStateChanged() {
+    // No action needed if AddMembersView does not use undo functionality.
+  }
 
-    @Override
-    public void undoStateChanged() {
-        // No action needed if AddMembersView does not use undo functionality.
-    }
+  public String getViewName() {
+    return viewName;
+  }
 
-    public String getViewName() { return viewName; }
-    public void setController(GroupController controller) { this.controller = controller; }
-    public void setOnBack(Runnable onBack) { this.onBack = onBack; }
+  public void setController(GroupController controller) {
+    this.controller = controller;
+  }
+
+  public void setOnBack(Runnable onBack) {
+    this.onBack = onBack;
+  }
 }

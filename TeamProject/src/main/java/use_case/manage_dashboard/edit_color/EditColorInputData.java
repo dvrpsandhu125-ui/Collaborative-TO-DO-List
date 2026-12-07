@@ -6,19 +6,21 @@ package use_case.manage_dashboard.edit_color;
 
 public class EditColorInputData {
 
-    private final String userId;
-    private final String color;
+  private final String userId;
+  private final String color;
 
 
-    public EditColorInputData(String userId, String color) {
-        this.userId = userId;
-        this.color = color;
-    }
+  public EditColorInputData(String userId, String color) {
+    this.userId = userId;
+    this.color = color;
+  }
 
-    String getUserId() { return userId; }
+  String getUserId() {
+    return userId;
+  }
 
-    String getColor() {
-        return color;
-    }
+  String getColor() {
+    return color;
+  }
 
 }

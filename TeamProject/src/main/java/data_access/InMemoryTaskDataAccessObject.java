@@ -14,41 +14,41 @@ import java.util.List;
  * NOT persist data between runs of the program.
  */
 public class InMemoryTaskDataAccessObject implements
-        CreateTaskDataAccessInterface,
-        EditTaskDataAccessInterface,
-        use_case.trash.TrashDataAccessInterface {
+    CreateTaskDataAccessInterface,
+    EditTaskDataAccessInterface,
+    use_case.trash.TrashDataAccessInterface {
 
-    private final Map<Integer, Task> tasks = new HashMap<>();
-    private int nextId = 1;
+  private final Map<Integer, Task> tasks = new HashMap<>();
+  private int nextId = 1;
 
-    @Override
-    public void saveTask(Task task){
-        tasks.put(task.getTask_id(), task);
+  @Override
+  public void saveTask(Task task) {
+    tasks.put(task.getTask_id(), task);
+  }
+
+  @Override
+  public Task getTask(int task_id) {
+
+    return tasks.get(task_id);
+  }
+
+  @Override
+  public int generateTaskId() {
+    return nextId++;
+  }
+
+  @Override
+  public List<Task> getTasksByGroup(String groupId) {
+    List<Task> result = new ArrayList<>();
+
+    for (Task task : tasks.values()) {
+      if (task.getGroupId().equals(groupId)) {
+        result.add(task);
+      }
     }
 
-    @Override
-    public Task getTask(int task_id){
-
-        return tasks.get(task_id);
-    }
-
-    @Override
-    public int generateTaskId(){
-        return nextId++;
-    }
-
-    @Override
-    public List<Task> getTasksByGroup(String groupId) {
-        List<Task> result = new ArrayList<>();
-
-        for (Task task : tasks.values()) {
-            if (task.getGroupId().equals(groupId)) {
-                result.add(task);
-            }
-        }
-
-        return result;
-    }
+    return result;
+  }
 
 
 }

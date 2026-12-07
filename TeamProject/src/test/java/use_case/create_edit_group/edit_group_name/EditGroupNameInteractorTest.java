@@ -9,91 +9,95 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class EditGroupNameInteractorTest {
 
-    private static class RecordingPresenter implements EditGroupNameOutputBoundary {
-        EditGroupNameOutputData success;
-        String failure;
+  private static class RecordingPresenter implements EditGroupNameOutputBoundary {
+    EditGroupNameOutputData success;
+    String failure;
 
-        @Override
-        public void prepareSuccessView(EditGroupNameOutputData outputData) { success = outputData; }
-
-        @Override
-        public void prepareFailView(String errorMessage) { failure = errorMessage; }
+    @Override
+    public void prepareSuccessView(EditGroupNameOutputData outputData) {
+      success = outputData;
     }
 
-    private InMemoryGroupDataAccessObject repo;
-    private RecordingPresenter presenter;
-    private EditGroupNameInteractor interactor;
-    private Group group;
-
-    @BeforeEach
-    void setUp() {
-        repo = new InMemoryGroupDataAccessObject();
-        group = new Group("Study Group", "alice");
-        group.addMember("bob");
-        repo.save(group);
-
-        presenter = new RecordingPresenter();
-        interactor = new EditGroupNameInteractor(repo, presenter);
+    @Override
+    public void prepareFailView(String errorMessage) {
+      failure = errorMessage;
     }
+  }
 
-    @Test
-    void successTest() {
-        interactor.execute(new EditGroupNameInputData("alice", group.getId(), "Project Team"));
+  private InMemoryGroupDataAccessObject repo;
+  private RecordingPresenter presenter;
+  private EditGroupNameInteractor interactor;
+  private Group group;
 
-        assertNull(presenter.failure);
-        assertNotNull(presenter.success);
-        assertEquals("Project Team", presenter.success.getNewName());
-        assertEquals("Project Team", repo.get(group.getId()).getName());
-    }
+  @BeforeEach
+  void setUp() {
+    repo = new InMemoryGroupDataAccessObject();
+    group = new Group("Study Group", "alice");
+    group.addMember("bob");
+    repo.save(group);
 
-    @Test
-    void nonAdminMemberCanRenameTest() {
-        interactor.execute(new EditGroupNameInputData("bob", group.getId(), "Bob's Team"));
+    presenter = new RecordingPresenter();
+    interactor = new EditGroupNameInteractor(repo, presenter);
+  }
 
-        assertNull(presenter.failure);
-        assertEquals("Bob's Team", repo.get(group.getId()).getName());
-    }
+  @Test
+  void successTest() {
+    interactor.execute(new EditGroupNameInputData("alice", group.getId(), "Project Team"));
 
-    @Test
-    void newNameIsTrimmedTest() {
-        interactor.execute(new EditGroupNameInputData("alice", group.getId(), "  Project Team "));
+    assertNull(presenter.failure);
+    assertNotNull(presenter.success);
+    assertEquals("Project Team", presenter.success.getNewName());
+    assertEquals("Project Team", repo.get(group.getId()).getName());
+  }
 
-        assertEquals("Project Team", repo.get(group.getId()).getName());
-    }
+  @Test
+  void nonAdminMemberCanRenameTest() {
+    interactor.execute(new EditGroupNameInputData("bob", group.getId(), "Bob's Team"));
 
-    @Test
-    void groupNotFoundTest() {
-        interactor.execute(new EditGroupNameInputData("alice", "no-such-id", "New"));
+    assertNull(presenter.failure);
+    assertEquals("Bob's Team", repo.get(group.getId()).getName());
+  }
 
-        assertNull(presenter.success);
-        assertEquals("Group not found.", presenter.failure);
-    }
+  @Test
+  void newNameIsTrimmedTest() {
+    interactor.execute(new EditGroupNameInputData("alice", group.getId(), "  Project Team "));
 
-    @Test
-    void requesterNotMemberTest() {
-        interactor.execute(new EditGroupNameInputData("carol", group.getId(), "Hijacked"));
+    assertEquals("Project Team", repo.get(group.getId()).getName());
+  }
 
-        assertNull(presenter.success);
-        assertEquals("Only group members can edit the group name.", presenter.failure);
-        assertEquals("Study Group", repo.get(group.getId()).getName());
-    }
+  @Test
+  void groupNotFoundTest() {
+    interactor.execute(new EditGroupNameInputData("alice", "no-such-id", "New"));
 
-    @Test
-    void emptyNameFailsTest() {
-        interactor.execute(new EditGroupNameInputData("alice", group.getId(), "  "));
+    assertNull(presenter.success);
+    assertEquals("Group not found.", presenter.failure);
+  }
 
-        assertNull(presenter.success);
-        assertEquals("Group name cannot be empty.", presenter.failure);
-        assertEquals("Study Group", repo.get(group.getId()).getName());
-    }
+  @Test
+  void requesterNotMemberTest() {
+    interactor.execute(new EditGroupNameInputData("carol", group.getId(), "Hijacked"));
 
-    @Test
-    void nameTooLongFailsTest() {
-        interactor.execute(new EditGroupNameInputData(
-                "alice", group.getId(), "a".repeat(Group.MAX_NAME_LENGTH + 1)));
+    assertNull(presenter.success);
+    assertEquals("Only group members can edit the group name.", presenter.failure);
+    assertEquals("Study Group", repo.get(group.getId()).getName());
+  }
 
-        assertNull(presenter.success);
-        assertEquals("Group name cannot exceed " + Group.MAX_NAME_LENGTH + " characters.", presenter.failure);
-        assertEquals("Study Group", repo.get(group.getId()).getName());
-    }
+  @Test
+  void emptyNameFailsTest() {
+    interactor.execute(new EditGroupNameInputData("alice", group.getId(), "  "));
+
+    assertNull(presenter.success);
+    assertEquals("Group name cannot be empty.", presenter.failure);
+    assertEquals("Study Group", repo.get(group.getId()).getName());
+  }
+
+  @Test
+  void nameTooLongFailsTest() {
+    interactor.execute(new EditGroupNameInputData(
+        "alice", group.getId(), "a".repeat(Group.MAX_NAME_LENGTH + 1)));
+
+    assertNull(presenter.success);
+    assertEquals("Group name cannot exceed " + Group.MAX_NAME_LENGTH + " characters.", presenter.failure);
+    assertEquals("Study Group", repo.get(group.getId()).getName());
+  }
 }

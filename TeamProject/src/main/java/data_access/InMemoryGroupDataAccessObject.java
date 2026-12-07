@@ -11,43 +11,46 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InMemoryGroupDataAccessObject implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
-    private final Map<String, Group> groups = new HashMap<>();
+  private final Map<String, Group> groups = new HashMap<>();
 
-    @Override
-    public void save(Group group) {
-        groups.put(group.getId(), group);
+  @Override
+  public void save(Group group) {
+    groups.put(group.getId(), group);
+  }
+
+  @Override
+  public Group get(String groupId) {
+    return groups.get(groupId);
+  }
+
+  @Override
+  public Group getGroup(String groupId) {
+    return groups.get(groupId);
+  }
+
+  @Override
+  public Map<String, String> getGroupsForUser(String username) {
+    Map<String, String> userGroups = new LinkedHashMap<>();
+
+    for (Group group : groups.values()) {
+      if (group.isMember(username)) {
+        userGroups.put(group.getId(), group.getName());
+      }
     }
 
-    @Override
-    public Group get(String groupId) { return groups.get(groupId); }
-  
-    @Override
-    public Group getGroup(String groupId) {
-        return groups.get(groupId);
+    return userGroups;
+  }
+
+  @Override
+  public List<Group> getGroupsByMember(String username) {
+    List<Group> userGroups = new ArrayList<>();
+
+    for (Group group : groups.values()) {
+      if (group.isMember(username)) {
+        userGroups.add(group);
+      }
     }
 
-    @Override
-    public Map<String, String> getGroupsForUser(String username) {
-        Map<String, String> userGroups = new LinkedHashMap<>();
-
-        for (Group group : groups.values()) {
-            if (group.isMember(username)) {
-                userGroups.put(group.getId(), group.getName());
-            }
-        }
-
-        return userGroups;
-    }
-    @Override
-    public List<Group> getGroupsByMember(String username) {
-        List<Group> userGroups = new ArrayList<>();
-
-        for (Group group : groups.values()) {
-            if (group.isMember(username)) {
-                userGroups.add(group);
-            }
-        }
-
-        return userGroups;
-    }
+    return userGroups;
+  }
 }

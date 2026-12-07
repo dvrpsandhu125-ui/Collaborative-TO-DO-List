@@ -6,9 +6,10 @@ package use_case.manage_dashboard.edit_name;
 
 public interface EditNameInputBoundary {
 
-    /**
-     * Execute the Edit Name Use Case.
-     * @param editNameInputData the input data for this use case.
-     */
-    void execute(EditNameInputData editNameInputData);
+  /**
+   * Execute the Edit Name Use Case.
+   *
+   * @param editNameInputData the input data for this use case.
+   */
+  void execute(EditNameInputData editNameInputData);
 }

@@ -7,17 +7,19 @@ import entity.User;
  */
 public interface LogoutUserDataAccessInterface {
 
-    /**
-     * Returns the username of the current user of the application.
-     * @return the username of the current user
-     */
-    String getCurrentUserId();
+  /**
+   * Returns the username of the current user of the application.
+   *
+   * @return the username of the current user
+   */
+  String getCurrentUserId();
 
-    /**
-     * Sets the user Id indicating who is the current user of the application.
-     * @param userId the current user
-     */
-    void setCurrentUserId(String userId);
+  /**
+   * Sets the user Id indicating who is the current user of the application.
+   *
+   * @param userId the current user
+   */
+  void setCurrentUserId(String userId);
 
-    User get(String userId);
+  User get(String userId);
 }

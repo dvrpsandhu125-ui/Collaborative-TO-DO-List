@@ -4,10 +4,10 @@ import entity.Task;
 
 
 public interface CreateTaskDataAccessInterface {
-    void saveTask(Task task);
+  void saveTask(Task task);
 
-    Task getTask(int task_id);
+  Task getTask(int task_id);
 
-    int generateTaskId();
+  int generateTaskId();
 
 }
