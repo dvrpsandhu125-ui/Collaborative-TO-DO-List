@@ -1,4 +1,4 @@
-package interface_adapters.controllers;
+package interface_adapters.poll.presenters;
 
 import entity.User;
 import use_case.vote_on_poll.VoteOnPollInputBoundary;
@@ -27,4 +27,3 @@ public class VoteOnPollController {
     interactor.vote(inputData);
   }
 }
-

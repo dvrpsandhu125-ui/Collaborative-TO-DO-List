@@ -3,7 +3,6 @@ package org.example;
 import data_access.*;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.login.LoginViewModel;
-import interface_adapters.manage_attachments.*;
 import interface_adapters.signup.SignupViewModel;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.manage_dashboard.DashboardViewModel;
@@ -39,13 +38,13 @@ import interface_adapters.creating_editing_task.EditTaskController;
 import interface_adapters.switch_groups.SwitchGroupsPresenter;
 import interface_adapters.switch_groups.SwitchGroupsController;
 import interface_adapters.trash.TrashViewModel;
-import interface_adapters.view_models.PollViewModel;
-import interface_adapters.presenters.CreatePollPresenter;
-import interface_adapters.presenters.VoteOnPollPresenter;
-import interface_adapters.presenters.ClosePollPresenter;
-import interface_adapters.controllers.CreatePollController;
-import interface_adapters.controllers.VoteOnPollController;
-import interface_adapters.controllers.ClosePollController;
+import interface_adapters.poll.presenters.PollViewModel;
+import interface_adapters.poll.presenters.CreatePollPresenter;
+import interface_adapters.poll.presenters.VoteOnPollPresenter;
+import interface_adapters.poll.presenters.ClosePollPresenter;
+import interface_adapters.poll.presenters.CreatePollController;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import interface_adapters.poll.presenters.ClosePollController;
 import interface_adapters.trash.TrashController;
 import interface_adapters.trash.TrashPresenter;
 
@@ -67,28 +66,22 @@ import use_case.create_poll.CreatePollInteractor;
 import use_case.vote_on_poll.VoteOnPollInteractor;
 import use_case.close_poll.ClosePollInteractor;
 import use_case.trash.TrashInteractor;
-import use_case.manage_attachments.AttachmentDataAccessInterface;
 import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
 import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 import entity.User;
 import entity.UserFactory;
-import use_case.create_edit_group.GroupDataAccessInterface;
 
 import view.*;
 import view.trash.TrashView;
 import view.AttachmentsPanel;
 import data_access.CloudinaryFileStorage;
 import data_access.HttpFileDownloader;
-import data_access.InMemoryAttachmentDataAccessObject;
-import entity.Attachment;
 import interface_adapters.manage_attachments.AddAttachmentPresenter;
 import interface_adapters.manage_attachments.AttachmentController;
 import interface_adapters.manage_attachments.AttachmentState;
 import interface_adapters.manage_attachments.AttachmentViewModel;
 import interface_adapters.manage_attachments.ExportGroupFilesPresenter;
-import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
-import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 
 import javax.swing.JFrame;
@@ -120,7 +113,7 @@ public class AppBuilder {
 
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
-    private final JPanel views = new JPanel(new CardLayout());
+    private final JPanel views = new Gradient(new CardLayout());
     private final CardLayout cardLayout = (CardLayout) views.getLayout();
 
     private final EditProfileViewModel editProfileViewModel = new EditProfileViewModel();
@@ -146,10 +139,19 @@ public class AppBuilder {
 
     private final FileUserDataAccessObject userDataAccessObject =
             new FileUserDataAccessObject("users.csv", userFactory);
-    private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
-    private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
-    private final InMemoryPollDataAccessObject pollDataAccessObject =
-            new InMemoryPollDataAccessObject();
+    private final FileGroupDataAccessObject groupDataAccessObject =
+            new FileGroupDataAccessObject("groups.csv", userDataAccessObject);
+    private final FileTaskDataAccessObject taskDataAccessObject =
+            new FileTaskDataAccessObject("tasks.csv", userDataAccessObject);
+    private final FilePollsDataAccessObject pollDataAccessObject =
+            new FilePollsDataAccessObject(
+                    "polls.csv",
+                    "polls_options.csv",
+                    "poll_votes.csv",
+                    userDataAccessObject,
+                    taskDataAccessObject
+            );
+
 
     private final FileAttachmentDataAccessObject attachmentDataAccessObject =
             new FileAttachmentDataAccessObject("attachments.csv");
@@ -374,8 +376,7 @@ public class AppBuilder {
 
             state.getRows().clear();
 
-            for (entity.Attachment attachment :
-                    attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
+            for (entity.Attachment attachment : attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTask_id())) {
 
                 state.getRows().add(
                         new AttachmentState.Row(

@@ -61,43 +61,37 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
     }
   }
 
-  private void upload(AddAttachmentInputData inputData, Group group, File file) {
-    final StoredFile stored;
-      try {
-          stored = storage.upload(file, "todo/" + group.getId());
-      } catch (StorageException e) {
-          presenter.prepareFailView("Upload failed. Please try again.");
-          return;
-      }
-      final Attachment attachment = new Attachment(
-              inputData.getTaskId(),
-              group.getId(),
-              file.getName(),
-              stored.getUrl(),
-              stored.getPublicId(),
-              stored.getResourceType(),
-              stored.getSizeBytes(),
-              inputData.getRequesterUsername()
-      );
+    private void upload(AddAttachmentInputData inputData, Group group, File file) {
+        final StoredFile stored;
+        try {
+            stored = storage.upload(file, "todo/" + group.getId());
+        } catch (StorageUnavailableException e) {
+            presenter.prepareFailView("File storage is not set up on this computer, so files cannot be attached.");
+            return;
+        } catch (StorageException e) {
+            presenter.prepareFailView("Upload failed. Please try again.");
+            return;
+        }
 
-      try {
-          attachmentDataAccess.save(attachment);
-      } catch (RuntimeException e) {
-          try {
-              storage.delete(stored.getPublicId(), stored.getResourceType());
-          } catch (StorageException ignored) {
-              // nothing more we can do
-          }
-          presenter.prepareFailView("The attachment could not be saved. Please try again.");
-          return;
-      }
+        final Attachment attachment = new Attachment(inputData.getTaskId(), group.getId(), file.getName(),
+                stored.getUrl(), stored.getPublicId(), stored.getResourceType(),
+                stored.getSizeBytes(), inputData.getRequesterUsername());
+        try {
+            attachmentDataAccess.save(attachment);
+        } catch (RuntimeException e) {
+            try {
+                storage.delete(stored.getPublicId(), stored.getResourceType());   // avoid an orphaned file
+            } catch (StorageException ignored) {
+                // nothing more we can do
+            }
+            presenter.prepareFailView("The attachment could not be saved. Please try again.");
+            return;
+        }
+        presenter.prepareSuccessView(
+                new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl()));
+    }
 
-      presenter.prepareSuccessView(
-              new AddAttachmentOutputData(inputData.getTaskId(), file.getName(), stored.getUrl())
-      );
-  }
-
-  private boolean isAlreadyAttached ( int taskId, String fileName){
+    private boolean isAlreadyAttached ( int taskId, String fileName){
     for (Attachment existing : attachmentDataAccess.getByTaskId(taskId)) {
       if (existing.getFileName().equalsIgnoreCase(fileName)) {
         return true;

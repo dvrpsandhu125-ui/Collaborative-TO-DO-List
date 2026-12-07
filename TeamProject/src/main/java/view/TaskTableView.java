@@ -103,12 +103,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         this.add(scrollPane, BorderLayout.CENTER);
         JPanel topPanel = new JPanel(new BorderLayout());
-      
+
         JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        
+
         createButton.setPreferredSize(new Dimension(150, 30));
         centerPanel.add(createButton);
-      
+
         topPanel.add(backButton, BorderLayout.WEST);
         topPanel.add(createButton, BorderLayout.CENTER);
         topPanel.add(trashButton, BorderLayout.EAST);
@@ -192,7 +192,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     JButton pollButton = new JButton("Polls");
     pollButton.addActionListener(evt -> onOpenPolls.accept(task));
     row.add(pollButton);
-    
+
     JButton attachmentButton = new JButton("Attachments");
 
         attachmentButton.addActionListener(
@@ -201,9 +201,6 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         row.add(attachmentButton);
 
-    JButton filesButton = new JButton("Files");
-    filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
-    row.add(filesButton);
 
     return row;
   }

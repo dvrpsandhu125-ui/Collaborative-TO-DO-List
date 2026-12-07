@@ -1,4 +1,4 @@
-package interface_adapters.controllers;
+package interface_adapters.poll.presenters;
 
 import use_case.create_poll.CreatePollInputBoundary;
 import use_case.create_poll.CreatePollInputData;
