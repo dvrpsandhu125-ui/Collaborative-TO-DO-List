@@ -2,21 +2,24 @@ package data_access;
 
 import entity.User;
 import entity.UserFactory;
-import use_case.change_password.ChangePasswordUserDataAccessInterface;
-import use_case.login.LoginUserDataAccessInterface;
-import use_case.logout.LogoutUserDataAccessInterface;
-import use_case.signup.SignupUserDataAccessInterface;
-import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
-import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
-import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
-
-import use_case.create_edit_group.UserLookupInterface;
-
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.UUID;
+import use_case.change_password.ChangePasswordUserDataAccessInterface;
+import use_case.create_edit_group.UserLookupInterface;
+import use_case.login.LoginUserDataAccessInterface;
+import use_case.logout.LogoutUserDataAccessInterface;
+import use_case.manage_dashboard.edit_color.EditColorUserDataAccessInterface;
+import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
+import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
+import use_case.signup.SignupUserDataAccessInterface;
 
 /**
  * DAO for user data implemented using a File to persist the data.
@@ -62,7 +65,8 @@ public class FileUserDataAccessObject implements
         final String header = reader.readLine();
 
         if (!header.equals(HEADER)) {
-          throw new RuntimeException(String.format("header should be%n: %s%n but was:%n%s", HEADER, header));
+          throw new RuntimeException(String.format(
+              "header should be%n: %s%n but was:%n%s", HEADER, header));
         }
 
         String row;
@@ -83,6 +87,11 @@ public class FileUserDataAccessObject implements
     initializeDefaultUsers();
   }
 
+  /**
+   * Writes all user accounts from memory to the CSV file.
+   *
+   * @throws RuntimeException if the file cannot be written
+   */
   private void save() {
     final BufferedWriter writer;
     try {
@@ -104,12 +113,23 @@ public class FileUserDataAccessObject implements
     }
   }
 
+  /**
+   * Saves a user account and persists the updated records.
+   *
+   * @param user the user to save
+   */
   @Override
   public void save(User user) {
     accounts.put(user.getUserId(), user);
     this.save();
   }
 
+  /**
+   * Retrieves a user by username.
+   *
+   * @param username the username to search for
+   * @return the matching user, or null if not found
+   */
   @Override
   public User getByUsername(String username) {
     for (User user : accounts.values()) {
@@ -120,33 +140,64 @@ public class FileUserDataAccessObject implements
     return null;
   }
 
+  /**
+   * Returns the identifier of the currently logged-in user.
+   *
+   * @return the current user ID
+   */
   @Override
   public String getCurrentUserId() {
     return currentUserId;
   }
 
+  /**
+   * Updates the identifier of the currently logged-in user.
+   *
+   * @param userId the current user ID
+   */
   @Override
   public void setCurrentUserId(String userId) {
     this.currentUserId = userId;
   }
 
+  /**
+   * Retrieves a user by their unique identifier.
+   *
+   * @param userId the unique identifier of the user
+   * @return the matching user, or null if not found
+   */
   @Override
   public User get(String userId) {
     return accounts.get(userId);
   }
 
+  /**
+   * Persists the user's updated password.
+   *
+   * @param user the user with the updated password
+   */
   @Override
   public void updatePassword(User user) {
     accounts.put(user.getUserId(), user);
     save();
   }
 
+  /**
+   * Updates an existing user account.
+   *
+   * @param user the updated user
+   */
   @Override
   public void update(User user) {
     accounts.put(user.getUserId(), user);
     save();
   }
 
+  /**
+   * Persists the user's updated profile color.
+   *
+   * @param user the user with the updated color
+   */
   @Override
   public void updateColor(User user) {
     accounts.put(user.getUserId(), user);

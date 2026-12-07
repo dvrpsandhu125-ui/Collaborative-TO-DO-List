@@ -1,15 +1,32 @@
 package data_access;
 
-import entity.*;
-
-import java.io.*;
+import entity.AvailabilityPoll;
+import entity.AvailabilityVote;
+import entity.PollOption;
+import entity.Task;
+import entity.User;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-
+/**
+ * Provides CSV-based persistence for availability polls.
+ *
+ * <p>Stores polls, date and time options, and votes in separate CSV files.
+ * Reconstructs poll objects using stored task and user IDs.
+ */
 public class FilePollsDataAccessObject implements PollDataAccessInterface {
 
-  private static final String POLLS_HEADER = "pollId,title,taskId,creatorId,closed,confirmedOptionId";
+  private static final String POLLS_HEADER =
+      "pollId,title,taskId,creatorId,closed,confirmedOptionId";
   private static final String OPTIONS_HEADER = "pollId,optionId,dateTime";
   private static final String VOTES_HEADER = "pollId,optionId,userId";
 
@@ -21,14 +38,14 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
   private final FileTaskDataAccessObject taskDataAccessObject;
 
   /**
-   * Construct this DAO for saving to and reading from a local file.
+   * Initializes the poll data access object and loads existing poll records.
    *
-   * @param pollsPath            the path of the polls file to save to
-   * @param optionsPath          the path of the options file to save to
-   * @param votesPath            the path of the votes file to save to
-   * @param userDataAccessObject used to turn saved vote user IDs into user objects
-   * @param taskDataAccessObject used to turn saved availability poll task IDs into task objects
-   * @throws RuntimeException if there is an IOException when accessing the file
+   * @param pollsPath the path to the polls CSV file
+   * @param optionsPath the path to the poll options CSV file
+   * @param votesPath the path to the votes CSV file
+   * @param userDataAccessObject the data access object used to retrieve users
+   * @param taskDataAccessObject the data access object used to retrieve tasks
+   * @throws RuntimeException if an error occurs while accessing the files
    */
   public FilePollsDataAccessObject(String pollsPath, String optionsPath, String votesPath,
                                    FileUserDataAccessObject userDataAccessObject,
@@ -77,7 +94,8 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
     for (AvailabilityPoll poll : polls.values()) {
       final Integer confirmedId = confirmedById.get(poll.getPollId());
       if (confirmedId != null) {
-        poll.confirmOption(poll.getCreator(), optionsByKey.get(poll.getPollId() + ":" + confirmedId));
+        poll.confirmOption(poll.getCreator(),
+            optionsByKey.get(poll.getPollId() + ":" + confirmedId));
       } else if (closedById.get(poll.getPollId())) {
         poll.closePoll(poll.getCreator());
       }
@@ -85,6 +103,17 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
 
   }
 
+  /**
+   * Reads data rows from a CSV file and validates its header.
+   *
+   * <p>Initializes the file with the expected header if it is empty
+   * or does not exist.
+   *
+   * @param file the CSV file to read
+   * @param expectedHeader the expected header of the CSV file
+   * @return a list of rows represented as arrays of strings
+   * @throws RuntimeException if the header is invalid or reading fails
+   */
   private List<String[]> readRows(File file, String expectedHeader) {
     final List<String[]> rows = new ArrayList<>();
 
@@ -160,10 +189,25 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
     writeLines(votesFile, VOTES_HEADER, voteLines);
   }
 
+  /**
+   * Saves an availability poll to memory and persists the poll records.
+   *
+   * @param poll the availability poll to save
+   * @throws RuntimeException if persistence fails
+   */
+  @Override
+  public void save(AvailabilityPoll poll) {
+    polls.put(poll.getPollId(), poll);
+    save();
+  }
 
   private int nextPollId = 1;
 
-
+  /**
+   * Generates an unused identifier for a new availability poll.
+   *
+   * @return the generated poll identifier
+   */
   @Override
   public int generatePollId() {
     while (polls.containsKey(nextPollId)) {
@@ -172,17 +216,22 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
     return nextPollId++;
   }
 
-  @Override
-  public void save(AvailabilityPoll poll) {
-    polls.put(poll.getPollId(), poll);
-    save();
-  }
-
+  /**
+   * Retrieves an availability poll by its identifier.
+   *
+   * @param pollId the unique identifier of the poll
+   * @return the availability poll, or null if it does not exist
+   */
   @Override
   public AvailabilityPoll get(int pollId) {
     return polls.get(pollId);
   }
 
+  /**
+   * Retrieves all stored availability polls.
+   *
+   * @return a list containing all availability polls
+   */
   @Override
   public List<AvailabilityPoll> getAll() {
     return new ArrayList<>(polls.values());

@@ -50,7 +50,9 @@ public class InMemoryPollDataAccessObject implements PollDataAccessInterface {
   }
 
   /**
-   * @return a list of all stored polls
+   * Retrieves all stored availability polls.
+   *
+   * @return a list containing all availability polls
    */
   @Override
   public List<AvailabilityPoll> getAll() {

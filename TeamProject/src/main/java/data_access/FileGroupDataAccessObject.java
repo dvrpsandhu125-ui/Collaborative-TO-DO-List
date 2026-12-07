@@ -1,8 +1,6 @@
 package data_access;
 
 import entity.Group;
-import use_case.create_edit_group.GroupDataAccessInterface;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -11,16 +9,16 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import use_case.create_edit_group.GroupDataAccessInterface;
 
 /**
- * Groups persisted in a CSV file, in the style of FileUserDataAccessObject.
- * <p>
- * The group entity and use cases keep working with usernames. This DAO stores USER IDS in the file and
- * translates with a UserIdLookup every time it reads or writes, so renaming a user does not drop them from
- * their groups. Row format: groupId,groupName,adminId,memberIds   (memberIds joined with ';').
- * <p>
- * get(...) returns a fresh Group each time, built from the stored ids and the users' current usernames.
- * Changes only persist when save(group) is called, which is what the interactors already do.
+ * Provides CSV-based persistence for groups.
+ *
+ * <p>Stores user IDs instead of usernames to preserve group membership
+ * when users change their usernames.
+ *
+ * <p>Group objects are reconstructed using current usernames whenever
+ * they are retrieved. Changes are persisted only when save is called.
  */
 public class FileGroupDataAccessObject implements GroupDataAccessInterface {
 
@@ -28,7 +26,7 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
   private static final String SEPARATOR = ";";
 
   /**
-   * One stored row: ids only, no usernames.
+   * Represents a stored group record containing user IDs.
    */
   private static class Row {
     private final String groupId;
@@ -36,6 +34,14 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     private final String adminId;
     private final List<String> memberIds;
 
+    /**
+     * Initializes a stored group record.
+     *
+     * @param groupId the unique identifier of the group
+     * @param groupName the name of the group
+     * @param adminId the user ID of the group administrator
+     * @param memberIds the user IDs of the group members
+     */
     Row(String groupId, String groupName, String adminId, List<String> memberIds) {
       this.groupId = groupId;
       this.groupName = groupName;
@@ -49,9 +55,12 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
   private final Map<String, Row> rows = new LinkedHashMap<>();
 
   /**
-   * @param csvPath the path of the file to save to
-   * @param users   translates usernames to ids and back
-   * @throws RuntimeException if the file cannot be accessed or its header is wrong
+   * Initializes the group data access object and loads existing records.
+   *
+   * @param csvPath the path to the CSV file
+   * @param users the lookup service for usernames and user IDs
+   * @throws RuntimeException if the file cannot be accessed
+   *     or its header is invalid
    */
   public FileGroupDataAccessObject(String csvPath, UserIdLookup users) {
     this.csvFile = new File(csvPath);
@@ -64,6 +73,14 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     }
   }
 
+  /**
+   * Loads group records from the CSV file into memory.
+   *
+   * <p>Skips records with missing required fields.
+   *
+   * @throws UncheckedIOException if the file cannot be read
+   * @throws RuntimeException if the CSV header is invalid
+   */
   private void load() {
     final List<List<String>> csvRows;
     try {
@@ -74,7 +91,9 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
 
     final String header = csvRows.isEmpty() ? "" : String.join(",", csvRows.get(0));
     if (!header.equals(HEADER)) {
-      throw new RuntimeException(String.format("header should be%n: %s%n but was:%n%s", HEADER, header));
+      throw new RuntimeException(String.format("header should be%n: %s%n but was:%n%s",
+          HEADER,
+          header));
     }
 
     for (List<String> csvRow : csvRows.subList(1, csvRows.size())) {
@@ -91,6 +110,11 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     }
   }
 
+  /**
+   * Writes all stored group records to the CSV file.
+   *
+   * @throws UncheckedIOException if the file cannot be written
+   */
   private void persist() {
     final List<List<String>> csvRows = new ArrayList<>();
     csvRows.add(Arrays.asList(HEADER.split(",")));
@@ -106,8 +130,14 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
   }
 
   /**
-   * @throws IllegalArgumentException if the admin or a member is not a known user (nothing is saved)
-   * @throws RuntimeException         if the file cannot be written (the previous state is kept)
+   * Saves a group by converting its usernames into user IDs.
+   *
+   * <p>Restores the previous in-memory record if persistence fails.
+   *
+   * @param group the group to save
+   * @throws IllegalArgumentException if the administrator or a member
+   *     is unknown or has an invalid user ID
+   * @throws RuntimeException if the file cannot be written
    */
   @Override
   public void save(Group group) {
@@ -117,7 +147,10 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
       memberIds.add(idOrFail(username));
     }
 
-    final Row previous = rows.put(group.getId(), new Row(group.getId(), group.getName(), adminId, memberIds));
+    final Row previous = rows.put(group.getId(), new Row(group.getId(),
+        group.getName(),
+        adminId,
+        memberIds));
     try {
       persist();
     } catch (RuntimeException ex) {
@@ -130,6 +163,14 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     }
   }
 
+  /**
+   * Retrieves and validates the user ID associated with a username.
+   *
+   * @param username the username to look up
+   * @return the corresponding user ID
+   * @throws IllegalArgumentException if the user is unknown
+   *     or the user ID contains the separator
+   */
   private String idOrFail(String username) {
     final String userId = users.idOf(username);
     if (userId == null) {
@@ -141,6 +182,13 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     return userId;
   }
 
+  /**
+   * Retrieves a group using its unique identifier.
+   *
+   * @param groupId the unique identifier of the group
+   * @return the reconstructed group, or null if the group does not exist
+   *     or its administrator cannot be resolved
+   */
   @Override
   public Group get(String groupId) {
     final Row row = rows.get(groupId);
@@ -148,12 +196,21 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
   }
 
   /**
-   * Same as get; the name SwitchGroupsUserDataAccessInterface expects.
+   * Retrieves a group for the switch groups use case.
+   *
+   * @param groupId the unique identifier of the group
+   * @return the group, or null if it cannot be retrieved
    */
   public Group getGroup(String groupId) {
     return get(groupId);
   }
 
+  /**
+   * Retrieves all groups containing the specified user as a member.
+   *
+   * @param username the username of the member
+   * @return a list of groups associated with the member
+   */
   @Override
   public List<Group> getGroupsByMember(String username) {
     final List<Group> result = new ArrayList<>();
@@ -172,6 +229,14 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
     return result;
   }
 
+  /**
+   * Retrieves group identifiers and names for the specified user.
+   *
+   * <p>Includes groups in which the user is a member or administrator.
+   *
+   * @param username the username of the user
+   * @return a map of group identifiers to group names
+   */
   @Override
   public Map<String, String> getGroupsForUser(String username) {
     Map<String, String> result = new LinkedHashMap<>();
@@ -192,7 +257,13 @@ public class FileGroupDataAccessObject implements GroupDataAccessInterface {
   }
 
   /**
-   * Builds a Group with current usernames; members whose account no longer resolves are left out.
+   * Reconstructs a group using the current usernames of its members.
+   *
+   * <p>Excludes members whose user accounts cannot be resolved.
+   *
+   * @param row the stored group record
+   * @return the reconstructed group, or null if the administrator
+   *     cannot be resolved
    */
   private Group toGroup(Row row) {
     final String adminName = users.nameOf(row.adminId);

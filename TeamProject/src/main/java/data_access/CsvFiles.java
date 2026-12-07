@@ -10,13 +10,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Minimal CSV reading and writing (quotes, commas and new lines inside fields are handled).
+ * Provides utility methods for reading, writing, and formatting CSV files.
+ *
+ * <p>Supports fields containing quotes, commas, and newlines.
  */
 public final class CsvFiles {
 
+  /**
+   * Prevents instantiation of this utility class.
+   */
   private CsvFiles() {
   }
 
+  /**
+   * Formats a list of fields into a CSV row.
+   *
+   * @param fields the fields to format
+   * @return the formatted CSV row
+   */
   public static String formatRow(List<String> fields) {
     final StringBuilder sb = new StringBuilder();
     for (int i = 0; i < fields.size(); i++) {
@@ -28,6 +39,12 @@ public final class CsvFiles {
     return sb.toString();
   }
 
+  /**
+   * Escapes special characters in a CSV field.
+   *
+   * @param field the field to escape
+   * @return the escaped field
+   */
   private static String escape(String field) {
     final String value = field == null ? "" : field;
     final boolean needsQuotes = value.contains(",") || value.contains("\"") || value.contains("\n")
@@ -35,6 +52,14 @@ public final class CsvFiles {
     return needsQuotes ? "\"" + value.replace("\"", "\"\"") + "\"" : value;
   }
 
+  /**
+   * Parses CSV content into a list of rows.
+   *
+   * <p>Handles quoted fields, escaped quotes, commas, and newlines.
+   *
+   * @param content the CSV content to parse
+   * @return a list of rows containing the parsed fields
+   */
   public static List<List<String>> parse(String content) {
     final List<List<String>> rows = new ArrayList<>();
     List<String> row = new ArrayList<>();
@@ -66,7 +91,7 @@ public final class CsvFiles {
         if (c == '\r' && i + 1 < content.length() && content.charAt(i + 1) == '\n') {
           i++;
         }
-        if (rowHasContent || field.length() > 0) {
+        if (rowHasContent || !field.isEmpty()) {
           row.add(field.toString());
           rows.add(row);
         }
@@ -78,7 +103,7 @@ public final class CsvFiles {
         rowHasContent = true;
       }
     }
-    if (rowHasContent || field.length() > 0) {
+    if (rowHasContent || !field.isEmpty()) {
       row.add(field.toString());
       rows.add(row);
     }
@@ -86,7 +111,11 @@ public final class CsvFiles {
   }
 
   /**
-   * @return the rows of the file, or an empty list if the file does not exist yet.
+   * Reads and parses the contents of a CSV file.
+   *
+   * @param path the path to the CSV file
+   * @return the rows of the file, or an empty list if the file does not exist
+   * @throws IOException if an error occurs while reading the file
    */
   public static List<List<String>> read(Path path) throws IOException {
     if (!Files.exists(path)) {
@@ -96,7 +125,14 @@ public final class CsvFiles {
   }
 
   /**
-   * Writes to a temporary file first, then replaces the target, so a crash cannot leave half a file.
+   * Writes the specified rows to a CSV file.
+   *
+   * <p>Writes to a temporary file before replacing the target file
+   * to reduce the risk of incomplete writes.
+   *
+   * @param path the path to the destination CSV file
+   * @param rows the rows to write
+   * @throws IOException if an error occurs while writing or moving the file
    */
   public static void write(Path path, List<List<String>> rows) throws IOException {
     final StringBuilder sb = new StringBuilder();
