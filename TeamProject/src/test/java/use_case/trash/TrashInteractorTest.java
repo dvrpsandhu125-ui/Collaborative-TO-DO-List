@@ -1,19 +1,19 @@
 package use_case.trash;
 
-import data_access.InMemoryTrashDataAccess;
 import entity.Task;
 import junit.framework.TestCase;
+import data_access.InMemoryTaskDataAccessObject;
 
 public class TrashInteractorTest extends TestCase {
   private static final String GROUP = "g";
 
-  private InMemoryTrashDataAccess dataAccess;
+  private InMemoryTaskDataAccessObject dataAccess;
   private RecordingPresenter presenter;
   private TrashInteractor interactor;
 
   @Override
   protected void setUp() {
-    dataAccess = new InMemoryTrashDataAccess();
+    dataAccess = new InMemoryTaskDataAccessObject();
     dataAccess.saveTask(new Task(1, GROUP, "Buy snacks", "Description"));
     presenter = new RecordingPresenter();
     interactor = new TrashInteractor(dataAccess, presenter);
@@ -36,7 +36,7 @@ public class TrashInteractorTest extends TestCase {
 
   public void testMissingTaskReportsFailure() {
     interactor.moveToTrash(new TrashInputData(99, GROUP));
-    assertEquals("Task not found.", presenter.failMessage);
+    assertEquals("Task not found in this group.", presenter.failMessage);
     assertNull(presenter.last);
   }
 
