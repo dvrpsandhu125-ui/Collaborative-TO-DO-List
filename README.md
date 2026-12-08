@@ -8,32 +8,31 @@
 - Divroop Kaur Sandhu
 ---
 ## Project Description
-### Organization
-Problem: Plans, especially in group environments, often get lost because they're communicated as texts or spoken in conversation. People still have the motivation to do the plan, yet have no formal way to keep track of it because of the way it is communicated.
+### Problem
+Plans, especially in group environments, often get lost because they're communicated as texts or spoken in conversation. People still have the motivation to do the plan, yet have no formal way to keep track of it because of the way it is communicated.
 
-Solution: A collaborative To-Do list where users can add, modify, and update tasks that groups would like done together. 
+### Solution
+A collaborative To-Do list where users can add, modify, and update tasks that groups would like done together. 
 
 ---
 ## User Stories
-### As a new user, I want to create a new account so that I can access the application. 
+1. As a new user, I want to create a new account so that I can access the application. 
+2. As a returning user, I want to log in to my account so that I can access my groups and events. 
+3. As a user, I want to customize my username and profile picture, so that other users can recognise me.
 
-###As a returning user, I want to log in to my account so that I can access my groups and events. 
+4. As a group member, I want to manage the groups that I belong to, such as editing group information or leaving a group, so that I can keep my groups organized and relevant to me.
 
-###As a user, I want to customize my username and profile picture, so that other users can recognise me.
+5. As a group member, I want to create a task with a name, description(it has character limit), and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles and task status, so that my group members can view the task details, track deadlines, access relevant resources, and understand who is responsible for the task.
 
-###As a group member, I want to manage the groups that I belong to, such as editing group information or leaving a group, so that I can keep my groups organized and relevant to me.
+6. As a group member, I want to edit the task such as name, description, and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles, and task status, so that I can keep the task information up to date and ensure that all group members can see the changes.
 
-###As a group member, I want to create a task with a name, description(it has character limit), and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles and task status, so that my group members can view the task details, track deadlines, access relevant resources, and understand who is responsible for the task.
+7. As a group member, I want to delete an existing task, so that the rest of my group can see it is removed from the group list.
 
-###As a group member, I want to edit the task such as name, description, and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles, and task status, so that I can keep the task information up to date and ensure that all group members can see the changes.
-
-###As a group member, I want to delete an existing task, so that the rest of my group can see it is removed from the group list.
-
-### As a group member, I want to recover a task from trash, so that the rest of my group can see it is back in the group.
+8. As a group member, I want to recover a task from trash, so that the rest of my group can see it is back in the group.
 
 ---
 ## Use Cases
-###Creating Profile and Logging 
+### Creating Profile and Logging 
 
 Primary actor: User
 
@@ -66,9 +65,9 @@ Extensions:
 			The user can cancel an operation before saving, and the system discards unsaved changes.
 
 
-###Creating, Editing a Group and Inviting Member
+### Creating, Editing a Group and Inviting Member
 
-Primary actor: Logged-in user
+Primary Actor: Logged-in user
 
 Preconditions: The user is logged in.
 
@@ -99,9 +98,9 @@ Extensions:
 
 
 
-###Creating and Editing a Task
+### Creating and Editing a Task
 
-Primary factor :  The user creating and editing a task
+Primary Actor:  The user creating and editing a task
 
 Precondition:
 
@@ -134,7 +133,7 @@ Extensions:
 		3c, 8a. The group member skips any optional feature.
 		12a.The system does not delete a task.
 
-###Managing Dashboard and Editing Profile
+### Managing Dashboard and Editing Profile
 
 Primary Actor: The user logging in, and switching between dashboard and group, and editing information of the account.
 
@@ -143,7 +142,7 @@ Preconditions:
 	The user logged in
 	The user may be in a group
 	
-Trigger : The user logging in and requesting to go to the dashboard.
+Trigger: The user logging in and requesting to go to the dashboard.
 
 Success Outcome: The user is on the dashboard.
 
@@ -161,35 +160,38 @@ Main Success Scenario:
 
 ### Deleting a Task and Recovering from Trash 
 
-Primary Actor : The user deleting tasks, and recovering tasks from trash.
+Primary Actor: The user deleting tasks, and recovering tasks from trash.
 
 Preconditions:
 	The user logged in
 	The user may be in a group
 	The user may have deleted a task before
 	
-Trigger : The user deleting task, and recovering task from trash
+Trigger: The user deleting task, and recovering task from trash
 
 Success Outcome: The task is in trash, or recovered.
 
 Main Success Scenario:
 
-		1.The user requests to delete the task.
-		2.The system asks to confirm the delete task.
-		3.The system moves the task to trash.
-		4.The system notifies it is deleted and in trash.
-		5.The user requests to recover trash.
-		6.The user asks to confirm the recovery task.
-		7.The system moves the task to its old place, group.
-		8.The system notifies it is recovered successfully.
+	1. The user opens a group and clicks "Trash"
+	2. The system shows the group's tasks and the tasks in the trash
+	3. The user selects a task and clicks "Move to Trash"
+	4. The system moves the task to the trash, removes it from the group's task list, and shows "Task moved to trash."
+	5. The user selects a trashed task and clicks "Restore"
+	6. The system moves the task back to the group's task list and shows "Task restored."
+
+
+
 Extensions:
 
 		2a. The user does not confirm
 			The system does not delete the task
+		3a. No task is selected
+			The system asks a user to select a task first
 		6a. The user does not confirm
 			The system does not recover the task
 
-### Use case: Manage Availability Poll
+### Manage Availability Poll
 
 Primary actor: Group member
 
@@ -229,8 +231,6 @@ Extensions:
 		The system prompts the poll creator to select an option before confirming the poll.
 
 
-
-(Add additional use cases as needed.)
 ---
 ## Minimal Viable Product (MVP)
 | Team Member | MVP Use Case |
@@ -244,28 +244,41 @@ Extensions:
 
 ---
 ## Entities
-### Entity 1
-### Entity 2
-(Add additional entities as needed.)
+### User -  a person with an account (username, password and profile colour)
+### Group - a set of users who share tasks (an id, a name and its members)
+### Task - an event that a group wants done: name, description, status (Not Started, In Progress, Completed), deadline, location and assigned members. A task can be moved to the trash and restored
+### AvailabilityPoll - date and time options that group members vote on for a task
+### Attachments - a file attached to a task: the file name and its Cloudinary link
+
 ---
 ## API Usage
 **API Name:**
-Open-Meteo API 
+Cloudinary.com
 
-**Documentation:** [Link](https://open-meteo.com)
+**Documentation:** [Link](https://cloudinary.com/)
 
 **How it is used in the program:**
-Based on the task’s coordinates and deadline date, the API gives the daily conditions, high/low temperature, and precipitation chance, and displays them. In our program, it will show in our task detail/edit view and the task cards on the dashboard. It only appears for tasks that have both a deadline and a location. 
-
+When users make tasks in a group, each task has a “Files” button. This opens the attachments window of the user where group members can attach files to a task open them, and download all of the added files as a ZIP. With this, files are uploaded  for Cloudinary where the app stores each file’s name and link.  The Cloudinary key is not in the code as each person sets CLOUDINARY_URL (see setup details) on their own computer. Regardless if implemented, the app will still run.
 
 ---
 ## Design Diagrams
+
 ### UML Class Diagram
-### Sequence Diagrams
+
+
 ---
 ## How to Run
-[Instructions for running the program.]
+1. Install a Java IDE, preferably IntelliJ IDEA (free for students): https://www.jetbrains.com/shop/eform/students
+2. Install Java (JDK) 25 or newer: https://www.oracle.com/java/technologies/downloads/
+	* You can also download it inside IntelliJ: File > Project Structure > SDK > Download JDK
+3. Make sure the following are available:
+	* Maven: https://maven.apache.org/download.cgi (IntelliJ already includes Maven. Note: sometimes you may need to right-click the `pom.xml` file and select `Maven -> Reload project`)
+	* javax.swing: https://docs.oracle.com/javase/tutorial/uiswing/index.html (comes with the JDK, nothing extra to download)
+4. Install Git at https://git-scm.com/downloads
+5. Fork and clone this repository
+6. Open and click "Run 'App.main()'"
+
 ---
 ## Notes
-[Any additional project information.]
+Group 17 would like to thank Professor Jonathan Calver and our Lab TA for their guidance and support through the project!
 

@@ -31,6 +31,8 @@ public class GroupController {
   public void editGroupName(String requester, String groupId, String newName) {
     editGroupName.execute(new EditGroupNameInputData(requester, groupId, newName));
   }
+
+  public void leaveGroup(String requester, String groupId) {
+    addMember.leaveGroup(requester, groupId);
+  }
 }
-
-

@@ -42,4 +42,29 @@ public class AddMemberInteractor implements AddMemberInputBoundary {
       presenter.prepareSuccessView(new AddMemberOutputData(group.getId(), target));
     }
   }
+
+  @Override
+  public void leaveGroup(String requesterUsername, String groupId) {
+    final Group group = groupDataAccess.get(groupId);
+
+    if (group == null) {
+      presenter.prepareFailView("Group not found.");
+    } else if (!group.isMember(requesterUsername)) {
+      presenter.prepareFailView("You are not a member of this group.");
+    } else if (group.getAdminUsername().equals(requesterUsername)) {
+      presenter.prepareFailView("The group admin cannot leave the group.");
+    } else {
+      group.removeMember(requesterUsername);
+
+      try {
+        groupDataAccess.save(group);
+      } catch (RuntimeException e) {
+        group.addMember(requesterUsername);
+        presenter.prepareFailView("Could not leave the group.");
+        return;
+      }
+
+      presenter.prepareLeaveSuccessView(groupId);
+    }
+  }
 }
