@@ -9,13 +9,20 @@ public class LoggedInState {
   private String password = "";
   private String passwordError;
 
+  /**
+   * Constructs a copy of an existing logged-in state.
+   *
+   * @param copy the logged-in state to copy
+   */
   public LoggedInState(LoggedInState copy) {
     username = copy.username;
     password = copy.password;
     passwordError = copy.passwordError;
   }
 
-  // Because of the previous copy constructor, the default constructor must be explicit.
+  /**
+   * Constructs a logged-in state with default field values.
+   */
   public LoggedInState() {
 
   }

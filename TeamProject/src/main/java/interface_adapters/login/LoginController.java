@@ -10,6 +10,11 @@ public class LoginController {
 
   private final LoginInputBoundary loginUseCaseInteractor;
 
+  /**
+   * Constructs a controller for the login use case.
+   *
+   * @param loginUseCaseInteractor the input boundary for the login use case
+   */
   public LoginController(LoginInputBoundary loginUseCaseInteractor) {
     this.loginUseCaseInteractor = loginUseCaseInteractor;
   }

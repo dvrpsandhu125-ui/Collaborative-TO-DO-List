@@ -17,149 +17,153 @@ import java.util.ArrayList;
 
 public class TaskTableView extends JPanel implements TaskTableViewModelListener {
 
-    private static final Color HEADER_COLOR =
-            new Color(213, 225, 237);
+  private static final Color HEADER_COLOR =
+      new Color(213, 225, 237);
 
-    private static final Color SCROLL_THUMB_COLOR =
-            new Color(169, 190, 211);
+  private static final Color SCROLL_THUMB_COLOR =
+      new Color(169, 190, 211);
 
-    private static final Color SCROLL_TRACK_COLOR =
-            new Color(237, 242, 247);
+  private static final Color SCROLL_TRACK_COLOR =
+      new Color(237, 242, 247);
 
-    private final String viewName = "task table";
-    private final TaskTableViewModel taskTableViewModel;
-    private final CreateTaskViewModel createTaskViewModel;
-    private final EditTaskViewModel editTaskViewModel;
+  private final String viewName = "task table";
+  private final TaskTableViewModel taskTableViewModel;
+  private final CreateTaskViewModel createTaskViewModel;
+  private final EditTaskViewModel editTaskViewModel;
 
-    private final JPanel tasksPanel = new JPanel();
-    private final JButton createButton =
-            new JButton("Create Task");
-    private final JButton backButton = new JButton("Back");
-    private final JButton trashButton= new JButton("Trash");
-    private Runnable onBack = () -> {};
-    private Runnable onCreateTask = () -> {};
-    private Runnable onEditTask = () -> {};
-    private java.util.function.Consumer<Task> onOpenPolls = task -> {};
-    private java.util.function.Consumer<String> onOpenTrash = groupId -> {};
-    private java.util.function.Consumer<Task> onOpenAttachments =
-            task -> {};
+  private final JPanel tasksPanel = new JPanel();
+  private final JButton createButton =
+      new JButton("Create Task");
+  private final JButton backButton = new JButton("Back");
+  private final JButton trashButton = new JButton("Trash");
+  private Runnable onBack = () -> {
+  };
+  private Runnable onCreateTask = () -> {
+  };
+  private Runnable onEditTask = () -> {
+  };
+  private java.util.function.Consumer<Task> onOpenPolls = task -> {
+  };
+  private java.util.function.Consumer<String> onOpenTrash = groupId -> {
+  };
+  private java.util.function.Consumer<Task> onOpenAttachments =
+      task -> {
+      };
 
-    public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
-                         EditTaskViewModel editTaskViewModel) {
+  public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
+                       EditTaskViewModel editTaskViewModel) {
 
-        this.taskTableViewModel = taskTableViewModel;
-        this.createTaskViewModel = createTaskViewModel;
-        this.editTaskViewModel = editTaskViewModel;
-
-
-        this.taskTableViewModel.addListener(this);
-
-        JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
-
-        header.setBackground(HEADER_COLOR);
-
-        header.add(new JLabel("Task Name"));
-        header.add(new JLabel("Description"));
-        header.add(new JLabel("Status"));
-        header.add(new JLabel("Deadline"));
-        header.add(new JLabel("Location"));
-        header.add(new JLabel("Members"));
-        header.add(new JLabel("Edit"));
-        header.add(new JLabel("Polls"));
-        header.add(new JLabel("Attachments"));
-
-        header.setPreferredSize(new Dimension(0, 35));
-
-        this.setLayout(new BorderLayout());
-        tasksPanel.setLayout(
-                new BoxLayout(tasksPanel, BoxLayout.Y_AXIS)
-        );
-        JScrollPane scrollPane = new JScrollPane(tasksPanel);
-        scrollPane.setColumnHeaderView(header);
-
-        scrollPane.getVerticalScrollBar().setUI(
-                new BasicScrollBarUI() {
-                    @Override
-                    protected void configureScrollBarColors() {
-                        this.thumbColor = SCROLL_THUMB_COLOR;
-                        this.trackColor = SCROLL_TRACK_COLOR;
-                    }
-                }
-        );
-
-        scrollPane.getHorizontalScrollBar().setUI(
-                new BasicScrollBarUI() {
-                    @Override
-                    protected void configureScrollBarColors() {
-                        this.thumbColor = SCROLL_THUMB_COLOR;
-                        this.trackColor = SCROLL_TRACK_COLOR;
-                    }
-                }
-        );
+    this.taskTableViewModel = taskTableViewModel;
+    this.createTaskViewModel = createTaskViewModel;
+    this.editTaskViewModel = editTaskViewModel;
 
 
+    this.taskTableViewModel.addListener(this);
 
+    JPanel header = new JPanel(new GridLayout(1, 9, 6, 0));
 
-        this.add(scrollPane, BorderLayout.CENTER);
-        JPanel topPanel = new JPanel(new BorderLayout());
+    header.setBackground(HEADER_COLOR);
 
-        JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    header.add(new JLabel("Task Name"));
+    header.add(new JLabel("Description"));
+    header.add(new JLabel("Status"));
+    header.add(new JLabel("Deadline"));
+    header.add(new JLabel("Location"));
+    header.add(new JLabel("Members"));
+    header.add(new JLabel("Edit"));
+    header.add(new JLabel("Polls"));
+    header.add(new JLabel("Attachments"));
 
-        createButton.setPreferredSize(new Dimension(150, 30));
-        centerPanel.add(createButton);
+    header.setPreferredSize(new Dimension(0, 35));
 
-        topPanel.add(backButton, BorderLayout.WEST);
-        topPanel.add(createButton, BorderLayout.CENTER);
-        topPanel.add(trashButton, BorderLayout.EAST);
+    this.setLayout(new BorderLayout());
+    tasksPanel.setLayout(
+        new BoxLayout(tasksPanel, BoxLayout.Y_AXIS)
+    );
+    JScrollPane scrollPane = new JScrollPane(tasksPanel);
+    scrollPane.setColumnHeaderView(header);
 
-        this.add(topPanel, BorderLayout.NORTH);
-
-        createButton.setBackground(HEADER_COLOR);
-        createButton.setOpaque(true);
-        createButton.setBorderPainted(false);
-        createButton.setForeground(Color.BLACK);
-
-        this.setBackground(Color.WHITE);
-        tasksPanel.setBackground(Color.WHITE);
-
-        scrollPane.getViewport().setBackground(Color.WHITE);
-
-        createButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent evt) {
-                openCreateTask();
-            }
-        });
-        backButton.addActionListener(evt -> onBack.run());
-        trashButton.addActionListener(evt -> onOpenTrash.accept(taskTableViewModel.getState().getGroupId()));
-
-        refreshTable();
-    }
-
-    @Override
-    public void stateChanged() {
-        refreshTable();
-
-    }
-
-    private void refreshTable() {
-
-        tasksPanel.removeAll();
-
-        String selectedGroupId = taskTableViewModel.getState().getGroupId();
-
-
-        for (Task task : taskTableViewModel.getState().getTasks()) {
-            if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
-                tasksPanel.add(createTaskRow(task));
-            }
-
-            //tasksPanel.revalidate();
-            //tasksPanel.repaint();
+    scrollPane.getVerticalScrollBar().setUI(
+        new BasicScrollBarUI() {
+          @Override
+          protected void configureScrollBarColors() {
+            this.thumbColor = SCROLL_THUMB_COLOR;
+            this.trackColor = SCROLL_TRACK_COLOR;
+          }
         }
-        tasksPanel.revalidate();
-        tasksPanel.repaint();
+    );
+
+    scrollPane.getHorizontalScrollBar().setUI(
+        new BasicScrollBarUI() {
+          @Override
+          protected void configureScrollBarColors() {
+            this.thumbColor = SCROLL_THUMB_COLOR;
+            this.trackColor = SCROLL_TRACK_COLOR;
+          }
+        }
+    );
+
+
+    this.add(scrollPane, BorderLayout.CENTER);
+    JPanel topPanel = new JPanel(new BorderLayout());
+
+    JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+
+    createButton.setPreferredSize(new Dimension(150, 30));
+    centerPanel.add(createButton);
+
+    topPanel.add(backButton, BorderLayout.WEST);
+    topPanel.add(createButton, BorderLayout.CENTER);
+    topPanel.add(trashButton, BorderLayout.EAST);
+
+    this.add(topPanel, BorderLayout.NORTH);
+
+    createButton.setBackground(HEADER_COLOR);
+    createButton.setOpaque(true);
+    createButton.setBorderPainted(false);
+    createButton.setForeground(Color.BLACK);
+
+    this.setBackground(Color.WHITE);
+    tasksPanel.setBackground(Color.WHITE);
+
+    scrollPane.getViewport().setBackground(Color.WHITE);
+
+    createButton.addActionListener(new ActionListener() {
+      @Override
+      public void actionPerformed(ActionEvent evt) {
+        openCreateTask();
+      }
+    });
+    backButton.addActionListener(evt -> onBack.run());
+    trashButton.addActionListener(evt -> onOpenTrash.accept(taskTableViewModel.getState().getGroupId()));
+
+    refreshTable();
+  }
+
+  @Override
+  public void stateChanged() {
+    refreshTable();
+
+  }
+
+  private void refreshTable() {
+
+    tasksPanel.removeAll();
+
+    String selectedGroupId = taskTableViewModel.getState().getGroupId();
+
+
+    for (Task task : taskTableViewModel.getState().getTasks()) {
+      if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
+        tasksPanel.add(createTaskRow(task));
+      }
+
+      //tasksPanel.revalidate();
+      //tasksPanel.repaint();
     }
+    tasksPanel.revalidate();
+    tasksPanel.repaint();
+  }
 
 
   private JPanel createTaskRow(Task task) {
@@ -195,11 +199,11 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
     JButton attachmentButton = new JButton("Attachments");
 
-        attachmentButton.addActionListener(
-                evt -> onOpenAttachments.accept(task)
-        );
+    attachmentButton.addActionListener(
+        evt -> onOpenAttachments.accept(task)
+    );
 
-        row.add(attachmentButton);
+    row.add(attachmentButton);
 
 
     return row;

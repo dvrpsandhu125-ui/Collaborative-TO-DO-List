@@ -1,11 +1,16 @@
 package interface_adapters.creating_editing_task;
 
-import entity.User;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents the current state of the edit task view.
+ *
+ * <p>Stores task information, available group members, assigned members,
+ * and validation errors. Supports saving and restoring previous states
+ * through the Memento design pattern.
+ */
 public class EditTaskState {
 
   private String groupId;
@@ -91,10 +96,20 @@ public class EditTaskState {
     this.error = error;
   }
 
+  /**
+   * Creates a memento containing a snapshot of the current editable task information.
+   *
+   * @return a memento representing the current editable task information
+   */
   public EditTaskMemento createMemento() {
     return new EditTaskMemento(this);
   }
 
+  /**
+   * Restores editable task information from a previously saved memento.
+   *
+   * @param memento the memento containing the previous editable task information
+   */
   public void restoreMemento(EditTaskMemento memento) {
     this.taskName = memento.getTaskName();
     this.description = memento.getDescription();

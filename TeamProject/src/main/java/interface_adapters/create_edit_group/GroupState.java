@@ -5,6 +5,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Represents the current state of the group management view.
+ *
+ * <p>Stores group information, membership details, error messages,
+ * and unsaved group name changes.
+ *
+ * <p>Supports the Memento design pattern for restoring draft group names.
+ */
 public class GroupState {
   private String username = "";                 // logged-in user
   private String groupId = "";                  // group being invited to
@@ -62,10 +70,20 @@ public class GroupState {
     this.draftGroupNames = new LinkedHashMap<>(draftGroupNames);
   }
 
+  /**
+   * Creates a snapshot of the current draft group names.
+   *
+   * @return a memento containing the current draft group names
+   */
   public GroupMemento createMemento() {
     return new GroupMemento(this);
   }
 
+  /**
+   * Restores the draft group names from a previously saved memento.
+   *
+   * @param memento the memento containing the previous draft group names
+   */
   public void restoreMemento(GroupMemento memento) {
     this.draftGroupNames = memento.getDraftGroupNames();
   }

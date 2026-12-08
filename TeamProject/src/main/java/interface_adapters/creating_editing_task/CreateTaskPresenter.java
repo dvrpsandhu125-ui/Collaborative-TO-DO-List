@@ -4,6 +4,12 @@ import entity.Task;
 import use_case.create_editing_task.creating_task.CreateTaskOutputBoundary;
 import use_case.create_editing_task.creating_task.CreateTaskOutputData;
 
+/**
+ * Presents the results of the creating task use case.
+ *
+ * <p>Updates the task table and resets the creating task state upon successful
+ * task creation, or displays an error message if the operation fails.
+ */
 public class CreateTaskPresenter implements CreateTaskOutputBoundary {
 
   private final TaskTableViewModel taskViewModel;
@@ -12,8 +18,15 @@ public class CreateTaskPresenter implements CreateTaskOutputBoundary {
   private Runnable onSuccess = () -> {
   };
 
-
-  public CreateTaskPresenter(TaskTableViewModel taskViewModel, CreateTaskViewModel createTaskViewModel, Task task) {
+  /**
+   * Constructs a presenter for the creating task use case.
+   *
+   * @param taskViewModel the view model for the task table
+   * @param createTaskViewModel the view model for creating tasks
+   * @param task the task entity provided to the presenter
+   */
+  public CreateTaskPresenter(TaskTableViewModel taskViewModel,
+                             CreateTaskViewModel createTaskViewModel, Task task) {
     this.taskViewModel = taskViewModel;
     this.createTaskViewModel = createTaskViewModel;
     this.task = task;

@@ -1,20 +1,17 @@
 package interface_adapters.login;
 
+import data_access.FileUserDataAccessObject;
+import entity.User;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.logged_in.LoggedInState;
 import interface_adapters.logged_in.LoggedInViewModel;
+import interface_adapters.manage_dashboard.DashboardState;
 import interface_adapters.manage_dashboard.DashboardViewModel;
 import interface_adapters.manage_dashboard.EditProfileViewModel;
-import interface_adapters.manage_dashboard.DashboardState;
-import data_access.FileUserDataAccessObject;
+import java.util.Map;
 import use_case.create_edit_group.GroupDataAccessInterface;
-import interface_adapters.manage_dashboard.EditProfileState;
 import use_case.login.LoginOutputBoundary;
 import use_case.login.LoginOutputData;
-
-import entity.User;
-
-import java.util.Map;
 
 /**
  * The Presenter for the Login Use Case.
@@ -29,6 +26,17 @@ public class LoginPresenter implements LoginOutputBoundary {
   private final DashboardViewModel dashboardViewModel;
   private final GroupDataAccessInterface groupDataAccessObject;
 
+  /**
+   * Constructs a presenter for the login use case.
+   *
+   * @param viewManagerModel the model responsible for view navigation
+   * @param loggedInViewModel the view model for the logged-in user
+   * @param loginViewModel the view model for the login view
+   * @param editProfileViewModel the view model for editing user profiles
+   * @param userDataAccessObject the data access object for retrieving users
+   * @param dashboardViewModel the view model for the dashboard
+   * @param groupDataAccessObject the data access interface for retrieving groups
+   */
   public LoginPresenter(ViewManagerModel viewManagerModel,
                         LoggedInViewModel loggedInViewModel,
                         LoginViewModel loginViewModel,

@@ -1,10 +1,15 @@
 package interface_adapters.creating_editing_task;
 
 import entity.Task;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents the current state of the task table view.
+ *
+ * <p>Stores the selected group, its available members, and the tasks
+ * displayed in the task table.
+ */
 public class TaskTableState {
   private String groupId;
   private List<Task> tasks = new ArrayList<>();
@@ -22,6 +27,11 @@ public class TaskTableState {
     return tasks;
   }
 
+  /**
+   * Replaces an existing task with the updated task matching its identifier.
+   *
+   * @param task the updated task
+   */
   public void updateTask(Task task) {
     for (int i = 0; i < tasks.size(); i++) {
       if (tasks.get(i).getTaskId() == task.getTaskId()) {
@@ -31,6 +41,11 @@ public class TaskTableState {
     }
   }
 
+  /**
+   * Adds a task to the task table state.
+   *
+   * @param task the task to add
+   */
   public void addTask(Task task) {
     tasks.add(task);
   }
