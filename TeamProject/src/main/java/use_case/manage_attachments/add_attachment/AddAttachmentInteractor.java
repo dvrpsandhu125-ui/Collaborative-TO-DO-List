@@ -74,18 +74,17 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
     }
   }
 
-  private void upload(AddAttachmentInputData inputData, Group group, File file) {
-    final StoredFile stored;
-    try {
-      stored = storage.upload(file, "todo/" + group.getId());
-    } catch (StorageUnavailableException e) {
-      presenter.prepareFailView(
-              "File storage is not set up on this computer, so files cannot be attached.");
-      return;
-    } catch (StorageException e) {
-      presenter.prepareFailView("Upload failed. Please try again.");
-      return;
-    }
+    private void upload(AddAttachmentInputData inputData, Group group, File file) {
+        final StoredFile stored;
+        try {
+            stored = storage.upload(file, "todo/" + group.getId());
+        } catch (StorageUnavailableException e) {
+            presenter.prepareFailView("Project file storage is unavailable. Contact the project team.");
+            return;
+        } catch (StorageException e) {
+            presenter.prepareFailView("Upload failed. Please try again.");
+            return;
+        }
 
     final Attachment attachment = new Attachment(
             inputData.getTaskId(), group.getId(), file.getName(),
