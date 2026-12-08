@@ -471,7 +471,9 @@ public class AppBuilder {
                 User user = userDataAccessObject.getByUsername(member);
 
                 if (user != null) {
-                    javax.swing.JPanel memberPanel = new javax.swing.JPanel();
+                    javax.swing.JPanel memberPanel = new javax.swing.JPanel(
+                            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT)
+                    );
 
                     javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
                     colorCircle.setOpaque(true);
@@ -485,16 +487,21 @@ public class AppBuilder {
                     memberPanel.add(colorCircle);
                     memberPanel.add(nameLabel);
 
+                    memberPanel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
                     membersPanel.add(memberPanel);
+                    memberPanel.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 35));
                 }
             }
 
-            javax.swing.JOptionPane.showMessageDialog(
-                    frame,
-                    membersPanel,
-                    "Group Members",
-                    javax.swing.JOptionPane.PLAIN_MESSAGE
+            javax.swing.JDialog dialog = new javax.swing.JDialog(
+                    frame, "Group Members", false
             );
+
+            dialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            dialog.add(membersPanel);
+            dialog.setSize(300, 250);
+            dialog.setLocationRelativeTo(frame);
+            dialog.setVisible(true);
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
