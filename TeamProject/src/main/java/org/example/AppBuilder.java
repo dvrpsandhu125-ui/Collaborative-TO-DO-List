@@ -74,7 +74,7 @@ import entity.UserFactory;
 import entity.Group;
 
 import view.*;
-import view.trash.TrashView;
+import view.TrashView;
 import view.AttachmentsPanel;
 import data_access.CloudinaryFileStorage;
 import data_access.HttpFileDownloader;
