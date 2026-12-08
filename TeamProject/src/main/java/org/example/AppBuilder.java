@@ -463,7 +463,8 @@ public class AppBuilder {
 
         manageGroupsView.setOnOpenTasks(groupId -> {
             taskTableViewModel.getState().setGroupId(groupId);
-            taskTableViewModel.notifyStateChanged();
+
+            trashController.showTrash(groupId);
 
             groupNavigator.navigateTo("task table");
         });
