@@ -122,7 +122,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
               documentListenerHelper();
             }
           });
-      JButton invite = new JButton("Invite");
+      JButton invite = new JButton("Add");
       JButton leave = new JButton("Leave");
       JButton openTasks = new JButton("Open Tasks");
       openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
