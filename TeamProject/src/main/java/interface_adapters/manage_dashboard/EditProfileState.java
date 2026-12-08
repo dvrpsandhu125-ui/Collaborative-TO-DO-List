@@ -1,5 +1,11 @@
 package interface_adapters.manage_dashboard;
 
+/**
+ * Represents the current state of the edit profile view.
+ *
+ * <p>Stores user profile information, validation errors, and draft changes.
+ * Supports saving and restoring draft changes through the Memento design pattern.
+ */
 public class EditProfileState {
 
   private String userId = "";
@@ -14,6 +20,11 @@ public class EditProfileState {
   private String draftName = "";
   private String draftColor = "";
 
+  /**
+   * Constructs a copy of an existing edit profile state.
+   *
+   * @param copy the edit profile state to copy
+   */
   public EditProfileState(EditProfileState copy) {
     userId = copy.userId;
     username = copy.username;
@@ -27,11 +38,12 @@ public class EditProfileState {
     draftColor = copy.draftColor;
   }
 
+  /**
+   * Constructs an edit profile state with default field values.
+   */
   public EditProfileState() {
   }
 
-
-  // UserId, Name, Password, Color
   public void setUserId(String userId) {
     this.userId = userId;
   }
@@ -56,8 +68,6 @@ public class EditProfileState {
     return color;
   }
 
-
-  // Error messages
   public void setUserIdError(String userIdError) {
     this.userIdError = userIdError;
   }
@@ -90,10 +100,20 @@ public class EditProfileState {
     return colorError;
   }
 
+  /**
+   * Creates a memento containing a snapshot of the current draft profile information.
+   *
+   * @return a memento representing the current draft profile information
+   */
   public EditProfileMemento createMemento() {
     return new EditProfileMemento(this);
   }
 
+  /**
+   * Restores draft profile information from a previously saved memento.
+   *
+   * @param memento the memento containing the previous draft profile information
+   */
   public void restoreMemento(EditProfileMemento memento) {
     this.draftName = memento.getUsername();
     this.draftColor = memento.getColor();
