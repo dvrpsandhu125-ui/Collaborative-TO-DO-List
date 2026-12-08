@@ -15,24 +15,18 @@ Plans, especially in group environments, often get lost because they're communic
 A collaborative To-Do list where users can add, modify, and update tasks that groups would like done together. 
 
 ---
+
 ## User Stories
-1. As a new user, I want to create a new account so that I can access the application. 
-2. As a returning user, I want to log in to my account so that I can access my groups and events. 
-3. As a user, I want to customize my username and profile picture, so that other users can recognise me.
-
-4. As a group member, I want to manage the groups that I belong to, such as editing group information or leaving a group, so that I can keep my groups organized and relevant to me.
-
-5. As a group member, I want to create a task with a name, description(it has character limit), and optional features such as a deadline, location, assigned roles, task status, and file attachment, so that my group members can view the task details, track deadlines, access relevant resources, and understand who is responsible for the task.
-
-6. As a group member, I want to edit the task such as name, description, and optional features such as a deadline, location, assigned roles, and task status, and file attachment, so that I can keep the task information up to date and ensure that all group members can see the changes.
-
-7. As a group member, I want to delete an existing task, so that the rest of my group can see it is removed from the group list.
-
-8. As a group member, I want to recover a task from trash, so that the rest of my group can see it is back in the group.
-
-9. As a group member, I want to have a poll for deadline, so that we can decide which date is preferable for other group members.
-
-10. As a user, I want to undo my most recent unsaved change so that I can recover from accidental edits without re-entering information.
+1. As a returning user, I want to log in to my account so that I can access my groups and tasks.
+2. As a user, I want to customize my username and profile colour so that other users can identify me.
+3. As a user, I want to be able to edit my password so that I feel good about my account’s security.
+4. As a logged-in user, I want to be able to see all the groups I am in on one home screen, so that I can easily access a group’s tasks.
+5. As a group member, I want to manage the groups that I belong to so that my groups stay relevant and organized.
+6. As a group member, I want to create and edit a task with important details so that my group can understand the task I propose to have completed. 
+7. As a group member, I want to delete an existing task so that the rest of my group can see it is removed from the group list.
+8. As a group member, I want to recover a task from trash so that the rest of my group can see it is back in the group.
+9. As a group member, I want to vote for a deadline so that we can decide which date is preferable for other group members.
+10. As a group member, I want the option to add and save attachments per task so that all group members are well-informed about task details.
 
 ---
 ## Use Cases
