@@ -202,9 +202,6 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         row.add(attachmentButton);
 
-    JButton filesButton = new JButton("Files");
-    filesButton.addActionListener(evt -> onOpenAttachments.accept(task));
-    row.add(filesButton);
 
     return row;
   }

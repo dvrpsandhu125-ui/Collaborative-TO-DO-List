@@ -376,8 +376,7 @@ public class AppBuilder {
 
             state.getRows().clear();
 
-            for (entity.Attachment attachment :
-                    attachmentDataAccessObject.getByTaskId(task.getTask_id())) {
+            for (entity.Attachment attachment : attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTask_id())) {
 
                 state.getRows().add(
                         new AttachmentState.Row(

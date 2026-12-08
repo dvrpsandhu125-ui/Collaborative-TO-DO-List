@@ -48,7 +48,7 @@ public class CloudinaryFileStorage implements FileStorageGateway {
           (String) result.get("resource_type"),
           ((Number) result.get("bytes")).longValue());
     } catch (IOException | RuntimeException e) {
-      throw new StorageException("Cloudinary upload failed", e);
+      throw new StorageException("Cloudinary upload failed", null);
     }
   }
 
@@ -64,7 +64,7 @@ public class CloudinaryFileStorage implements FileStorageGateway {
     try {
       cloudinary.uploader().destroy(publicId, ObjectUtils.asMap("resource_type", resourceType));
     } catch (IOException | RuntimeException e) {
-      throw new StorageException("Cloudinary delete failed", e);
+      throw new StorageException("Cloudinary delete failed", null);
     }
   }
 }

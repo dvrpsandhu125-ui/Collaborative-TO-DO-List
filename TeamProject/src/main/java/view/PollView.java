@@ -34,8 +34,25 @@ public class PollView extends JPanel {
 
     buttonGroup = new ButtonGroup();
 
+    JPanel headerPanel = new JPanel();
+    headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
+
     JLabel title = new JLabel("Availability Poll");
-    add(title, BorderLayout.NORTH);
+    headerPanel.add(title);
+
+    if (poll.isClosed() && poll.getConfirmedOption() != null) {
+      JLabel confirmedLabel = new JLabel(
+              "Confirmed Date & Time: " +
+                      poll.getConfirmedOption().getDateTime().toString()
+      );
+
+      confirmedLabel.setForeground(new Color(0, 128, 0));
+      confirmedLabel.setFont(new Font("Arial", Font.BOLD, 16));
+
+      headerPanel.add(confirmedLabel);
+    }
+
+    add(headerPanel, BorderLayout.NORTH);
 
     PollOption previousVote = poll.getUserVote(user);
     for (PollOption option : poll.getOptions()) {
