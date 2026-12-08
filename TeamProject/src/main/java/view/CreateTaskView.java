@@ -1,26 +1,40 @@
 package view;
 
-import entity.User;
 import interface_adapters.creating_editing_task.CreateTaskController;
 import interface_adapters.creating_editing_task.CreateTaskState;
 import interface_adapters.creating_editing_task.CreateTaskViewModel;
 import interface_adapters.creating_editing_task.CreateTaskViewModelListener;
-import org.jdatepicker.JDatePicker;
-import org.jdatepicker.LocalDateModel;
-
-import javax.swing.*;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.util.Objects;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Objects;
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
+/**
+ * Provides the interface for creating a new task.
+ *
+ * <p>Allows users to enter task details, assign group members,
+ * submit the task creation request, and receive validation feedback.
+ */
 public class CreateTaskView extends JPanel implements ActionListener, CreateTaskViewModelListener {
 
   private static final Color FIELD_COLOR =
@@ -36,7 +50,7 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
   private final JTextField nameField = new JTextField(20);
   private final JTextArea descriptionField = new JTextArea(5, 20);
   private final JComboBox<String> statusBox =
-      new JComboBox<>(new String[]{
+      new JComboBox<>(new String[] {
           "",
           "Not Started",
           "In Progress",
@@ -52,6 +66,11 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
   private final JButton cancelButton = new JButton("Cancel");
   private Runnable onCancel;
 
+  /**
+   * Constructs the create task view and initializes its components.
+   *
+   * @param createTaskViewModel the view model responsible for task creation state
+   */
   public CreateTaskView(CreateTaskViewModel createTaskViewModel) {
 
     this.createTaskViewModel = createTaskViewModel;
@@ -287,16 +306,15 @@ public class CreateTaskView extends JPanel implements ActionListener, CreateTask
     }
   }
 
+  @Override
   public void actionPerformed(ActionEvent evt) {
     System.out.println("Click " + evt.getActionCommand());
   }
-
 
   @Override
   public void stateChanged() {
     setFields(createTaskViewModel.getState());
     errorLabel.setText(createTaskViewModel.getState().getError());
-
   }
 
   private void setFields(CreateTaskState state) {

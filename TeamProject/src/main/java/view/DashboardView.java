@@ -1,24 +1,37 @@
 package view;
 
-import interface_adapters.switch_groups.SwitchGroupsController;
-
 import interface_adapters.manage_dashboard.DashboardState;
 import interface_adapters.manage_dashboard.DashboardViewModel;
-
 import interface_adapters.manage_dashboard.DashboardViewModelListener;
-
-import javax.swing.*;
-import java.awt.*;
+import interface_adapters.switch_groups.SwitchGroupsController;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dialog;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Map;
 import java.util.function.Consumer;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 
 /**
- * The View for the Switch Groups Use Case.
- * Note: The dashboard itself is where you can switch groups!
+ * Provides the dashboard interface for managing and switching groups.
+ *
+ * <p>Allows users to access their groups, edit their profile,
+ * manage groups, and log out.
  */
-
 public class DashboardView extends JPanel implements ActionListener, DashboardViewModelListener {
 
   private static final String ADD_GROUP_COMMAND = "add group";
@@ -44,6 +57,11 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
   private final JButton manageGroupsButton = new JButton("Manage groups");
   private final JButton logoutButton = new JButton("Logout");
 
+  /**
+   * Constructs the dashboard view and initializes its components.
+   *
+   * @param dashboardViewModel the view model responsible for managing dashboard state
+   */
   public DashboardView(DashboardViewModel dashboardViewModel) {
     this.dashboardViewModel = dashboardViewModel;
     dashboardViewModel.addListener(this);
@@ -105,8 +123,11 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     final String color = state.getColor();
     if (color != null && !color.isEmpty()) {
       // Escape < > & so a username can't break the HTML
-      final String safeName = rawName.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
-      welcomeLabel.setText("<html>Welcome, <font color='" + color + "'>" + safeName + "</font>!</html>");
+      final String safeName = rawName.replace("&", "&amp;").replace("<",
+          "&lt;").replace(">", "&gt;");
+      welcomeLabel.setText("<html>Welcome, <font color='" + color + "'>"
+          +
+          safeName + "</font>!</html>");
     } else {
       welcomeLabel.setText("Welcome, " + rawName + "!");
     }
@@ -157,7 +178,8 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
    */
   private void openEditProfile() {
     final Window owner = SwingUtilities.getWindowAncestor(this);
-    final JDialog dialog = new JDialog(owner, "Edit profile", Dialog.ModalityType.APPLICATION_MODAL);
+    final JDialog dialog = new JDialog(owner, "Edit profile",
+        Dialog.ModalityType.APPLICATION_MODAL);
     editProfileView.loadCurrentProfile();
     dialog.setContentPane(new Gradient(new java.awt.BorderLayout()));
     UIStyle.applyTo(editProfileView);

@@ -4,10 +4,23 @@ import interface_adapters.create_edit_group.GroupController;
 import interface_adapters.create_edit_group.GroupState;
 import interface_adapters.create_edit_group.GroupViewModel;
 import interface_adapters.create_edit_group.GroupViewModelListener;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
 
-import javax.swing.*;
-import java.awt.*;
-
+/**
+ * Displays the interface for adding members to a group.
+ *
+ * <p>Allows users to add members by username, view existing group members,
+ * and receive feedback on membership operations.
+ */
 public class AddMembersView extends JPanel implements GroupViewModelListener {
   private final String viewName = "invite members";
   private final GroupViewModel viewModel;
@@ -18,9 +31,14 @@ public class AddMembersView extends JPanel implements GroupViewModelListener {
   private final JTextField usernameField = new JTextField(15);
   private final DefaultListModel<String> membersModel = new DefaultListModel<>();
   private final JLabel errorLabel = new JLabel(" ");
-  private final JButton backButton = new JButton("\u2190 Back");
+  private final JButton backButton = new JButton("← Back");
   private final JButton addButton = new JButton("Add");
 
+  /**
+   * Constructs the add members view and initializes its components.
+   *
+   * @param viewModel the view model responsible for managing group state
+   */
   public AddMembersView(GroupViewModel viewModel) {
     this.viewModel = viewModel;
     viewModel.addListener(this);

@@ -1,20 +1,33 @@
 package view;
 
+import entity.Task;
+import interface_adapters.creating_editing_task.CreateTaskState;
+import interface_adapters.creating_editing_task.CreateTaskViewModel;
+import interface_adapters.creating_editing_task.EditTaskState;
 import interface_adapters.creating_editing_task.EditTaskViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModelListener;
-import interface_adapters.creating_editing_task.CreateTaskViewModel;
-import interface_adapters.creating_editing_task.CreateTaskState;
-import interface_adapters.creating_editing_task.EditTaskState;
-import entity.Task;
-
-import javax.swing.*;
-import javax.swing.plaf.basic.BasicScrollBarUI;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 
+/**
+ * Displays the tasks associated with the currently selected group.
+ *
+ * <p>Allows users to create and edit tasks, access availability polls
+ * and attachments, and navigate to the trash view.
+ */
 public class TaskTableView extends JPanel implements TaskTableViewModelListener {
 
   private static final Color HEADER_COLOR =
@@ -50,7 +63,15 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
       task -> {
       };
 
-  public TaskTableView(TaskTableViewModel taskTableViewModel, CreateTaskViewModel createTaskViewModel,
+  /**
+   * Constructs the task table view and initializes its components.
+   *
+   * @param taskTableViewModel the view model responsible for the task table state
+   * @param createTaskViewModel the view model for creating tasks
+   * @param editTaskViewModel the view model for editing tasks
+   */
+  public TaskTableView(TaskTableViewModel taskTableViewModel,
+                       CreateTaskViewModel createTaskViewModel,
                        EditTaskViewModel editTaskViewModel) {
 
     this.taskTableViewModel = taskTableViewModel;
@@ -135,7 +156,8 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
       }
     });
     backButton.addActionListener(evt -> onBack.run());
-    trashButton.addActionListener(evt -> onOpenTrash.accept(taskTableViewModel.getState().getGroupId()));
+    trashButton.addActionListener(evt ->
+        onOpenTrash.accept(taskTableViewModel.getState().getGroupId()));
 
     refreshTable();
   }
@@ -154,17 +176,14 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
 
     for (Task task : taskTableViewModel.getState().getTasks()) {
-      if (selectedGroupId != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
+      if (selectedGroupId
+          != null && selectedGroupId.equals(task.getGroupId()) && !task.isDeleted()) {
         tasksPanel.add(createTaskRow(task));
       }
-
-      //tasksPanel.revalidate();
-      //tasksPanel.repaint();
     }
     tasksPanel.revalidate();
     tasksPanel.repaint();
   }
-
 
   private JPanel createTaskRow(Task task) {
 

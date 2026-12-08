@@ -1,18 +1,21 @@
 package view;
 
-import interface_adapters.poll.presenters.ClosePollController;
 import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.User;
-
-import javax.swing.*;
-import java.awt.*;
+import interface_adapters.poll.presenters.ClosePollController;
+import java.awt.BorderLayout;
 import java.util.List;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
 /**
  * Provides the interface for closing an availability poll.
- * <p>
- * Allows the poll creator to select and confirm one of the
+ *
+ * <p>Allows the poll creator to select and confirm one of the
  * available options as the final scheduled date and time.
  */
 public class ClosePollView extends JPanel {
@@ -25,7 +28,17 @@ public class ClosePollView extends JPanel {
 
   private final Runnable onPollClosed;
 
-  public ClosePollView(AvailabilityPoll poll, User user, ClosePollController controller, Runnable onPollClosed) {
+  /**
+   * Constructs the close poll view and initializes its components.
+   *
+   * @param poll the availability poll to close
+   * @param user the user requesting to close the poll
+   * @param controller the controller for the close poll use case
+   * @param onPollClosed the callback to execute after closing the poll
+   */
+
+  public ClosePollView(AvailabilityPoll poll, User user, ClosePollController controller,
+                       Runnable onPollClosed) {
     this.poll = poll;
     this.user = user;
     this.controller = controller;

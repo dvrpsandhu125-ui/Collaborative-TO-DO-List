@@ -1,28 +1,43 @@
 package view;
 
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
 import interface_adapters.manage_dashboard.EditColorController;
 import interface_adapters.manage_dashboard.EditNameController;
 import interface_adapters.manage_dashboard.EditPasswordController;
-
 import interface_adapters.manage_dashboard.EditProfileState;
 import interface_adapters.manage_dashboard.EditProfileViewModel;
-
 import interface_adapters.manage_dashboard.EditProfileViewModelListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.Window;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.Icon;
+import javax.swing.JButton;
+import javax.swing.JColorChooser;
+import javax.swing.JDialog;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
+import javax.swing.SwingUtilities;
 import javax.swing.colorchooser.AbstractColorChooserPanel;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  * The View for the Edit Profile Use Case.
  */
-public class EditProfileView extends JPanel implements ActionListener, EditProfileViewModelListener {
+public class EditProfileView extends JPanel
+    implements ActionListener, EditProfileViewModelListener {
 
   private final EditProfileViewModel editProfileViewModel;
   private final JTextField editUsernameInputField = new JTextField(15);
@@ -44,11 +59,16 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
   private final JButton cancelButton = new JButton("Cancel");
   private final JButton undoButton = new JButton("Undo");
 
+  /**
+   * Constructs the edit profile view and initializes its components.
+   *
+   * @param editProfileViewModel the view model responsible for profile editing state
+   */
   public EditProfileView(EditProfileViewModel editProfileViewModel) {
     this.editProfileViewModel = editProfileViewModel;
     editProfileViewModel.addListener(this);
 
-    editColorChooser.setChooserPanels(new AbstractColorChooserPanel[]{
+    editColorChooser.setChooserPanels(new AbstractColorChooserPanel[] {
         new PresetPalettePanel()
     });
 
@@ -270,7 +290,6 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
     updatingFields = false;
   }
 
-
   private static final Color[] PRESET_COLORS = {
       new Color(0x1C2541),
       new Color(0x1b3A5C),
@@ -356,8 +375,6 @@ public class EditProfileView extends JPanel implements ActionListener, EditProfi
       return null;
     }
   }
-
-  //Controllers
 
   public void setEditNameController(EditNameController controller) {
     this.editNameController = controller;
