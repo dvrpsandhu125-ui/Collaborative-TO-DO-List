@@ -66,7 +66,7 @@ public class AddAttachmentInteractor implements AddAttachmentInputBoundary {
         try {
             stored = storage.upload(file, "todo/" + group.getId());
         } catch (StorageUnavailableException e) {
-            presenter.prepareFailView("File storage is not set up on this computer, so files cannot be attached.");
+            presenter.prepareFailView("Project file storage is unavailable. Contact the project team.");
             return;
         } catch (StorageException e) {
             presenter.prepareFailView("Upload failed. Please try again.");

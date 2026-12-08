@@ -12,21 +12,23 @@ import use_case.manage_attachments.add_attachment.StoredFile;
 /**
  * Provides file storage services using Cloudinary.
  *
- * <p>Requires the CLOUDINARY_URL environment variable to be configured.
+ * <p>Uses the project’s public unsigned upload preset.
  */
+
 public class CloudinaryFileStorage implements FileStorageGateway {
   private final Cloudinary cloudinary;
-
+  private static final String CLOUD_NAME = "zuoa64fu";
+  private static final String UPLOAD_PRESET = "collaborative_todo_upload";
   /**
    * Initializes the Cloudinary file storage service.
    *
-   * @throws IllegalStateException if CLOUDINARY_URL is not configured
+   * @throws IllegalStateException if the project cloud name is not configured
    */
   public CloudinaryFileStorage() {
-    if (System.getenv("CLOUDINARY_URL") == null) {
-      throw new IllegalStateException("Set the CLOUDINARY_URL environment variable.");
+    if (CLOUD_NAME.startsWith("REPLACE_")) {
+      throw new IllegalStateException("Project upload preset is not configured.");
     }
-    this.cloudinary = new Cloudinary();     // reads CLOUDINARY_URL
+    this.cloudinary = new Cloudinary(ObjectUtils.asMap("cloud_name", CLOUD_NAME, "secure", true));
   }
   /**
    * Uploads a file to the specified Cloudinary folder.
@@ -40,13 +42,13 @@ public class CloudinaryFileStorage implements FileStorageGateway {
   @Override
   public StoredFile upload(File file, String folder) {
     try {
-      final Map<?, ?> result = cloudinary.uploader().upload(file,
-          ObjectUtils.asMap("resource_type", "auto", "folder", folder));
+      final Map<?, ?> result = cloudinary.uploader().unsignedUpload(file, UPLOAD_PRESET,
+              ObjectUtils.asMap("resource_type", "auto"));
       return new StoredFile(
-          (String) result.get("secure_url"),
-          (String) result.get("public_id"),
-          (String) result.get("resource_type"),
-          ((Number) result.get("bytes")).longValue());
+              (String) result.get("secure_url"),
+              (String) result.get("public_id"),
+              (String) result.get("resource_type"),
+              ((Number) result.get("bytes")).longValue());
     } catch (IOException | RuntimeException e) {
       throw new StorageException("Cloudinary upload failed", null);
     }
@@ -61,10 +63,7 @@ public class CloudinaryFileStorage implements FileStorageGateway {
    */
   @Override
   public void delete(String publicId, String resourceType) {
-    try {
-      cloudinary.uploader().destroy(publicId, ObjectUtils.asMap("resource_type", resourceType));
-    } catch (IOException | RuntimeException e) {
-      throw new StorageException("Cloudinary delete failed", null);
-    }
+    // Unsigned clients cannot destroy assets. Cleanup requires an authorized administrator.
+    throw new StorageException("Cloudinary cleanup requires an administrator.", null);
   }
 }
