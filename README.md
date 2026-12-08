@@ -299,6 +299,10 @@ When users make tasks in a group, each task has a “Files” button. This opens
 6. Open and click "Run 'App.main()'"
 
 ---
+### Default Test Accounts
+For convenient testing, demonstrations, and debugging, the application provides four default user accounts: `Alice`, `Bob`, `Charlie`, and `David`. Each account is initially created with the password `demo123`. These accounts allow testers to explore collaborative features without creating multiple accounts manually. They are intended for demonstration and testing only.
+
+---
 ## Notes
-Group 17 would like to thank Professor Jonathan Calver and our Lab TA for their guidance and support through the project!
+Group 17 would like to thank Professor Jonathan Calver and our Lab TAs for their guidance and support through the project!
 
