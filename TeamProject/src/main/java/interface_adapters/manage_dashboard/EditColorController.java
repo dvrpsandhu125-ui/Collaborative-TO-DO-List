@@ -17,7 +17,6 @@ public class EditColorController {
    * Executes the Edit Color Use Case.
    *
    * @param userId   the user ID whose color to change
-   * @param username the user whose color to change
    * @param color    the user's new color
    */
   public void execute(String userId, String color) {

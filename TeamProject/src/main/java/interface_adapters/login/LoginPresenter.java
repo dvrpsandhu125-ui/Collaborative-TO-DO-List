@@ -50,15 +50,18 @@ public class LoginPresenter implements LoginOutputBoundary {
     // On success, update the loggedInViewModel's state
     final LoggedInState loggedInState = loggedInViewModel.getState();
     loggedInState.setUsername(response.getUsername());
+
+    final User user = userDataAccessObject.get(response.getUserId());
+
     DashboardState dashboardState = dashboardViewModel.getState();
     dashboardState.setUsername(response.getUsername());
+    dashboardState.setColor(user.getColor());
 
     Map<String, String> userGroups =
         groupDataAccessObject.getGroupsForUser(response.getUsername());
 
     dashboardState.setGroups(userGroups);
     dashboardViewModel.notifyStateChanged();
-    final User user = userDataAccessObject.get(response.getUserId());
     editProfileViewModel.getState().setUserId(user.getUserId());
     editProfileViewModel.getState().setName(user.getName());
     editProfileViewModel.getState().setColor(user.getColor());

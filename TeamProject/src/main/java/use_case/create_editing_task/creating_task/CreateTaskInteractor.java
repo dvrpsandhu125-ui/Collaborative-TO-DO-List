@@ -4,7 +4,8 @@ import entity.Task;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 
 /**
- * Implements the Create Task use case.
+ * Handles the creation of tasks by validating input,
+ * saving tasks, and presenting the result.
  */
 public class CreateTaskInteractor implements CreateTaskInputBoundary {
   private final CreateTaskDataAccessInterface createTaskDataAccessObject;

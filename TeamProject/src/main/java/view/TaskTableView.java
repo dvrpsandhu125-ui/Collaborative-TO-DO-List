@@ -156,10 +156,11 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
                 tasksPanel.add(createTaskRow(task));
             }
 
-            tasksPanel.revalidate();
-            tasksPanel.repaint();
-
+            //tasksPanel.revalidate();
+            //tasksPanel.repaint();
         }
+        tasksPanel.revalidate();
+        tasksPanel.repaint();
     }
 
 

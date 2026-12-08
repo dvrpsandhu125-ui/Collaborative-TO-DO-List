@@ -74,7 +74,7 @@ import entity.UserFactory;
 import entity.Group;
 
 import view.*;
-import view.trash.TrashView;
+import view.TrashView;
 import view.AttachmentsPanel;
 import data_access.CloudinaryFileStorage;
 import data_access.HttpFileDownloader;
@@ -137,6 +137,7 @@ public class AppBuilder {
     private final EditTaskView editTaskView = new EditTaskView(editTaskViewModel);
 
     private final UserFactory userFactory = new UserFactory();
+    private String taskTableBackTarget = DashboardViewModel.VIEW_NAME;
 
     private final FileUserDataAccessObject userDataAccessObject =
             new FileUserDataAccessObject("users.csv", userFactory);
@@ -318,7 +319,10 @@ public class AppBuilder {
         dashboardView.setEditProfileView(editProfileView);
         dashboardView.setSwitchGroupsController(switchGroupsController);
         dashboardView.setOnLogout(() -> logoutController.execute());
-        dashboardView.setOnOpenGroup(groupId -> trashController.showTrash(groupId));
+        dashboardView.setOnOpenGroup(groupId -> {
+            taskTableBackTarget = DashboardViewModel.VIEW_NAME;
+            trashController.showTrash(groupId);
+        });
         editProfileView.setEditNameController(editNameController);
         editProfileView.setEditPasswordController(editPasswordController);
         editProfileView.setEditColorController(editColorController);
@@ -332,7 +336,7 @@ public class AppBuilder {
         editTaskPresenter.setOnSuccess(() -> groupNavigator.navigateTo("task table"));
         taskTableView.setOnCreateTask(() -> groupNavigator.navigateTo("create task"));
         taskTableView.setOnEditTask(() -> groupNavigator.navigateTo("edit task"));
-        taskTableView.setOnBack(() -> groupNavigator.navigateTo("Dashboard View"));
+        taskTableView.setOnBack(() -> groupNavigator.navigateTo(taskTableBackTarget));
         attachmentsPanel.setController(attachmentController);
 
 
@@ -390,7 +394,7 @@ public class AppBuilder {
 
             state.setMessage("", false);
             attachmentViewModel.fireStateChanged();
-
+            attachmentsPanel.setPreferredSize(new java.awt.Dimension(500, 380));
             javax.swing.JOptionPane.showMessageDialog(
                     frame,
                     attachmentsPanel,
@@ -505,7 +509,9 @@ public class AppBuilder {
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
+            taskTableBackTarget = manageGroupsView.getViewName();
             switchGroupsController.execute(groupId);
+            trashController.showTrash(groupId);
         });
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);

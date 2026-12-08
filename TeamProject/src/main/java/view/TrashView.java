@@ -1,4 +1,4 @@
-package view.trash;
+package view;
 
 import interface_adapters.trash.TrashController;
 import interface_adapters.trash.TrashItem;
