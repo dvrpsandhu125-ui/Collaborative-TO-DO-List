@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * The View for the Switch Groups Use Case.
@@ -32,6 +33,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
   private Runnable onManageGroups = () -> {
   };
   private Runnable onLogout = () -> {
+  };
+
+  private Consumer<String> onOpenGroup = groupId -> {
   };
 
   private final JLabel welcomeLabel = new JLabel();
@@ -146,6 +150,7 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     } else {
       // Any other button is a group row; its action command is the group ID.
       switchGroupsController.execute(command);
+      onOpenGroup.accept(command);
     }
   }
 
@@ -190,5 +195,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
 
   public void setOnLogout(Runnable onLogout) {
     this.onLogout = onLogout;
+  }
+
+  public void setOnOpenGroup(Consumer<String> onOpenGroup) {
+    this.onOpenGroup = onOpenGroup;
   }
 }
