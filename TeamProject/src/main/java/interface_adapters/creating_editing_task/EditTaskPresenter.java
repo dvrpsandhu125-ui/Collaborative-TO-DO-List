@@ -37,7 +37,7 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
         response.getLocation(),
         response.getAssignedMembers());
     for (Task oldTask : taskTableState.getTasks()) {
-      if (oldTask.getTask_id() == response.getTaskId()) {
+      if (oldTask.getTaskId() == response.getTaskId()) {
         newTask.setScheduledDateTime(oldTask.getScheduledDateTime());
         break;
       }

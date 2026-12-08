@@ -58,11 +58,11 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
       editTaskDataAccessObject.saveTask(task);
 
       EditTaskOutputData outputData = new EditTaskOutputData(
-          task.getTask_id(),
+          task.getTaskId(),
           task.getGroupId(),
-          task.getTask_name(),
-          task.getTask_description(),
-          task.getTask_status(),
+          task.getTaskName(),
+          task.getTaskDescription(),
+          task.getTaskStatus(),
           task.getLocation(),
           task.getDeadline(),
           task.getAssignedMembers()
@@ -72,4 +72,3 @@ public class EditTaskInteractor implements EditTaskInputBoundary {
     }
   }
 }
-

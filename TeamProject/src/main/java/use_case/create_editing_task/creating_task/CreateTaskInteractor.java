@@ -48,11 +48,11 @@ public class CreateTaskInteractor implements CreateTaskInputBoundary {
       createTaskDataAccessObject.saveTask(task);
 
       CreateTaskOutputData outputData = new CreateTaskOutputData(
-          task.getTask_id(),
+          task.getTaskId(),
           task.getGroupId(),
-          task.getTask_name(),
-          task.getTask_description(),
-          task.getTask_status(),
+          task.getTaskName(),
+          task.getTaskDescription(),
+          task.getTaskStatus(),
           task.getLocation(),
           task.getDeadline(),
           task.getAssignedMembers()

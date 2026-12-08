@@ -168,7 +168,7 @@ public class PollDashboardView extends JPanel {
     List<AvailabilityPoll> taskPolls = new ArrayList<>();
 
     for (AvailabilityPoll poll : polls) {
-      if (poll.getTask().getTask_id() == task.getTask_id()) {
+      if (poll.getTask().getTaskId() == task.getTaskId()) {
         taskPolls.add(poll);
       }
     }

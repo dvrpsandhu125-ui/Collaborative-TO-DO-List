@@ -25,6 +25,8 @@ public class PollOption {
   }
 
   /**
+   * Retrieves the poll option identifier.
+   *
    * @return the unique identifier of this option
    */
   public int getOptionId() {
@@ -32,8 +34,11 @@ public class PollOption {
   }
 
   /**
+   * Retrieves the proposed date and time of this option.
+   *
    * @return the proposed date and time
    */
+
   public LocalDateTime getDateTime() {
     return dateTime;
   }

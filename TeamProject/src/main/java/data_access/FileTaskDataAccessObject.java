@@ -1,6 +1,5 @@
 package data_access;
 
-import data_access.FileUserDataAccessObject;
 import entity.Task;
 import entity.User;
 import java.io.BufferedReader;
@@ -141,10 +140,10 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
         final List<String> assigneeNames = new ArrayList<>(task.getAssignedMembers());
         final String line = String.format("%s,%s,%s,%s,%s,%s,%s,%s,%s,%s",
             task.getGroupId(),
-            task.getTask_id(),
-            task.getTask_name(),
-            task.getTask_description() == null ? "" : task.getTask_description(),
-            task.getTask_status(), task.getLocation() == null ? "" : task.getLocation(),
+            task.getTaskId(),
+            task.getTaskName(),
+            task.getTaskDescription() == null ? "" : task.getTaskDescription(),
+            task.getTaskStatus(), task.getLocation() == null ? "" : task.getLocation(),
             task.getDeadline() == null ? "" : task.getDeadline(),
             task.getScheduledDateTime() == null ? "" : task.getScheduledDateTime(),
             String.join(";", assigneeNames),
@@ -162,7 +161,7 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
 
   @Override
   public void saveTask(Task task) {
-    tasks.put(task.getTask_id(), task);
+    tasks.put(task.getTaskId(), task);
     save();
   }
 

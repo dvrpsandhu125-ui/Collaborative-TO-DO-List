@@ -23,6 +23,8 @@ public class AvailabilityVote {
   }
 
   /**
+   * Retrieves the user who submitted the vote.
+   *
    * @return the user who submitted this vote
    */
   public User getUser() {
@@ -30,6 +32,8 @@ public class AvailabilityVote {
   }
 
   /**
+   * Retrieves the selected poll option.
+   *
    * @return the option selected by this vote
    */
   public PollOption getOption() {

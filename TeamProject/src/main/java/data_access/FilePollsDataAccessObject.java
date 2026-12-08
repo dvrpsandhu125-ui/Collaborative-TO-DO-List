@@ -170,7 +170,7 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
       pollLines.add(String.format("%s,%s,%s,%s,%s,%s",
           pollId,
           poll.getTitle(),
-          poll.getTask().getTask_id(),
+          poll.getTask().getTaskId(),
           poll.getCreator().getUserId(),
           poll.isClosed(),
           confirmed == null ? "" : confirmed.getOptionId()));
