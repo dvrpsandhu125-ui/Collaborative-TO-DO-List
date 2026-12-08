@@ -4,16 +4,22 @@ import entity.Task;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 
 /**
- * Create Task Interactor.
+ * Handles the creation of tasks by validating input,
+ * saving tasks, and presenting the result.
  */
 public class CreateTaskInteractor implements CreateTaskInputBoundary {
   private final CreateTaskDataAccessInterface createTaskDataAccessObject;
   private final CreateTaskOutputBoundary createTaskPresenter;
 
-
-  public CreateTaskInteractor(CreateTaskDataAccessInterface createTaskDataAccesObject,
+  /**
+   * Constructs a CreateTaskInteractor.
+   *
+   * @param createTaskDataAccessObject the task data access interface
+   * @param createTaskPresenter the output boundary for presenting results
+   */
+  public CreateTaskInteractor(CreateTaskDataAccessInterface createTaskDataAccessObject,
                               CreateTaskOutputBoundary createTaskPresenter) {
-    this.createTaskDataAccessObject = createTaskDataAccesObject;
+    this.createTaskDataAccessObject = createTaskDataAccessObject;
     this.createTaskPresenter = createTaskPresenter;
   }
 
