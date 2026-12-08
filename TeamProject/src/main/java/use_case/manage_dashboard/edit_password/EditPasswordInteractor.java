@@ -2,17 +2,25 @@ package use_case.manage_dashboard.edit_password;
 
 import entity.User;
 import entity.UserFactory;
-import use_case.manage_dashboard.edit_password.EditPasswordInputData;
-import use_case.manage_dashboard.edit_password.EditPasswordOutputBoundary;
-import use_case.manage_dashboard.edit_password.EditPasswordOutputData;
-import use_case.manage_dashboard.edit_password.EditPasswordUserDataAccessInterface;
 
+/**
+ * Implements the Edit Password use case.
+ */
 public class EditPasswordInteractor implements EditPasswordInputBoundary {
   private final EditPasswordUserDataAccessInterface userDataAccessObject;
   private final EditPasswordOutputBoundary userPresenter;
   private final UserFactory userFactory;
 
-  public EditPasswordInteractor(EditPasswordUserDataAccessInterface editPasswordUserDataAccessInterface,
+  /**
+   * Creates an EditPasswordInteractor.
+   *
+   * @param editPasswordUserDataAccessInterface provides access to user data
+   * @param userPresenter presents the result of the edit password operation
+   * @param userFactory creates updated User objects
+   */
+
+  public EditPasswordInteractor(
+          EditPasswordUserDataAccessInterface editPasswordUserDataAccessInterface,
                                 EditPasswordOutputBoundary userPresenter,
                                 UserFactory userFactory) {
     this.userDataAccessObject = editPasswordUserDataAccessInterface;
@@ -20,6 +28,11 @@ public class EditPasswordInteractor implements EditPasswordInputBoundary {
     this.userFactory = userFactory;
   }
 
+  /**
+   * Validates the new password and updates the user's password.
+   *
+   * @param editPasswordInputData the information required to update the password
+   */
   @Override
   public void execute(EditPasswordInputData editPasswordInputData) {
 
@@ -36,7 +49,8 @@ public class EditPasswordInteractor implements EditPasswordInputBoundary {
 
       userDataAccessObject.updatePassword(updated);
 
-      final EditPasswordOutputData editPasswordOutputData = new EditPasswordOutputData(updated.getPassword());
+      final EditPasswordOutputData editPasswordOutputData =
+              new EditPasswordOutputData(updated.getPassword());
       userPresenter.prepareSuccessView(editPasswordOutputData);
 
     }

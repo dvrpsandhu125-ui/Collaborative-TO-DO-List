@@ -3,7 +3,6 @@ package org.example;
 import data_access.*;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.login.LoginViewModel;
-import interface_adapters.manage_attachments.*;
 import interface_adapters.signup.SignupViewModel;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.manage_dashboard.DashboardViewModel;
@@ -39,13 +38,13 @@ import interface_adapters.creating_editing_task.EditTaskController;
 import interface_adapters.switch_groups.SwitchGroupsPresenter;
 import interface_adapters.switch_groups.SwitchGroupsController;
 import interface_adapters.trash.TrashViewModel;
-import interface_adapters.view_models.PollViewModel;
-import interface_adapters.presenters.CreatePollPresenter;
-import interface_adapters.presenters.VoteOnPollPresenter;
-import interface_adapters.presenters.ClosePollPresenter;
-import interface_adapters.controllers.CreatePollController;
-import interface_adapters.controllers.VoteOnPollController;
-import interface_adapters.controllers.ClosePollController;
+import interface_adapters.poll.presenters.PollViewModel;
+import interface_adapters.poll.presenters.CreatePollPresenter;
+import interface_adapters.poll.presenters.VoteOnPollPresenter;
+import interface_adapters.poll.presenters.ClosePollPresenter;
+import interface_adapters.poll.presenters.CreatePollController;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import interface_adapters.poll.presenters.ClosePollController;
 import interface_adapters.trash.TrashController;
 import interface_adapters.trash.TrashPresenter;
 
@@ -67,28 +66,23 @@ import use_case.create_poll.CreatePollInteractor;
 import use_case.vote_on_poll.VoteOnPollInteractor;
 import use_case.close_poll.ClosePollInteractor;
 import use_case.trash.TrashInteractor;
-import use_case.manage_attachments.AttachmentDataAccessInterface;
 import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
 import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 import entity.User;
 import entity.UserFactory;
-import use_case.create_edit_group.GroupDataAccessInterface;
+import entity.Group;
 
 import view.*;
-import view.trash.TrashView;
+import view.TrashView;
 import view.AttachmentsPanel;
 import data_access.CloudinaryFileStorage;
 import data_access.HttpFileDownloader;
-import data_access.InMemoryAttachmentDataAccessObject;
-import entity.Attachment;
 import interface_adapters.manage_attachments.AddAttachmentPresenter;
 import interface_adapters.manage_attachments.AttachmentController;
 import interface_adapters.manage_attachments.AttachmentState;
 import interface_adapters.manage_attachments.AttachmentViewModel;
 import interface_adapters.manage_attachments.ExportGroupFilesPresenter;
-import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
-import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
 
 
 import javax.swing.JFrame;
@@ -120,7 +114,7 @@ public class AppBuilder {
 
 
     private final JFrame frame = new JFrame("Collaborative To-Do List");
-    private final JPanel views = new JPanel(new CardLayout());
+    private final JPanel views = new Gradient(new CardLayout());
     private final CardLayout cardLayout = (CardLayout) views.getLayout();
 
     private final EditProfileViewModel editProfileViewModel = new EditProfileViewModel();
@@ -143,13 +137,23 @@ public class AppBuilder {
     private final EditTaskView editTaskView = new EditTaskView(editTaskViewModel);
 
     private final UserFactory userFactory = new UserFactory();
+    private String taskTableBackTarget = DashboardViewModel.VIEW_NAME;
 
     private final FileUserDataAccessObject userDataAccessObject =
             new FileUserDataAccessObject("users.csv", userFactory);
-    private final InMemoryGroupDataAccessObject groupDataAccessObject = new InMemoryGroupDataAccessObject();
-    private final InMemoryTaskDataAccessObject taskDataAccessObject = new InMemoryTaskDataAccessObject();
-    private final InMemoryPollDataAccessObject pollDataAccessObject =
-            new InMemoryPollDataAccessObject();
+    private final FileGroupDataAccessObject groupDataAccessObject =
+            new FileGroupDataAccessObject("groups.csv", userDataAccessObject);
+    private final FileTaskDataAccessObject taskDataAccessObject =
+            new FileTaskDataAccessObject("tasks.csv", userDataAccessObject);
+    private final FilePollsDataAccessObject pollDataAccessObject =
+            new FilePollsDataAccessObject(
+                    "polls.csv",
+                    "polls_options.csv",
+                    "poll_votes.csv",
+                    userDataAccessObject,
+                    taskDataAccessObject
+            );
+
 
     private final FileAttachmentDataAccessObject attachmentDataAccessObject =
             new FileAttachmentDataAccessObject("attachments.csv");
@@ -215,7 +219,7 @@ public class AppBuilder {
     private final CreateGroupInteractor createGroupInteractor =
             new CreateGroupInteractor(groupDataAccessObject, createGroupPresenter);
 
-    private final AddMemberPresenter addMemberPresenter = new AddMemberPresenter(groupViewModel);
+    private final AddMemberPresenter addMemberPresenter = new AddMemberPresenter(groupViewModel, dashboardViewModel);
     private final AddMemberInteractor addMemberInteractor =
             new AddMemberInteractor(groupDataAccessObject, userDataAccessObject, addMemberPresenter);
 
@@ -315,6 +319,10 @@ public class AppBuilder {
         dashboardView.setEditProfileView(editProfileView);
         dashboardView.setSwitchGroupsController(switchGroupsController);
         dashboardView.setOnLogout(() -> logoutController.execute());
+        dashboardView.setOnOpenGroup(groupId -> {
+            taskTableBackTarget = DashboardViewModel.VIEW_NAME;
+            trashController.showTrash(groupId);
+        });
         editProfileView.setEditNameController(editNameController);
         editProfileView.setEditPasswordController(editPasswordController);
         editProfileView.setEditColorController(editColorController);
@@ -328,13 +336,13 @@ public class AppBuilder {
         editTaskPresenter.setOnSuccess(() -> groupNavigator.navigateTo("task table"));
         taskTableView.setOnCreateTask(() -> groupNavigator.navigateTo("create task"));
         taskTableView.setOnEditTask(() -> groupNavigator.navigateTo("edit task"));
-        taskTableView.setOnBack(() -> groupNavigator.navigateTo("manage groups"));
+        taskTableView.setOnBack(() -> groupNavigator.navigateTo(taskTableBackTarget));
         attachmentsPanel.setController(attachmentController);
 
 
         taskTableView.setOnOpenPolls(task -> {
             String username = loggedInViewModel.getState().getUsername();
-            User currentUser = userDataAccessObject.get(username);
+            User currentUser = userDataAccessObject.getByUsername(username);
 
             if (currentUser == null) {
                 javax.swing.JOptionPane.showMessageDialog(
@@ -386,7 +394,7 @@ public class AppBuilder {
 
             state.setMessage("", false);
             attachmentViewModel.fireStateChanged();
-
+            attachmentsPanel.setPreferredSize(new java.awt.Dimension(500, 380));
             javax.swing.JOptionPane.showMessageDialog(
                     frame,
                     attachmentsPanel,
@@ -451,11 +459,59 @@ public class AppBuilder {
             }
         });
 
-        manageGroupsView.setOnOpenTasks(groupId -> {
-            taskTableViewModel.getState().setGroupId(groupId);
-            taskTableViewModel.notifyStateChanged();
+        manageGroupsView.setOnSeeMembers(groupId -> {
+            Group group = groupDataAccessObject.get(groupId);
 
-            groupNavigator.navigateTo("task table");
+            if (group == null) {
+                return;
+            }
+
+            javax.swing.JPanel membersPanel = new javax.swing.JPanel();
+            membersPanel.setLayout(new javax.swing.BoxLayout(
+                    membersPanel, javax.swing.BoxLayout.Y_AXIS
+            ));
+
+            for (String member : group.getMembers()) {
+                User user = userDataAccessObject.getByUsername(member);
+
+                if (user != null) {
+                    javax.swing.JPanel memberPanel = new javax.swing.JPanel(
+                            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2)
+                    );
+
+                    javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
+                    colorCircle.setOpaque(true);
+                    colorCircle.setBackground(
+                            java.awt.Color.decode(user.getColor())
+                    );
+
+                    javax.swing.JLabel nameLabel =
+                            new javax.swing.JLabel(user.getName());
+
+                    memberPanel.add(colorCircle);
+                    memberPanel.add(nameLabel);
+
+                    memberPanel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+                    membersPanel.add(memberPanel);
+                    memberPanel.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 35));
+                }
+            }
+
+            javax.swing.JDialog dialog = new javax.swing.JDialog(
+                    frame, "Group Members", false
+            );
+
+            dialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            dialog.add(membersPanel);
+            dialog.setSize(300, 250);
+            dialog.setLocationRelativeTo(frame);
+            dialog.setVisible(true);
+        });
+
+        manageGroupsView.setOnOpenTasks(groupId -> {
+            taskTableBackTarget = manageGroupsView.getViewName();
+            switchGroupsController.execute(groupId);
+            trashController.showTrash(groupId);
         });
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);

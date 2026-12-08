@@ -1,13 +1,16 @@
 package interface_adapters.create_edit_group;
 
+import interface_adapters.manage_dashboard.DashboardViewModel;
 import use_case.create_edit_group.add_member.AddMemberOutputBoundary;
 import use_case.create_edit_group.add_member.AddMemberOutputData;
 
 public class AddMemberPresenter implements AddMemberOutputBoundary {
   private final GroupViewModel viewModel;
+  private final DashboardViewModel dashboardViewModel;
 
-  public AddMemberPresenter(GroupViewModel viewModel) {
+  public AddMemberPresenter(GroupViewModel viewModel, DashboardViewModel dashboardViewModel) {
     this.viewModel = viewModel;
+    this.dashboardViewModel= dashboardViewModel;
   }
 
   @Override
@@ -24,5 +27,21 @@ public class AddMemberPresenter implements AddMemberOutputBoundary {
   public void prepareFailView(String errorMessage) {
     viewModel.getState().setError(errorMessage);
     viewModel.fireStateChanged();
+  }
+
+  @Override
+  public void prepareLeaveSuccessView(String groupId) {
+    final GroupState state = viewModel.getState();
+
+    state.getGroups().remove(groupId);
+    state.getDraftGroupNames().remove(groupId);
+    state.setError("");
+
+    dashboardViewModel.getState().getGroups().remove(groupId);
+
+    viewModel.clearHistory();
+    viewModel.fireStateChanged();
+
+    dashboardViewModel.notifyStateChanged();
   }
 }

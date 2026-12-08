@@ -1,7 +1,7 @@
 package use_case.close_poll;
 
-import entity.User;
 import entity.PollOption;
+import entity.User;
 
 /**
  * Stores the information required to close an availability poll.
@@ -25,13 +25,17 @@ public class ClosePollInputData {
   }
 
   /**
-   * @return the user attempting to close the poll
+   * Returns the poll ID.
+   *
+   * @return the identifier of the poll
    */
   public int getPollId() {
     return pollId;
   }
 
   /**
+   * Returns the user attempting to close the poll.
+   *
    * @return the user attempting to close the poll
    */
   public User getUser() {
@@ -39,6 +43,8 @@ public class ClosePollInputData {
   }
 
   /**
+   * Returns the selected poll option.
+   *
    * @return the option selected for confirmation
    */
   public PollOption getSelectedOption() {

@@ -1,11 +1,7 @@
 package use_case.manage_attachments.export_group_files;
 
-import use_case.manage_attachments.AttachmentDataAccessInterface;
-import data_access.InMemoryAttachmentDataAccessObject;
-import use_case.create_edit_group.GroupDataAccessInterface;
 import entity.Attachment;
 import entity.Group;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -14,27 +10,38 @@ import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
+import use_case.create_edit_group.GroupDataAccessInterface;
+import use_case.manage_attachments.AttachmentDataAccessInterface;
 
 /**
- * Builds one ZIP of every attachment in a group. Files are fetched from their storage URLs and
- * zipped locally, so it works for every file type and does not depend on the storage service's
- * archive feature. Files already downloaded are held in memory until the ZIP is written.
+ * Builds a ZIP archive containing all downloadable attachments in a group.
+ * Files are downloaded from their storage URLs and zipped locally.
  */
+
 public class ExportGroupFilesInteractor implements ExportGroupFilesInputBoundary {
   private final GroupDataAccessInterface groupDataAccess;
   private final AttachmentDataAccessInterface attachmentDataAccess;
   private final FileDownloader downloader;
   private final ExportGroupFilesOutputBoundary presenter;
 
-    public ExportGroupFilesInteractor(GroupDataAccessInterface groupDataAccess,
-                                      AttachmentDataAccessInterface attachmentDataAccess,
-                                      FileDownloader downloader,
-                                      ExportGroupFilesOutputBoundary presenter) {
-        this.groupDataAccess = groupDataAccess;
-        this.attachmentDataAccess = attachmentDataAccess;
-        this.downloader = downloader;
-        this.presenter = presenter;
-    }
+  /**
+   * Creates an ExportGroupFilesInteractor.
+   *
+   * @param groupDataAccess provides access to group information
+   * @param attachmentDataAccess provides access to attachment information
+   * @param downloader downloads files from their storage URLs
+   * @param presenter presents the result of the export operation
+   */
+
+  public ExportGroupFilesInteractor(GroupDataAccessInterface groupDataAccess,
+                                    AttachmentDataAccessInterface attachmentDataAccess,
+                                    FileDownloader downloader,
+                                    ExportGroupFilesOutputBoundary presenter) {
+    this.groupDataAccess = groupDataAccess;
+    this.attachmentDataAccess = attachmentDataAccess;
+    this.downloader = downloader;
+    this.presenter = presenter;
+  }
 
   @Override
   public void execute(ExportGroupFilesInputData inputData) {
@@ -82,12 +89,13 @@ public class ExportGroupFilesInteractor implements ExportGroupFilesInputBoundary
         zip.closeEntry();
       }
     } catch (IOException e) {
-      destination.delete();
-      presenter.prepareFailView("Could not write the ZIP file.");
-      return;
+      if (!destination.delete()) {
+        presenter.prepareFailView("Could not write the ZIP file.");
+        return;
+      }
     }
     presenter.prepareSuccessView(
-        new ExportGroupFilesOutputData(destination.getPath(), entries.size(), skipped));
+            new ExportGroupFilesOutputData(destination.getPath(), entries.size(), skipped));
   }
 
   private static boolean isValidDestination(File destination) {
@@ -98,11 +106,9 @@ public class ExportGroupFilesInteractor implements ExportGroupFilesInputBoundary
     return parent != null && parent.isDirectory();
   }
 
-  /**
-   * "task<id>/<file name>", made safe for a ZIP and unique within it.
-   */
   private static String uniqueEntryName(Map<String, byte[]> existing, Attachment attachment) {
-    String safe = attachment.getFileName() == null ? "" : attachment.getFileName().replaceAll("[\\\\/:*?\"<>|]", "_").trim();
+    String safe = attachment.getFileName() == null ? "" :
+            attachment.getFileName().replaceAll("[\\\\/:*?\"<>|]", "_").trim();
     if (safe.isEmpty()) {
       safe = "file";
     }

@@ -1,12 +1,14 @@
 package use_case.create_editing_task.creating_task;
 
-import entity.User;
-
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Stores the input data required to create a task.
+ */
+
 public class CreateTaskInputData {
-  private final String group_id;
+  private final String groupId;
   private final String name;
   private final String description;
   private final String status;
@@ -14,9 +16,19 @@ public class CreateTaskInputData {
   private final String location;
   private final List<String> assignedMembers;
 
-
+  /**
+   * Creates input data for creating a task.
+   *
+   * @param groupId the identifier of the group the task belongs to
+   * @param name the name of the task
+   * @param description the task description
+   * @param status the current status of the task
+   * @param deadline the task deadline
+   * @param location the task location
+   * @param assignedMembers the usernames of members assigned to the task
+   */
   public CreateTaskInputData(
-      String group_id,
+      String groupId,
       String name,
       String description,
       String status,
@@ -24,7 +36,7 @@ public class CreateTaskInputData {
       String location,
       List<String> assignedMembers) {
 
-    this.group_id = group_id;
+    this.groupId = groupId;
     this.name = name;
     this.description = description;
     this.status = status;
@@ -57,8 +69,8 @@ public class CreateTaskInputData {
     return assignedMembers;
   }
 
-  public String getGroup_id() {
-    return group_id;
+  public String getGroupId() {
+    return groupId;
   }
 
 }

@@ -1,0 +1,52 @@
+@startuml
+skinparam linetype ortho
+
+package "Use Case" {
+  class EditColorInteractor {
+    - userDataAccessObject : EditColorUserDataAccessInterface
+    - userPresenter : EditColorOutputBoundary
+    - userFactory : UserFactory
+    + EditColorInteractor(editColorUserDataAccessInterface : EditColorUserDataAccessInterface, userPresenter : EditColorOutputBoundary, userFactory : UserFactory)
+    + execute(editColorInputData : EditColorInputData) : void
+  }
+
+  interface EditColorUserDataAccessInterface {
+    + get(userId : String) : User
+    + updateColor(user : User) : void
+  }
+}
+
+package "Data Access" {
+  class FileUserDataAccessObject {
+    - {static} HEADER : String
+    - csvFile : File
+    - headers : Map<String, Integer>
+    - accounts : Map<String, User>
+    - currentUserId : String
+    + FileUserDataAccessObject(csvPath : String, userFactory : UserFactory)
+    - save() : void
+    + save(user : User) : void
+    + getByUsername(username : String) : User
+    + getCurrentUserId() : String
+    + setCurrentUserId(userId : String) : void
+    + get(userId : String) : User
+    + updatePassword(user : User) : void
+    + update(user : User) : void
+    + updateColor(user : User) : void
+    + changePassword(user : User) : void
+    + usernameTaken(username : String) : boolean
+    + existsByName(username : String) : boolean
+    + existsByUsername(username : String) : boolean
+    + idOf(username : String) : String
+    + nameOf(userId : String) : String
+    - initializeDefaultUsers() : void
+    - createDefaultUser(username : String) : void
+  }
+}
+
+' The interactor holds a field of the interface type
+EditColorInteractor --> EditColorUserDataAccessInterface
+
+' The file DAO implements the interface
+FileUserDataAccessObject ..|> EditColorUserDataAccessInterface
+@enduml

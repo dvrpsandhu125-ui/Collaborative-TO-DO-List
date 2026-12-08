@@ -1,6 +1,8 @@
 package use_case.manage_dashboard.edit_color;
 
-
+/**
+ * Defines the input boundary for the Edit Color use case.
+ */
 public interface EditColorInputBoundary {
 
   /**

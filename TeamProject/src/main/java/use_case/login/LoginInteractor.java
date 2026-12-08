@@ -9,11 +9,24 @@ public class LoginInteractor implements LoginInputBoundary {
   private final LoginUserDataAccessInterface userDataAccessObject;
   private final LoginOutputBoundary loginPresenter;
 
+  /**
+   * Creates a LoginInteractor.
+   *
+   * @param userDataAccessInterface provides access to user account data
+   * @param loginOutputBoundary presents the result of the login operation
+   */
+
   public LoginInteractor(LoginUserDataAccessInterface userDataAccessInterface,
                          LoginOutputBoundary loginOutputBoundary) {
     this.userDataAccessObject = userDataAccessInterface;
     this.loginPresenter = loginOutputBoundary;
   }
+
+  /**
+   * Validates the user's credentials and processes the login request.
+   *
+   * @param loginInputData the information required to log in
+   */
 
   @Override
   public void execute(LoginInputData loginInputData) {
@@ -28,7 +41,8 @@ public class LoginInteractor implements LoginInputBoundary {
       } else {
         userDataAccessObject.setCurrentUserId(user.getUserId());
 
-        final LoginOutputData loginOutputData = new LoginOutputData(user.getUserId(), user.getName());
+        final LoginOutputData loginOutputData = new LoginOutputData(
+                user.getUserId(), user.getName());
         loginPresenter.prepareSuccessView(loginOutputData);
       }
     }

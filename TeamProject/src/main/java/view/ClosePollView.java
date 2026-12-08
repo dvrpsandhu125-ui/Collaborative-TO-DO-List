@@ -1,10 +1,9 @@
 package view;
 
-import interface_adapters.controllers.ClosePollController;
+import interface_adapters.poll.presenters.ClosePollController;
 import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.User;
-import interface_adapters.controllers.VoteOnPollController;
 
 import javax.swing.*;
 import java.awt.*;

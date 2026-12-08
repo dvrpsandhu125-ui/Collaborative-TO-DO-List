@@ -2,14 +2,12 @@ package use_case.create_poll;
 
 import entity.Task;
 import entity.User;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Stores the information required to create an availability poll.
- * <p>
  * This includes the poll title, associated task, creator, and proposed
  * date and time options.
  */
@@ -35,6 +33,8 @@ public class CreatePollInputData {
   }
 
   /**
+   * Returns the poll title.
+   *
    * @return the title of the poll
    */
   public String getTitle() {
@@ -42,6 +42,8 @@ public class CreatePollInputData {
   }
 
   /**
+   * Returns the associated task.
+   *
    * @return the task associated with the poll
    */
   public Task getTask() {
@@ -49,6 +51,8 @@ public class CreatePollInputData {
   }
 
   /**
+   * Returns the poll creator.
+   *
    * @return the user creating the poll
    */
   public User getCreator() {
@@ -56,6 +60,8 @@ public class CreatePollInputData {
   }
 
   /**
+   * Returns a copy of the proposed date and time options.
+   *
    * @return the proposed date and time options
    */
   public List<LocalDateTime> getOptions() {

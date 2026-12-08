@@ -18,16 +18,10 @@ public class VoteOnPollOutputData {
     this.message = message;
   }
 
-  /**
-   * @return the identifier of the poll
-   */
   public int getPollId() {
     return pollId;
   }
 
-  /**
-   * @return the result message
-   */
   public String getMessage() {
     return message;
   }

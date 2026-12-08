@@ -1,19 +1,25 @@
 package view;
 
-import interface_adapters.controllers.CreatePollController;
+import interface_adapters.poll.presenters.CreatePollController;
 import entity.Task;
 import entity.User;
 import interface_adapters.memento.MementoHistory;
-import interface_adapters.view_models.PollMemento;
-import interface_adapters.view_models.PollViewModel;
+import interface_adapters.poll.presenters.PollMemento;
+import interface_adapters.poll.presenters.PollViewModel;
 
 import javax.swing.*;
 import java.awt.*;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Date;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.LocalDateTime;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
 /**
  * Provides the interface for creating an availability poll.
@@ -22,207 +28,209 @@ import javax.swing.event.DocumentListener;
  * remove options, create the poll, and undo previous changes.
  */
 public class CreatePollView extends JPanel {
-  private final CreatePollController controller;
-  private final Task task;
-  private final User creator;
-  private final PollViewModel viewModel;
+    private final CreatePollController controller;
+    private final Task task;
+    private final User creator;
+    private final PollViewModel viewModel;
+    private final LocalDateModel dateModel;
 
-  private final JTextField dateTimeField;
-  private final JTextField titleField;
-  private final DefaultListModel<String> optionsModel;
-  private final JList<String> optionsList;
+    private final JDatePicker datePicker;
+    private final JSpinner timeSpinner;
+    private final JTextField titleField;
+    private final DefaultListModel<String> optionsModel;
+    private final JList<String> optionsList;
 
-  private final List<LocalDateTime> options = new ArrayList<>();
+    private final List<LocalDateTime> options = new ArrayList<>();
 
-  private final Runnable onPollCreated;
-  private final MementoHistory<PollMemento> history = new MementoHistory<>();
-  private boolean updatingFields = false;
-  private String currentTitle = "";
-  private String currentDateTime = "";
+    private final Runnable onPollCreated;
+    private final MementoHistory<PollMemento> history = new MementoHistory<>();
+    private boolean updatingFields = false;
+    private String currentTitle = "";
+    private String currentDateTime = "";
 
-  public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel) {
-    this.controller = controller;
-    this.task = task;
-    this.creator = creator;
-    this.onPollCreated = onPollCreated;
-    this.viewModel = viewModel;
+    public CreatePollView(CreatePollController controller, Task task, User creator, Runnable onPollCreated, PollViewModel viewModel) {
+        this.controller = controller;
+        this.task = task;
+        this.creator = creator;
+        this.onPollCreated = onPollCreated;
+        this.viewModel = viewModel;
 
-    setLayout(new BorderLayout());
+        setLayout(new BorderLayout());
 
-    JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
+        JPanel form = new JPanel(new GridLayout(0, 1, 5, 5));
 
-    dateTimeField = new JTextField();
-    titleField = new JTextField();
-    optionsModel = new DefaultListModel<>();
+        timeSpinner = new JSpinner(new SpinnerDateModel());
+        timeSpinner.setEditor(new JSpinner.DateEditor(timeSpinner, "h:mm a"));
 
-    JButton undoButton = new JButton("Undo");
+        titleField = new JTextField();
+        optionsModel = new DefaultListModel<>();
+
+        dateModel = new LocalDateModel();
+        datePicker = new JDatePicker(dateModel);
+
+        JButton undoButton = new JButton("Undo");
 
 
-    undoButton.addActionListener(e -> {
-      if (history.canUndo()) {
-        restoreMemento(history.undo());
-      }
-    });
+        undoButton.addActionListener(e -> {
+            if (history.canUndo()) {
+                this.restoreMemento(history.undo());
+            }
+        });
 
-    form.add(new JLabel("Poll Title"));
-    form.add(titleField);
+        form.add(new JLabel("Poll Title"));
+        form.add(titleField);
 
-    form.add(new JLabel("Date and time (yyyy-MM-ddTHH:mm):"));
-    form.add(dateTimeField);
+        form.add(new JLabel("Select Date:"));
+        form.add(datePicker);
 
-    JButton addOptionButton = new JButton("Add Option");
-    JButton createPollButton = new JButton("Create Poll");
-    JButton removeOptionButton = new JButton("Remove Selected Option");
+        form.add(new JLabel("Select Time:"));
+        form.add(timeSpinner);
 
-    form.add(addOptionButton);
-    form.add(removeOptionButton);
-    form.add(undoButton);
-    form.add(createPollButton);
+        JButton addOptionButton = new JButton("Add Option");
+        JButton createPollButton = new JButton("Create Poll");
+        JButton removeOptionButton = new JButton("Remove Selected Option");
 
-    add(form, BorderLayout.NORTH);
-    optionsList = new JList<>(optionsModel);
-    add(new JScrollPane(optionsList), BorderLayout.CENTER);
+        form.add(addOptionButton);
+        form.add(removeOptionButton);
+        form.add(undoButton);
+        form.add(createPollButton);
 
-    addOptionButton.addActionListener(e -> addOption());
-    removeOptionButton.addActionListener(e -> removeOption());
-    createPollButton.addActionListener(e -> createPoll());
+        add(form, BorderLayout.NORTH);
+        optionsList = new JList<>(optionsModel);
+        add(new JScrollPane(optionsList), BorderLayout.CENTER);
 
-    titleField.getDocument().addDocumentListener(new DocumentListener() {
+        addOptionButton.addActionListener(e -> addOption());
+        removeOptionButton.addActionListener(e -> removeOption());
+        createPollButton.addActionListener(e -> createPoll());
 
-      private void updateTitle() {
-        if (updatingFields) {
-          return;
+        titleField.getDocument().addDocumentListener(new DocumentListener() {
+
+            private void updateTitle() {
+                if (updatingFields) {
+                    return;
+                }
+
+                history.save(createMemento());
+                currentTitle = titleField.getText();
+            }
+
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                updateTitle();
+            }
+        });
+    }
+
+    /**
+     * Adds a new date and time option to the poll creation form.
+     */
+    private void addOption() {
+        try {
+            LocalDate date = dateModel.getValue();
+
+            if (date == null) {
+                JOptionPane.showMessageDialog(this, "Please select a date.");
+                return;
+            }
+
+            Date selectedTime = (Date) timeSpinner.getValue();
+
+            LocalTime time = selectedTime.toInstant()
+                    .atZone(java.time.ZoneId.systemDefault())
+                    .toLocalTime();
+
+            time = time.withSecond(0).withNano(0);
+
+            LocalDateTime dateTime = LocalDateTime.of(date, time);
+
+            currentDateTime = dateTime.toString();
+
+            history.save(createMemento());
+
+            options.add(dateTime);
+            optionsModel.addElement(dateTime.toString());
+
+            dateModel.setValue(null);
+            currentDateTime = "";
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Please select a valid date and time.",
+                    "Invalid Input",
+                    JOptionPane.ERROR_MESSAGE
+            );
         }
+    }
 
-        history.save(createMemento());
-        currentTitle = titleField.getText();
-      }
+    private void createPoll() {
+        try {
+            viewModel.setSuccess(false);
+            viewModel.setMessage(null);
 
-      @Override
-      public void insertUpdate(DocumentEvent e) {
-        updateTitle();
-      }
+            controller.createPoll(titleField.getText(), task, creator, options);
 
-      @Override
-      public void removeUpdate(DocumentEvent e) {
-        updateTitle();
-      }
-
-      @Override
-      public void changedUpdate(DocumentEvent e) {
-        updateTitle();
-      }
-    });
-
-    dateTimeField.getDocument().addDocumentListener(new DocumentListener() {
-
-      private void updateDateTime() {
-        if (updatingFields) {
-          return;
+            if (viewModel.isSuccess()) {
+                history.clear();
+                onPollCreated.run();
+                JOptionPane.showMessageDialog(this, "Poll successfully created!");
+            } else {
+                JOptionPane.showMessageDialog(this, viewModel.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
 
+    private PollMemento createMemento() {
+        return new PollMemento(currentTitle, currentDateTime, options);
+    }
+
+    private void restoreMemento(PollMemento memento) {
+        updatingFields = true;
+
+        try {
+            currentTitle = memento.getTitle();
+            titleField.setText(currentTitle);
+
+            currentDateTime = memento.getDateTime();
+
+            options.clear();
+            options.addAll(memento.getOptions());
+
+            optionsModel.clear();
+
+            for (LocalDateTime option : options) {
+                optionsModel.addElement(option.toString());
+            }
+        } finally {
+            updatingFields = false;
+        }
+    }
+
+    /**
+     * Removes a selected date and time option from the form.
+     */
+    private void removeOption() {
+        int selectedIndex = optionsList.getSelectedIndex();
+
+        if (selectedIndex == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an option to remove.");
+            return;
+        }
         history.save(createMemento());
-        currentDateTime = dateTimeField.getText();
-      }
-
-      @Override
-      public void insertUpdate(DocumentEvent e) {
-        updateDateTime();
-      }
-
-      @Override
-      public void removeUpdate(DocumentEvent e) {
-        updateDateTime();
-      }
-
-      @Override
-      public void changedUpdate(DocumentEvent e) {
-        updateDateTime();
-      }
-    });
-  }
-
-  /**
-   * Adds a new date and time option to the poll creation form.
-   */
-  private void addOption() {
-    try {
-      LocalDateTime dateTime = LocalDateTime.parse(dateTimeField.getText());
-
-      history.save(createMemento());
-
-      options.add(dateTime);
-      optionsModel.addElement(dateTime.toString());
-      updatingFields = true;
-
-      currentDateTime = "";
-      dateTimeField.setText("");
-      updatingFields = false;
-
-    } catch (Exception e) {
-      JOptionPane.showMessageDialog(this, "Please enter a valid date and time.",
-          "Invalid Input", JOptionPane.ERROR_MESSAGE);
+        options.remove(selectedIndex);
+        optionsModel.remove(selectedIndex);
     }
-  }
-
-  private void createPoll() {
-    try {
-      viewModel.setSuccess(false);
-      viewModel.setMessage(null);
-
-      controller.createPoll(titleField.getText(), task, creator, options);
-
-      if (viewModel.isSuccess()) {
-        history.clear();
-        onPollCreated.run();
-        JOptionPane.showMessageDialog(this, "Poll successfully created!");
-      } else {
-        JOptionPane.showMessageDialog(this, viewModel.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-      }
-    } catch (Exception e) {
-      JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    }
-  }
-
-  private PollMemento createMemento() {
-    return new PollMemento(currentTitle, currentDateTime, options);
-  }
-
-  private void restoreMemento(PollMemento memento) {
-    updatingFields = true;
-
-    try {
-      currentTitle = memento.getTitle();
-      titleField.setText(currentTitle);
-
-      currentDateTime = memento.getDateTime();
-      dateTimeField.setText(currentDateTime);
-
-      options.clear();
-      options.addAll(memento.getOptions());
-
-      optionsModel.clear();
-
-      for (LocalDateTime option : options) {
-        optionsModel.addElement(option.toString());
-      }
-    } finally {
-      updatingFields = false;
-    }
-  }
-
-  /**
-   * Removes a selected date and time option from the form.
-   */
-  private void removeOption() {
-    int selectedIndex = optionsList.getSelectedIndex();
-
-    if (selectedIndex == -1) {
-      JOptionPane.showMessageDialog(this, "Please select an option to remove.");
-      return;
-    }
-    history.save(createMemento());
-    options.remove(selectedIndex);
-    optionsModel.remove(selectedIndex);
-  }
 }
+

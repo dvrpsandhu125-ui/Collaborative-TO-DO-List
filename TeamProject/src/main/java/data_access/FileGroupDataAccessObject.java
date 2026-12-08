@@ -10,6 +10,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import use_case.create_edit_group.GroupDataAccessInterface;
+import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
 
 /**
  * Provides CSV-based persistence for groups.
@@ -20,7 +21,8 @@ import use_case.create_edit_group.GroupDataAccessInterface;
  * <p>Group objects are reconstructed using current usernames whenever
  * they are retrieved. Changes are persisted only when save is called.
  */
-public class FileGroupDataAccessObject implements GroupDataAccessInterface {
+public class FileGroupDataAccessObject implements
+    GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
 
   private static final String HEADER = "groupId,groupName,adminId,memberIds";
   private static final String SEPARATOR = ";";

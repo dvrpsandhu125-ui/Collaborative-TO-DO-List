@@ -32,7 +32,8 @@ public class FileUserDataAccessObject implements
     LogoutUserDataAccessInterface,
     EditColorUserDataAccessInterface,
     EditPasswordUserDataAccessInterface,
-    EditNameUserDataAccessInterface {
+    EditNameUserDataAccessInterface,
+    UserIdLookup {
 
   private static final String HEADER = "userId,username,password,color";
 
@@ -207,13 +208,13 @@ public class FileUserDataAccessObject implements
   @Override
   public void changePassword(User user) {
     // Replace the User object in the map
-    accounts.put(user.getName(), user);
+    accounts.put(user.getUserId(), user);
     save();
   }
 
   @Override
   public boolean usernameTaken(String username) {
-    return accounts.containsKey(username);
+    return existsByName(username);
   }
 
   @Override
@@ -234,6 +235,18 @@ public class FileUserDataAccessObject implements
       }
     }
     return false;
+  }
+
+  @Override
+  public String idOf(String username) {
+    final User user = getByUsername(username);
+    return user == null ? null : user.getUserId();
+  }
+
+  @Override
+  public String nameOf(String userId) {
+    final User user = accounts.get(userId);
+    return user == null ? null : user.getName();
   }
 
   private void initializeDefaultUsers() {

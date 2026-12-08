@@ -1,59 +1,57 @@
 package use_case.create_editing_task.editing_task;
 
-import entity.User;
-
 import java.time.LocalDate;
 import java.util.List;
 
 public class EditTaskOutputData {
-  private final int task_id;
-  private final String group_id;
-  private final String task_name;
-  private final String task_description;
-  private final String task_status;
+  private final int taskId;
+  private final String groupId;
+  private final String taskName;
+  private final String taskDescription;
+  private final String taskStatus;
   private final String location;
   private final LocalDate deadline;
   private final List<String> assignedMembers;
 
   public EditTaskOutputData(
       int id,
-      String group_id,
+      String groupId,
       String name,
       String description,
-      String task_status,
+      String taskStatus,
       String location,
       LocalDate deadline,
       List<String> assignedMembers) {
 
-    this.task_id = id;
-    this.group_id = group_id;
-    this.task_name = name;
-    this.task_description = description;
+    this.taskId = id;
+    this.groupId = groupId;
+    this.taskName = name;
+    this.taskDescription = description;
 
-    this.task_status = task_status;
+    this.taskStatus = taskStatus;
     this.location = location;
     this.deadline = deadline;
     this.assignedMembers = assignedMembers;
   }
 
-  public int getTask_id() {
-    return task_id;
+  public int getTaskId() {
+    return taskId;
   }
 
-  public String getGroup_id() {
-    return group_id;
+  public String getGroupId() {
+    return groupId;
   }
 
-  public String getTask_name() {
-    return task_name;
+  public String getTaskName() {
+    return taskName;
   }
 
-  public String getTask_description() {
-    return task_description;
+  public String getTaskDescription() {
+    return taskDescription;
   }
 
-  public String getTask_status() {
-    return task_status;
+  public String getTaskStatus() {
+    return taskStatus;
   }
 
   public String getLocation() {

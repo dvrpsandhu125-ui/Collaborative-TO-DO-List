@@ -1,18 +1,24 @@
 package data_access;
 
 import entity.User;
-
 import java.util.function.Function;
 
 /**
- * Connects the group DAO to user DAO:
- * new UserIdLookupAdapter(userDao::get, userDao::getByUsername)
- * (FileUserDataAccessObject.get(userId) and getByUsername(username) both return a User, or null.)
+ * Connects the group data access object to the user data access object.
+ *
+ * <p>Supports retrieving user identifiers from usernames and usernames
+ * from user identifiers.
  */
 public class UserIdLookupAdapter implements UserIdLookup {
   private final Function<String, User> byId;
   private final Function<String, User> byUsername;
 
+  /**
+   * Constructs an adapter for looking up user information.
+   *
+   * @param byId the function used to retrieve a user by identifier
+   * @param byUsername the function used to retrieve a user by username
+   */
   public UserIdLookupAdapter(Function<String, User> byId, Function<String, User> byUsername) {
     this.byId = byId;
     this.byUsername = byUsername;
@@ -30,4 +36,3 @@ public class UserIdLookupAdapter implements UserIdLookup {
     return user == null ? null : user.getName();
   }
 }
-

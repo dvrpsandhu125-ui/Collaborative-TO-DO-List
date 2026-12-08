@@ -7,6 +7,12 @@ package use_case.manage_dashboard.edit_color;
 public class EditColorOutputData {
   private final String color;
 
+  /**
+   * Creates output data for a successfully updated color.
+   *
+   * @param color the updated color
+   */
+
   public EditColorOutputData(String color) {
     this.color = color;
   }

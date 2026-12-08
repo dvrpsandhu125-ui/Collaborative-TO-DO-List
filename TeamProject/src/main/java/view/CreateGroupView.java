@@ -24,23 +24,44 @@ public class CreateGroupView extends JPanel implements GroupViewModelListener {
     this.viewModel = viewModel;
     viewModel.addListener(this);
 
-    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    setLayout(new BorderLayout());
+    setBorder(BorderFactory.createEmptyBorder(16, 24, 24, 24));
     errorLabel.setForeground(Color.RED);
+    errorLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    final JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 5));
     top.add(backButton);
 
-    JPanel nameRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
-    nameRow.add(new JLabel("Group name:"));
+    final JLabel title = new JLabel("Create a Group");
+    title.setFont(title.getFont().deriveFont(Font.BOLD, 26f));
+    title.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+    final JPanel nameRow = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 0));
+    nameRow.add(new JLabel("Group Name"));
     nameRow.add(nameField);
+    nameRow.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    JPanel bottom = new JPanel(new FlowLayout(FlowLayout.LEFT));
+    final JPanel bottom = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    createButton.setPreferredSize(new Dimension(
+            createButton.getPreferredSize().width + 40, createButton.getPreferredSize().height));
     bottom.add(createButton);
+    bottom.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    add(top);
-    add(nameRow);
-    add(errorLabel);
-    add(bottom);
+    final JPanel center = new JPanel();
+    center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
+    center.add(Box.createVerticalGlue());
+    center.add(title);
+    center.add(Box.createVerticalStrut(50));
+    center.add(nameRow);
+    center.add(Box.createVerticalStrut(8));
+    center.add(errorLabel);
+    center.add(Box.createVerticalStrut(16));
+    center.add(bottom);
+    center.add(Box.createVerticalGlue());
+    center.add(Box.createVerticalStrut(top.getPreferredSize().height));
+
+    add(top, BorderLayout.NORTH);
+    add(center, BorderLayout.CENTER);
 
     nameField.getDocument().addDocumentListener((SimpleDocumentListener) () -> {
       viewModel.getState().setGroupName(nameField.getText());
@@ -51,6 +72,10 @@ public class CreateGroupView extends JPanel implements GroupViewModelListener {
       controller.createGroup(s.getUsername(), s.getGroupName());
     });
     backButton.addActionListener(e -> onBack.run());
+
+    UIStyle.applyTo(this);
+    nameRow.setMaximumSize(nameRow.getPreferredSize());
+    bottom.setMaximumSize(bottom.getPreferredSize());
   }
 
   @Override

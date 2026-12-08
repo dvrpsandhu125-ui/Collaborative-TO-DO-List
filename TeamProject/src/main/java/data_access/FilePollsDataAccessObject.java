@@ -79,8 +79,12 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
       final int optionId = Integer.parseInt(col[1]);
       final PollOption option = new PollOption(optionId, LocalDateTime.parse(col[2]));
 
-      polls.get(pollId).addOption(option);
-      optionsByKey.put(pollId + ":" + optionId, option);
+      AvailabilityPoll poll = polls.get(pollId);
+
+      if (poll != null) {
+        poll.addOption(option);
+        optionsByKey.put(pollId + ":" + optionId, option);
+      }
     }
 
     for (String[] col : readRows(votesFile, VOTES_HEADER)) {
@@ -88,7 +92,9 @@ public class FilePollsDataAccessObject implements PollDataAccessInterface {
       final PollOption option = optionsByKey.get(col[0] + ":" + col[1]);
       final User voter = userDataAccessObject.get(col[2]);
 
-      polls.get(pollId).submitVote(voter, option);
+      if (polls.containsKey(pollId) && option != null && voter != null) {
+        polls.get(pollId).submitVote(voter, option);
+      }
     }
 
     for (AvailabilityPoll poll : polls.values()) {

@@ -1,13 +1,15 @@
 package use_case.create_editing_task.editing_task;
 
-import entity.User;
-
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Stores the input data required to edit a task.
+ */
+
 public class EditTaskInputData {
-  private final String group_id;
-  private final int task_id;
+  private final String groupId;
+  private final int taskId;
   private final String name;
   private final String description;
   private final String status;
@@ -15,10 +17,21 @@ public class EditTaskInputData {
   private final String location;
   private final List<String> assignedMembers;
 
-
+  /**
+   * Creates input data for editing a task.
+   *
+   * @param groupId the identifier of the group containing the task
+   * @param taskId the identifier of the task being edited
+   * @param name the updated task name
+   * @param description the updated task description
+   * @param status the updated task status
+   * @param deadline the updated task deadline
+   * @param location the updated task location
+   * @param assignedMembers the updated list of assigned members
+   */
   public EditTaskInputData(
-      String group_id,
-      int task_id,
+      String groupId,
+      int taskId,
       String name,
       String description,
       String status,
@@ -26,8 +39,8 @@ public class EditTaskInputData {
       String location,
       List<String> assignedMembers) {
 
-    this.group_id = group_id;
-    this.task_id = task_id;
+    this.groupId = groupId;
+    this.taskId = taskId;
     this.name = name;
     this.description = description;
     this.status = status;
@@ -35,6 +48,12 @@ public class EditTaskInputData {
     this.location = location;
     this.assignedMembers = assignedMembers;
   }
+
+  /**
+   * Returns the task name.
+   *
+   * @return the task name
+   */
 
   public String getName() {
     return name;
@@ -60,12 +79,12 @@ public class EditTaskInputData {
     return assignedMembers;
   }
 
-  public String getGroup_id() {
-    return group_id;
+  public String getGroupId() {
+    return groupId;
   }
 
-  public int getTask_id() {
-    return task_id;
+  public int getTaskId() {
+    return taskId;
   }
 
 }

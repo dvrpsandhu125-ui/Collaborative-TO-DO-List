@@ -7,6 +7,11 @@ package use_case.manage_dashboard.edit_password;
 public class EditPasswordOutputData {
   private final String password;
 
+  /**
+   * Creates output data for a successfully updated password.
+   *
+   * @param password the updated password
+   */
   public EditPasswordOutputData(String password) {
     this.password = password;
   }

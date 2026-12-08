@@ -1,8 +1,16 @@
 package use_case.manage_attachments.add_attachment;
 
-/** The file storage service is not set up on this computer (for example no Cloudinary key). */
+/**
+ * Indicates that the file storage service is not configured or available
+ * on the current computer.
+ */
 public class StorageUnavailableException extends StorageException {
-    public StorageUnavailableException(String message) {
-        super(message, null);
-    }
+  /**
+   * Creates a StorageUnavailableException with the specified error message.
+   *
+   * @param message the description of why the storage service is unavailable
+   */
+  public StorageUnavailableException(String message) {
+    super(message, null);
+  }
 }

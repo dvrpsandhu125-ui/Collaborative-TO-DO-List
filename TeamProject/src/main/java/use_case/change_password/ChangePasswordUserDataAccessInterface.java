@@ -8,12 +8,18 @@ import entity.User;
 public interface ChangePasswordUserDataAccessInterface {
 
   /**
-   * Updates the system to record this user's password.
+   * Retrieves a user by username.
    *
-   * @param user the user whose password is to be updated
+   * @param username the username of the user
+   * @return the user associated with the username
    */
 
   User get(String username);
+  /**
+   * Updates the user's password in the data store.
+   *
+   * @param user the user whose password is to be updated
+   */
 
   void changePassword(User user);
 }

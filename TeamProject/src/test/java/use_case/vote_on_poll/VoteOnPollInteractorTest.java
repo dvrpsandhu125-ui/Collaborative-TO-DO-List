@@ -7,8 +7,8 @@ import entity.PollOption;
 import entity.Task;
 import entity.User;
 import entity.UserFactory;
-import interface_adapters.presenters.VoteOnPollPresenter;
-import interface_adapters.view_models.PollViewModel;
+import interface_adapters.poll.presenters.VoteOnPollPresenter;
+import interface_adapters.poll.presenters.PollViewModel;
 
 import java.time.LocalDateTime;
 

@@ -19,6 +19,8 @@ public class ClosePollOutputData {
   }
 
   /**
+   * Returns the poll ID.
+   *
    * @return the identifier of the poll
    */
   public int getPollId() {
@@ -26,6 +28,8 @@ public class ClosePollOutputData {
   }
 
   /**
+   * Returns the result message.
+   *
    * @return the result message
    */
   public String getMessage() {

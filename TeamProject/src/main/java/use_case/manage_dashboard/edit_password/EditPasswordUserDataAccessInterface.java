@@ -2,6 +2,9 @@ package use_case.manage_dashboard.edit_password;
 
 import entity.User;
 
+/**
+ * Defines data access operations for the Edit Password use case.
+ */
 public interface EditPasswordUserDataAccessInterface {
   /**
    * Returns the user with the given username, or null if none exists.

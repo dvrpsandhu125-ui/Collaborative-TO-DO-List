@@ -1,7 +1,5 @@
 package use_case.manage_dashboard.switch_groups;
 
-import use_case.manage_dashboard.edit_password.EditPasswordInputData;
-
 /**
  * The Switch Groups Use Case.
  */

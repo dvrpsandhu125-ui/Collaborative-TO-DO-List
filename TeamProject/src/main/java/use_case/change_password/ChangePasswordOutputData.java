@@ -7,6 +7,12 @@ public class ChangePasswordOutputData {
 
   private final String username;
 
+  /**
+   * Creates output data for a successful password change.
+   *
+   * @param username the username of the user whose password was changed
+   */
+
   public ChangePasswordOutputData(String username) {
     this.username = username;
   }

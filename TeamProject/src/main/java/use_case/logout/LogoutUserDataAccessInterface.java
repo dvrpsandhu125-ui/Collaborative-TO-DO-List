@@ -21,5 +21,12 @@ public interface LogoutUserDataAccessInterface {
    */
   void setCurrentUserId(String userId);
 
+  /**
+   * Retrieves a user by their ID.
+   *
+   * @param userId the ID of the user to retrieve
+   * @return the user with the specified ID
+   */
+
   User get(String userId);
 }

@@ -1,5 +1,8 @@
 package view;
 
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import javax.swing.BorderFactory;
 import interface_adapters.create_edit_group.GroupController;
 import interface_adapters.create_edit_group.GroupState;
 import interface_adapters.create_edit_group.GroupViewModel;
@@ -27,6 +30,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   };// receives the group id
   private Consumer<String> onOpenTasks = groupId -> {
   };
+  private Consumer<String> onSeeMembers = groupId -> {
+  };
 
   private final JPanel rowsPanel = new JPanel();
   private final Map<String, JTextField> nameFields = new LinkedHashMap<>();
@@ -36,7 +41,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     this.viewModel = viewModel;
     viewModel.addListener(this);
 
-    setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+    setLayout(new BorderLayout(10, 10));
+    setBorder(BorderFactory.createEmptyBorder(15, 15, 15, 15));
     errorLabel.setForeground(Color.RED);
     rowsPanel.setLayout(new BoxLayout(rowsPanel, BoxLayout.Y_AXIS));
 
@@ -45,18 +51,38 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     JButton saveButton = new JButton("Save Changes");
     JButton undoButton = new JButton("Undo");
 
-    JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
-    top.add(backButton);
-    JPanel createRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
+
+    JPanel top = new JPanel(new BorderLayout());
+
+    JPanel createRow = new JPanel(new FlowLayout(FlowLayout.CENTER));
     createRow.add(createButton);
 
-    add(top);
-    add(createRow);
-    add(new JLabel("Edit groups:"));
-    add(new JScrollPane(rowsPanel));
-    add(errorLabel);
-    add(saveButton);
-    add(undoButton);
+    JPanel rightSpacer = new JPanel();
+    rightSpacer.setPreferredSize(backButton.getPreferredSize());
+
+    top.add(backButton, BorderLayout.WEST);
+    top.add(createRow, BorderLayout.CENTER);
+    top.add(rightSpacer, BorderLayout.EAST);
+
+    JScrollPane scrollPane = new JScrollPane(rowsPanel);
+
+    JPanel bottom = new JPanel(new BorderLayout());
+
+    JPanel buttonsPanel = new JPanel(
+        new FlowLayout(FlowLayout.CENTER, 15, 10));
+
+    buttonsPanel.add(saveButton);
+    buttonsPanel.add(undoButton);
+
+    errorLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+    bottom.add(errorLabel, BorderLayout.NORTH);
+    bottom.add(buttonsPanel, BorderLayout.CENTER);
+
+
+    add(top, BorderLayout.NORTH);
+    add(scrollPane, BorderLayout.CENTER);
+    add(bottom, BorderLayout.SOUTH);
 
     backButton.addActionListener(e -> {
       viewModel.clearHistory();
@@ -122,24 +148,37 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
               documentListenerHelper();
             }
           });
-      JButton invite = new JButton("Invite");
+      JButton invite = new JButton("Add");
       JButton leave = new JButton("Leave");
+      JButton seeMembers = new JButton("See Members");
       JButton openTasks = new JButton("Open Tasks");
       openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
-      leave.setEnabled(false);                       // no leave-group use case yet
-      leave.setToolTipText("Not available yet");
+      leave.setEnabled(true);                       // no leave-group use case yet
+      leave.addActionListener(e -> {
+        controller.leaveGroup(
+            viewModel.getState().getUsername(),
+            group.getKey()
+        );
+      });
+      seeMembers.addActionListener(e -> onSeeMembers.accept(group.getKey()));
 
       invite.addActionListener(e -> onInvite.accept(group.getKey()));
 
-      JPanel row = new JPanel(new FlowLayout(FlowLayout.LEFT));
+      JPanel row = new JPanel(
+          new FlowLayout(FlowLayout.LEFT, 10, 10));
+
+      row.setPreferredSize(new Dimension(0, 65));
+      row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 65));
       row.add(nameField);
       row.add(invite);
       row.add(leave);
+      row.add(seeMembers);
       row.add(openTasks);
       rowsPanel.add(row);
       nameFields.put(group.getKey(), nameField);
     }
     errorLabel.setText(s.getError().isEmpty() ? " " : s.getError());
+    UIStyle.applyTo(this);
     rowsPanel.revalidate();
     rowsPanel.repaint();
   }
@@ -153,7 +192,10 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
 
       for (Map.Entry<String, JTextField> entry : nameFields.entrySet()) {
         entry.getValue().setText(
-            state.getDraftGroupNames().get(entry.getKey())
+            state.getDraftGroupNames().getOrDefault(
+                entry.getKey(),
+                state.getGroups().get(entry.getKey())
+            )
         );
       }
     } finally {
@@ -183,5 +225,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
 
   public void setOnOpenTasks(Consumer<String> onOpenTasks) {
     this.onOpenTasks = onOpenTasks;
+  }
+  public void setOnSeeMembers(Consumer<String> onSeeMembers) {
+    this.onSeeMembers = onSeeMembers;
   }
 }

@@ -9,7 +9,13 @@ public class EditNameInputData {
   private final String userId;
   private final String currentName;
   private final String newName;
-
+  /**
+   * Creates input data for changing a user's name.
+   *
+   * @param userId the ID of the user whose name is being changed
+   * @param currentName the user's current name
+   * @param newName the desired new name
+   */
 
   public EditNameInputData(String userId, String currentName, String newName) {
     this.userId = userId;

@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.Map;
+import java.util.function.Consumer;
 
 /**
  * The View for the Switch Groups Use Case.
@@ -34,10 +35,12 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
   private Runnable onLogout = () -> {
   };
 
+  private Consumer<String> onOpenGroup = groupId -> {
+  };
+
   private final JLabel welcomeLabel = new JLabel();
   private final JButton editProfileLink = new JButton("<html><u>Edit profile</u></html>");
   private final JPanel groupListPanel = new JPanel();
-  private final JButton addGroupButton = new JButton("Add group");
   private final JButton manageGroupsButton = new JButton("Manage groups");
   private final JButton logoutButton = new JButton("Logout");
 
@@ -68,15 +71,14 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     groupScrollPane.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     // Add group / Manage groups (teammates' use cases)
-    addGroupButton.setActionCommand(ADD_GROUP_COMMAND);
     manageGroupsButton.setActionCommand(MANAGE_GROUPS_COMMAND);
-    addGroupButton.addActionListener(this);
     manageGroupsButton.addActionListener(this);
     logoutButton.setActionCommand("logout");
     logoutButton.addActionListener(this);
 
-    final JPanel bottomButtons = new JPanel();
-    bottomButtons.add(addGroupButton);
+    final JPanel bottomButtons = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+    manageGroupsButton.setPreferredSize(new Dimension(140, 30));
+    logoutButton.setPreferredSize(new Dimension(140, 30));
     bottomButtons.add(manageGroupsButton);
     bottomButtons.setAlignmentX(Component.CENTER_ALIGNMENT);
     bottomButtons.add(logoutButton);
@@ -146,6 +148,7 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
     } else {
       // Any other button is a group row; its action command is the group ID.
       switchGroupsController.execute(command);
+      onOpenGroup.accept(command);
     }
   }
 
@@ -190,5 +193,9 @@ public class DashboardView extends JPanel implements ActionListener, DashboardVi
 
   public void setOnLogout(Runnable onLogout) {
     this.onLogout = onLogout;
+  }
+
+  public void setOnOpenGroup(Consumer<String> onOpenGroup) {
+    this.onOpenGroup = onOpenGroup;
   }
 }

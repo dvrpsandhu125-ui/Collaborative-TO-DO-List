@@ -2,10 +2,6 @@ package use_case.manage_dashboard.edit_name;
 
 import entity.User;
 import entity.UserFactory;
-import use_case.manage_dashboard.edit_name.EditNameInputData;
-import use_case.manage_dashboard.edit_name.EditNameOutputBoundary;
-import use_case.manage_dashboard.edit_name.EditNameOutputData;
-import use_case.manage_dashboard.edit_name.EditNameUserDataAccessInterface;
 
 /**
  * The Manage Dashboard Interactor.
@@ -15,6 +11,13 @@ public class EditNameInteractor implements EditNameInputBoundary {
   private final EditNameUserDataAccessInterface userDataAccessObject;
   private final EditNameOutputBoundary userPresenter;
   private final UserFactory userFactory;
+  /**
+   * Creates an EditNameInteractor.
+   *
+   * @param editNameUserDataAccessInterface provides access to user data
+   * @param userPresenter presents the result of the edit name operation
+   * @param userFactory creates updated User objects
+   */
 
   public EditNameInteractor(EditNameUserDataAccessInterface editNameUserDataAccessInterface,
                             EditNameOutputBoundary userPresenter,
@@ -31,11 +34,10 @@ public class EditNameInteractor implements EditNameInputBoundary {
     // 1st Case: No name was inputted
     if ("".equals(editNameInputData.getNewName())) {
       userPresenter.prepareFailView("New name is empty.");
-    }
-    // 2nd case: username already exists
-    else if (userDataAccessObject.usernameTaken(editNameInputData.getNewName()) &&
-        !editNameInputData.getNewName().equals(editNameInputData.getCurrentName())) {
-      userPresenter.prepareFailView(editNameInputData.getNewName() + ": Username is already taken.");
+    } else if (userDataAccessObject.usernameTaken(editNameInputData.getNewName())
+            && !editNameInputData.getNewName().equals(editNameInputData.getCurrentName())) {
+      userPresenter.prepareFailView(
+              editNameInputData.getNewName() + ": Username is already taken.");
     } else {
       final User existing = userDataAccessObject.get(editNameInputData.getUserId());
       final User updated = userFactory.create(

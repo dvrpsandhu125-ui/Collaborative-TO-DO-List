@@ -5,15 +5,23 @@ import entity.AvailabilityPoll;
 
 /**
  * Implements the close poll use case.
- * <p>
- * Retrieves the poll, confirms the selected option, and saves the updated poll.
+ *
+ * <p>Retrieves the poll, confirms the selected option, and saves the updated poll.
  * The selected date and time is used to schedule the associated task.
  */
 public class ClosePollInteractor implements ClosePollInputBoundary {
   private final PollDataAccessInterface pollDataAccess;
   private final ClosePollOutputBoundary presenter;
+  /**
+   * Creates a ClosePollInteractor.
+   *
+   * @param pollDataAccess provides access to availability polls
+   * @param presenter presents the result of the close poll use case
+   */
 
-  public ClosePollInteractor(PollDataAccessInterface pollDataAccess, ClosePollOutputBoundary presenter) {
+  public ClosePollInteractor(
+          PollDataAccessInterface pollDataAccess,
+          ClosePollOutputBoundary presenter) {
     this.pollDataAccess = pollDataAccess;
     this.presenter = presenter;
   }
@@ -35,7 +43,8 @@ public class ClosePollInteractor implements ClosePollInputBoundary {
 
     pollDataAccess.save(poll);
 
-    ClosePollOutputData outputData = new ClosePollOutputData(poll.getPollId(), "Poll closed successfully!");
+    ClosePollOutputData outputData =
+            new ClosePollOutputData(poll.getPollId(), "Poll closed successfully!");
 
     presenter.prepareSuccessView(outputData);
   }

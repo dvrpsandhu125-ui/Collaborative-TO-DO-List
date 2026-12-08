@@ -6,7 +6,6 @@ import entity.PollOption;
 
 /**
  * Implements the vote on poll use case.
- * <p>
  * Retrieves the selected poll and option, submits the user's vote,
  * and saves the updated poll.
  */
@@ -14,7 +13,14 @@ public class VoteOnPollInteractor implements VoteOnPollInputBoundary {
   private final PollDataAccessInterface pollDataAccess;
   private final VoteOnPollOutputBoundary presenter;
 
-  public VoteOnPollInteractor(PollDataAccessInterface pollDataAccess, VoteOnPollOutputBoundary presenter) {
+  /**
+   * Creates a VoteOnPollInteractor.
+   *
+   * @param pollDataAccess provides access to poll data
+   * @param presenter presents the result of the vote operation
+   */
+  public VoteOnPollInteractor(PollDataAccessInterface pollDataAccess,
+                              VoteOnPollOutputBoundary presenter) {
     this.pollDataAccess = pollDataAccess;
     this.presenter = presenter;
   }
@@ -49,7 +55,8 @@ public class VoteOnPollInteractor implements VoteOnPollInputBoundary {
 
     pollDataAccess.save(poll);
 
-    VoteOnPollOutputData outputData = new VoteOnPollOutputData(poll.getPollId(), "Vote submitted successfully!");
+    VoteOnPollOutputData outputData =
+            new VoteOnPollOutputData(poll.getPollId(), "Vote submitted successfully!");
 
     presenter.prepareSuccessView(outputData);
 

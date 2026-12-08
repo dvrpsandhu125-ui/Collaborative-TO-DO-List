@@ -65,6 +65,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         header.add(new JLabel("Status"));
         header.add(new JLabel("Deadline"));
         header.add(new JLabel("Location"));
+        header.add(new JLabel("Members"));
         header.add(new JLabel("Edit"));
         header.add(new JLabel("Polls"));
         header.add(new JLabel("Attachments"));
@@ -103,12 +104,12 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
 
         this.add(scrollPane, BorderLayout.CENTER);
         JPanel topPanel = new JPanel(new BorderLayout());
-      
+
         JPanel centerPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        
+
         createButton.setPreferredSize(new Dimension(150, 30));
         centerPanel.add(createButton);
-      
+
         topPanel.add(backButton, BorderLayout.WEST);
         topPanel.add(createButton, BorderLayout.CENTER);
         topPanel.add(trashButton, BorderLayout.EAST);
@@ -155,10 +156,11 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
                 tasksPanel.add(createTaskRow(task));
             }
 
-            tasksPanel.revalidate();
-            tasksPanel.repaint();
-
+            //tasksPanel.revalidate();
+            //tasksPanel.repaint();
         }
+        tasksPanel.revalidate();
+        tasksPanel.repaint();
     }
 
 
@@ -192,7 +194,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     JButton pollButton = new JButton("Polls");
     pollButton.addActionListener(evt -> onOpenPolls.accept(task));
     row.add(pollButton);
-    
+
     JButton attachmentButton = new JButton("Attachments");
 
         attachmentButton.addActionListener(
