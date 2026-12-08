@@ -1,99 +1,112 @@
 package org.example;
 
-import data_access.*;
-import interface_adapters.ViewManagerModel;
-import interface_adapters.login.LoginViewModel;
-import interface_adapters.signup.SignupViewModel;
-import interface_adapters.logged_in.LoggedInViewModel;
-import interface_adapters.manage_dashboard.DashboardViewModel;
-import interface_adapters.login.LoginPresenter;
-import interface_adapters.login.LoginController;
-import interface_adapters.signup.SignupPresenter;
-import interface_adapters.signup.SignupController;
-import interface_adapters.logout.LogoutController;
-import interface_adapters.logout.LogoutPresenter;
-import interface_adapters.logged_in.ChangePasswordController;
-import interface_adapters.logged_in.ChangePasswordPresenter;
-import interface_adapters.manage_dashboard.EditProfileViewModel;
-import interface_adapters.manage_dashboard.EditNameController;
-import interface_adapters.manage_dashboard.EditNamePresenter;
-import interface_adapters.manage_dashboard.EditPasswordController;
-import interface_adapters.manage_dashboard.EditPasswordPresenter;
-import interface_adapters.manage_dashboard.EditColorController;
-import interface_adapters.manage_dashboard.EditColorPresenter;
-import interface_adapters.create_edit_group.GroupState;
-import interface_adapters.create_edit_group.GroupViewModel;
-import interface_adapters.create_edit_group.GroupController;
-import interface_adapters.create_edit_group.Navigator;
-import interface_adapters.create_edit_group.CreateGroupPresenter;
-import interface_adapters.create_edit_group.AddMemberPresenter;
-import interface_adapters.create_edit_group.EditGroupNamePresenter;
-import interface_adapters.creating_editing_task.CreateTaskPresenter;
-import interface_adapters.creating_editing_task.EditTaskPresenter;
-import interface_adapters.creating_editing_task.TaskTableViewModel;
-import interface_adapters.creating_editing_task.CreateTaskViewModel;
-import interface_adapters.creating_editing_task.EditTaskViewModel;
-import interface_adapters.creating_editing_task.CreateTaskController;
-import interface_adapters.creating_editing_task.EditTaskController;
-import interface_adapters.switch_groups.SwitchGroupsPresenter;
-import interface_adapters.switch_groups.SwitchGroupsController;
-import interface_adapters.trash.TrashViewModel;
-import interface_adapters.poll.presenters.PollViewModel;
-import interface_adapters.poll.presenters.CreatePollPresenter;
-import interface_adapters.poll.presenters.VoteOnPollPresenter;
-import interface_adapters.poll.presenters.ClosePollPresenter;
-import interface_adapters.poll.presenters.CreatePollController;
-import interface_adapters.poll.presenters.VoteOnPollController;
-import interface_adapters.poll.presenters.ClosePollController;
-import interface_adapters.trash.TrashController;
-import interface_adapters.trash.TrashPresenter;
-
-import use_case.logout.LogoutInteractor;
-import use_case.login.LoginInteractor;
-import use_case.manage_attachments.add_attachment.FileStorageGateway;
-import use_case.signup.SignupInteractor;
-import use_case.change_password.ChangePasswordInteractor;
-import use_case.manage_dashboard.edit_name.EditNameInteractor;
-import use_case.manage_dashboard.edit_password.EditPasswordInteractor;
-import use_case.manage_dashboard.edit_color.EditColorInteractor;
-import use_case.create_edit_group.create_group.CreateGroupInteractor;
-import use_case.create_edit_group.add_member.AddMemberInteractor;
-import use_case.create_edit_group.edit_group_name.EditGroupNameInteractor;
-import use_case.create_editing_task.creating_task.CreateTaskInteractor;
-import use_case.create_editing_task.editing_task.EditTaskInteractor;
-import use_case.manage_dashboard.switch_groups.SwitchGroupsInteractor;
-import use_case.create_poll.CreatePollInteractor;
-import use_case.vote_on_poll.VoteOnPollInteractor;
-import use_case.close_poll.ClosePollInteractor;
-import use_case.trash.TrashInteractor;
-import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
-import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
-
+import data_access.AttachmentTaskLookupAdapter;
+import data_access.CloudinaryFileStorage;
+import data_access.FileAttachmentDataAccessObject;
+import data_access.FileGroupDataAccessObject;
+import data_access.FilePollsDataAccessObject;
+import data_access.FileTaskDataAccessObject;
+import data_access.FileUserDataAccessObject;
+import data_access.HttpFileDownloader;
+import data_access.UnavailableFileStorage;
+import entity.Group;
 import entity.User;
 import entity.UserFactory;
-import entity.Group;
-
-import view.*;
-import view.TrashView;
-import view.AttachmentsPanel;
-import data_access.CloudinaryFileStorage;
-import data_access.HttpFileDownloader;
+import interface_adapters.ViewManagerModel;
+import interface_adapters.create_edit_group.AddMemberPresenter;
+import interface_adapters.create_edit_group.CreateGroupPresenter;
+import interface_adapters.create_edit_group.EditGroupNamePresenter;
+import interface_adapters.create_edit_group.GroupController;
+import interface_adapters.create_edit_group.GroupState;
+import interface_adapters.create_edit_group.GroupViewModel;
+import interface_adapters.create_edit_group.Navigator;
+import interface_adapters.creating_editing_task.CreateTaskController;
+import interface_adapters.creating_editing_task.CreateTaskPresenter;
+import interface_adapters.creating_editing_task.CreateTaskViewModel;
+import interface_adapters.creating_editing_task.EditTaskController;
+import interface_adapters.creating_editing_task.EditTaskPresenter;
+import interface_adapters.creating_editing_task.EditTaskViewModel;
+import interface_adapters.creating_editing_task.TaskTableViewModel;
+import interface_adapters.logged_in.ChangePasswordController;
+import interface_adapters.logged_in.ChangePasswordPresenter;
+import interface_adapters.logged_in.LoggedInViewModel;
+import interface_adapters.login.LoginController;
+import interface_adapters.login.LoginPresenter;
+import interface_adapters.login.LoginViewModel;
+import interface_adapters.logout.LogoutController;
+import interface_adapters.logout.LogoutPresenter;
 import interface_adapters.manage_attachments.AddAttachmentPresenter;
 import interface_adapters.manage_attachments.AttachmentController;
 import interface_adapters.manage_attachments.AttachmentState;
 import interface_adapters.manage_attachments.AttachmentViewModel;
 import interface_adapters.manage_attachments.ExportGroupFilesPresenter;
-
-
+import interface_adapters.manage_dashboard.DashboardViewModel;
+import interface_adapters.manage_dashboard.EditColorController;
+import interface_adapters.manage_dashboard.EditColorPresenter;
+import interface_adapters.manage_dashboard.EditNameController;
+import interface_adapters.manage_dashboard.EditNamePresenter;
+import interface_adapters.manage_dashboard.EditPasswordController;
+import interface_adapters.manage_dashboard.EditPasswordPresenter;
+import interface_adapters.manage_dashboard.EditProfileViewModel;
+import interface_adapters.poll.presenters.ClosePollController;
+import interface_adapters.poll.presenters.ClosePollPresenter;
+import interface_adapters.poll.presenters.CreatePollController;
+import interface_adapters.poll.presenters.CreatePollPresenter;
+import interface_adapters.poll.presenters.PollViewModel;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import interface_adapters.poll.presenters.VoteOnPollPresenter;
+import interface_adapters.signup.SignupController;
+import interface_adapters.signup.SignupPresenter;
+import interface_adapters.signup.SignupViewModel;
+import interface_adapters.switch_groups.SwitchGroupsController;
+import interface_adapters.switch_groups.SwitchGroupsPresenter;
+import interface_adapters.trash.TrashController;
+import interface_adapters.trash.TrashPresenter;
+import interface_adapters.trash.TrashViewModel;
+import java.awt.CardLayout;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import java.awt.CardLayout;
+import use_case.change_password.ChangePasswordInteractor;
+import use_case.close_poll.ClosePollInteractor;
+import use_case.create_edit_group.add_member.AddMemberInteractor;
+import use_case.create_edit_group.create_group.CreateGroupInteractor;
+import use_case.create_edit_group.edit_group_name.EditGroupNameInteractor;
+import use_case.create_editing_task.creating_task.CreateTaskInteractor;
+import use_case.create_editing_task.editing_task.EditTaskInteractor;
+import use_case.create_poll.CreatePollInteractor;
+import use_case.login.LoginInteractor;
+import use_case.logout.LogoutInteractor;
+import use_case.manage_attachments.add_attachment.AddAttachmentInteractor;
+import use_case.manage_attachments.add_attachment.FileStorageGateway;
+import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor;
+import use_case.manage_dashboard.edit_color.EditColorInteractor;
+import use_case.manage_dashboard.edit_name.EditNameInteractor;
+import use_case.manage_dashboard.edit_password.EditPasswordInteractor;
+import use_case.manage_dashboard.switch_groups.SwitchGroupsInteractor;
+import use_case.signup.SignupInteractor;
+import use_case.trash.TrashInteractor;
+import use_case.vote_on_poll.VoteOnPollInteractor;
+import view.AttachmentsPanel;
+import view.CreateGroupView;
+import view.CreateTaskView;
+import view.DashboardView;
+import view.EditProfileView;
+import view.EditTaskView;
+import view.Gradient;
+import view.LoggedInView;
+import view.LoginView;
+import view.ManageGroupsView;
+import view.PollDashboardView;
+import view.SignupView;
+import view.TaskTableView;
+import view.TrashView;
+import view.ViewManager;
 
 /**
  * Constructs and connects the application's views, controllers,
  * use cases, presenters, and data access objects.
- * <p>
- * Also configures the availability poll feature, including
+ *
+ * <p>Also configures the availability poll feature, including
  * creating polls, voting, and closing polls.
  */
 public class AppBuilder {
@@ -108,10 +121,8 @@ public class AppBuilder {
   private final EditTaskViewModel editTaskViewModel = new EditTaskViewModel();
   private final PollViewModel pollViewModel = new PollViewModel();
   private final TrashViewModel trashViewModel = new TrashViewModel();
-  private final AttachmentViewModel attachmentViewModel =
-      new AttachmentViewModel();
+  private final AttachmentViewModel attachmentViewModel = new AttachmentViewModel();
   private final AttachmentsPanel attachmentsPanel = new AttachmentsPanel(attachmentViewModel);
-
 
   private final JFrame frame = new JFrame("Collaborative To-Do List");
   private final JPanel views = new Gradient(new CardLayout());
@@ -131,29 +142,23 @@ public class AppBuilder {
     viewManagerModel.setState(viewName);
     viewManagerModel.notifyViewChanged();
   };
-  private final TaskTableView taskTableView =
-      new TaskTableView(taskTableViewModel, createTaskViewModel, editTaskViewModel);
+  private final TaskTableView taskTableView = new TaskTableView(
+      taskTableViewModel, createTaskViewModel, editTaskViewModel);
   private final CreateTaskView createTaskView = new CreateTaskView(createTaskViewModel);
   private final EditTaskView editTaskView = new EditTaskView(editTaskViewModel);
 
   private final UserFactory userFactory = new UserFactory();
   private String taskTableBackTarget = DashboardViewModel.VIEW_NAME;
 
-  private final FileUserDataAccessObject userDataAccessObject =
-      new FileUserDataAccessObject("users.csv", userFactory);
-  private final FileGroupDataAccessObject groupDataAccessObject =
-      new FileGroupDataAccessObject("groups.csv", userDataAccessObject);
-  private final FileTaskDataAccessObject taskDataAccessObject =
-      new FileTaskDataAccessObject("tasks.csv", userDataAccessObject);
-  private final FilePollsDataAccessObject pollDataAccessObject =
-      new FilePollsDataAccessObject(
-          "polls.csv",
-          "polls_options.csv",
-          "poll_votes.csv",
-          userDataAccessObject,
-          taskDataAccessObject
-      );
-
+  private final FileUserDataAccessObject userDataAccessObject = new FileUserDataAccessObject(
+      "users.csv", userFactory);
+  private final FileGroupDataAccessObject groupDataAccessObject = new FileGroupDataAccessObject(
+      "groups.csv", userDataAccessObject);
+  private final FileTaskDataAccessObject taskDataAccessObject = new FileTaskDataAccessObject(
+      "tasks.csv", userDataAccessObject);
+  private final FilePollsDataAccessObject pollDataAccessObject = new FilePollsDataAccessObject(
+      "polls.csv", "polls_options.csv", "poll_votes.csv",
+      userDataAccessObject, taskDataAccessObject);
 
   private final FileAttachmentDataAccessObject attachmentDataAccessObject =
       new FileAttachmentDataAccessObject("attachments.csv");
@@ -171,56 +176,62 @@ public class AppBuilder {
   private final AttachmentTaskLookupAdapter attachmentTaskLookupAdapter =
       new AttachmentTaskLookupAdapter(taskDataAccessObject);
 
-  private final HttpFileDownloader httpFileDownloader =
-      new HttpFileDownloader();
+  private final HttpFileDownloader httpFileDownloader = new HttpFileDownloader();
 
-  private final LoginPresenter loginPresenter = new LoginPresenter(
-      viewManagerModel,
-      loggedInViewModel,
-      loginViewModel,
-      editProfileViewModel,
-      userDataAccessObject,
-      dashboardViewModel,
-      groupDataAccessObject
-  );
-  private final LoginInteractor loginInteractor = new LoginInteractor(userDataAccessObject, loginPresenter);
+  private final LoginPresenter loginPresenter = new LoginPresenter(viewManagerModel,
+      loggedInViewModel, loginViewModel, editProfileViewModel,
+      userDataAccessObject, dashboardViewModel, groupDataAccessObject);
+  private final LoginInteractor loginInteractor = new LoginInteractor(userDataAccessObject,
+      loginPresenter);
   private final LoginController loginController = new LoginController(loginInteractor);
 
-  private final SignupPresenter signupPresenter = new SignupPresenter(viewManagerModel, signupViewModel, loginViewModel);
-  private final SignupInteractor signupInteractor =
-      new SignupInteractor(userDataAccessObject, signupPresenter, userFactory);
+  private final SignupPresenter signupPresenter = new SignupPresenter(viewManagerModel,
+      signupViewModel, loginViewModel);
+  private final SignupInteractor signupInteractor = new SignupInteractor(userDataAccessObject,
+      signupPresenter, userFactory);
   private final SignupController signupController = new SignupController(signupInteractor);
 
-  private final LogoutPresenter logoutPresenter = new LogoutPresenter(viewManagerModel, loggedInViewModel, loginViewModel);
-  private final LogoutInteractor logoutInteractor = new LogoutInteractor(userDataAccessObject, logoutPresenter);
+  private final LogoutPresenter logoutPresenter = new LogoutPresenter(viewManagerModel,
+      loggedInViewModel, loginViewModel);
+  private final LogoutInteractor logoutInteractor = new LogoutInteractor(userDataAccessObject,
+      logoutPresenter);
   private final LogoutController logoutController = new LogoutController(logoutInteractor);
 
-  private final ChangePasswordPresenter changePasswordPresenter = new ChangePasswordPresenter(loggedInViewModel);
-  private final ChangePasswordInteractor changePasswordInteractor =
-      new ChangePasswordInteractor(userDataAccessObject, changePasswordPresenter, userFactory);
-  private final ChangePasswordController changePasswordController = new ChangePasswordController(changePasswordInteractor);
+  private final ChangePasswordPresenter changePasswordPresenter =
+      new ChangePasswordPresenter(loggedInViewModel);
+  private final ChangePasswordInteractor changePasswordInteractor = new ChangePasswordInteractor(
+      userDataAccessObject, changePasswordPresenter, userFactory);
+  private final ChangePasswordController changePasswordController =
+      new ChangePasswordController(changePasswordInteractor);
 
-  private final EditNamePresenter editNamePresenter = new EditNamePresenter(editProfileViewModel, dashboardViewModel);
+  private final EditNamePresenter editNamePresenter =
+      new EditNamePresenter(editProfileViewModel, dashboardViewModel);
   private final EditNameInteractor editNameInteractor =
       new EditNameInteractor(userDataAccessObject, editNamePresenter, userFactory);
-  private final EditNameController editNameController = new EditNameController(editNameInteractor);
+  private final EditNameController editNameController =
+      new EditNameController(editNameInteractor);
 
-  private final EditPasswordPresenter editPasswordPresenter = new EditPasswordPresenter(editProfileViewModel);
+  private final EditPasswordPresenter editPasswordPresenter =
+      new EditPasswordPresenter(editProfileViewModel);
   private final EditPasswordInteractor editPasswordInteractor =
       new EditPasswordInteractor(userDataAccessObject, editPasswordPresenter, userFactory);
-  private final EditPasswordController editPasswordController = new EditPasswordController(editPasswordInteractor);
+  private final EditPasswordController editPasswordController =
+      new EditPasswordController(editPasswordInteractor);
 
-  private final EditColorPresenter editColorPresenter = new EditColorPresenter(editProfileViewModel, dashboardViewModel);
+  private final EditColorPresenter editColorPresenter =
+      new EditColorPresenter(editProfileViewModel, dashboardViewModel);
   private final EditColorInteractor editColorInteractor =
       new EditColorInteractor(userDataAccessObject, editColorPresenter, userFactory);
-  private final EditColorController editColorController = new EditColorController(editColorInteractor);
+  private final EditColorController editColorController =
+      new EditColorController(editColorInteractor);
 
   private final CreateGroupPresenter createGroupPresenter =
       new CreateGroupPresenter(groupViewModel, dashboardViewModel, groupNavigator);
   private final CreateGroupInteractor createGroupInteractor =
       new CreateGroupInteractor(groupDataAccessObject, createGroupPresenter);
 
-  private final AddMemberPresenter addMemberPresenter = new AddMemberPresenter(groupViewModel, dashboardViewModel);
+  private final AddMemberPresenter addMemberPresenter =
+      new AddMemberPresenter(groupViewModel, dashboardViewModel);
   private final AddMemberInteractor addMemberInteractor =
       new AddMemberInteractor(groupDataAccessObject, userDataAccessObject, addMemberPresenter);
 
@@ -253,21 +264,28 @@ public class AppBuilder {
   private final CreatePollPresenter createPollPresenter = new CreatePollPresenter(pollViewModel);
   private final CreatePollInteractor createPollInteractor =
       new CreatePollInteractor(pollDataAccessObject, createPollPresenter);
-  private final CreatePollController createPollController = new CreatePollController(createPollInteractor);
+  private final CreatePollController createPollController =
+      new CreatePollController(createPollInteractor);
 
-  private final VoteOnPollPresenter voteOnPollPresenter = new VoteOnPollPresenter(pollViewModel);
+  private final VoteOnPollPresenter voteOnPollPresenter =
+      new VoteOnPollPresenter(pollViewModel);
   private final VoteOnPollInteractor voteOnPollInteractor =
       new VoteOnPollInteractor(pollDataAccessObject, voteOnPollPresenter);
-  private final VoteOnPollController voteOnPollController = new VoteOnPollController(voteOnPollInteractor);
+  private final VoteOnPollController voteOnPollController =
+      new VoteOnPollController(voteOnPollInteractor);
 
   private final ClosePollPresenter closePollPresenter = new ClosePollPresenter(pollViewModel);
   private final ClosePollInteractor closePollInteractor =
       new ClosePollInteractor(pollDataAccessObject, closePollPresenter);
-  private final ClosePollController closePollController = new ClosePollController(closePollInteractor);
+  private final ClosePollController closePollController =
+      new ClosePollController(closePollInteractor);
 
-  private final TrashPresenter trashPresenter = new TrashPresenter(trashViewModel, taskTableViewModel);
-  private final TrashInteractor trashInteractor = new TrashInteractor(taskDataAccessObject, trashPresenter);
-  private final TrashController trashController = new TrashController(trashInteractor);
+  private final TrashPresenter trashPresenter =
+      new TrashPresenter(trashViewModel, taskTableViewModel);
+  private final TrashInteractor trashInteractor =
+      new TrashInteractor(taskDataAccessObject, trashPresenter);
+  private final TrashController trashController =
+      new TrashController(trashInteractor);
 
   private final GroupController groupController =
       new GroupController(createGroupInteractor, addMemberInteractor, editGroupNameInteractor);
@@ -275,32 +293,21 @@ public class AppBuilder {
   private final AddAttachmentPresenter addAttachmentPresenter =
       new AddAttachmentPresenter(attachmentViewModel);
   private final AddAttachmentInteractor addAttachmentInteractor =
-      new AddAttachmentInteractor(
-          attachmentTaskLookupAdapter,
-          groupDataAccessObject,
-          attachmentDataAccessObject,
-          fileStorage,
-          addAttachmentPresenter
-      );
-
+      new AddAttachmentInteractor(attachmentTaskLookupAdapter,
+          groupDataAccessObject, attachmentDataAccessObject, fileStorage, addAttachmentPresenter);
 
   private final ExportGroupFilesPresenter exportGroupFilesPresenter =
       new ExportGroupFilesPresenter(attachmentViewModel);
   private final ExportGroupFilesInteractor exportGroupFilesInteractor =
-      new ExportGroupFilesInteractor(
-          groupDataAccessObject,
-          attachmentDataAccessObject,
-          httpFileDownloader,
-          exportGroupFilesPresenter
-      );
+      new ExportGroupFilesInteractor(groupDataAccessObject,
+          attachmentDataAccessObject, httpFileDownloader, exportGroupFilesPresenter);
 
   private final AttachmentController attachmentController =
-      new AttachmentController(
-          addAttachmentInteractor,
-          exportGroupFilesInteractor
-      );
+      new AttachmentController(addAttachmentInteractor, exportGroupFilesInteractor);
 
-
+  /**
+   * Constructs the application and connects its views and use cases.
+   */
   public AppBuilder() {
     views.add(loginView, LoginViewModel.VIEW_NAME);
     views.add(signupView, SignupViewModel.VIEW_NAME);
@@ -342,25 +349,18 @@ public class AppBuilder {
 
 
     taskTableView.setOnOpenPolls(task -> {
-      final String userId = userDataAccessObject.getCurrentUserId();
-      final User currentUser = userDataAccessObject.get(userId);
+      String username = loggedInViewModel.getState().getUsername();
+      User currentUser = userDataAccessObject.getByUsername(username);
 
       if (currentUser == null) {
-        javax.swing.JOptionPane.showMessageDialog(
-            frame, "Could not find the logged-in user.");
+        javax.swing.JOptionPane.showMessageDialog(frame, "Could not find the logged-in user.");
         return;
       }
 
 
-      PollDashboardView pollDashboardView = new PollDashboardView(
-          pollDataAccessObject,
-          createPollController,
-          voteOnPollController,
-          closePollController,
-          task,
-          currentUser,
-          pollViewModel
-      );
+      PollDashboardView pollDashboardView = new PollDashboardView(pollDataAccessObject,
+          createPollController, voteOnPollController, closePollController, task,
+          currentUser, pollViewModel);
 
       JFrame pollFrame = new JFrame("Availability Polls - " + task.getTaskName());
       pollFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -372,17 +372,7 @@ public class AppBuilder {
 
     taskTableView.setOnOpenAttachments(task -> {
 
-
-      final String userId = userDataAccessObject.getCurrentUserId();
-      final User currentUser = userDataAccessObject.get(userId);
-
-      if (currentUser == null) {
-        javax.swing.JOptionPane.showMessageDialog(
-            frame, "Could not find the logged-in user.");
-        return;
-      }
-
-      final String username = currentUser.getName();
+      String username = loggedInViewModel.getState().getUsername();
 
       AttachmentState state = attachmentViewModel.getState();
 
@@ -392,32 +382,21 @@ public class AppBuilder {
 
       state.getRows().clear();
 
-      for (entity.Attachment attachment : attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTaskId())) {
+      for (entity.Attachment attachment :
+          attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTaskId())) {
 
-        state.getRows().add(
-            new AttachmentState.Row(
-                attachment.getFileName(),
-                attachment.getUrl()
-            )
-        );
+        state.getRows().add(new AttachmentState.Row(attachment.getFileName(), attachment.getUrl()));
       }
 
       state.setMessage("", false);
       attachmentViewModel.fireStateChanged();
       attachmentsPanel.setPreferredSize(new java.awt.Dimension(500, 380));
-      javax.swing.JOptionPane.showMessageDialog(
-          frame,
-          attachmentsPanel,
-          "Task Attachments",
-          javax.swing.JOptionPane.PLAIN_MESSAGE
-      );
+      javax.swing.JOptionPane.showMessageDialog(frame, attachmentsPanel, "Task Attachments",
+          javax.swing.JOptionPane.PLAIN_MESSAGE);
     });
 
     taskTableView.setOnOpenTrash(groupId -> {
-      TrashView trashView = new TrashView(
-          trashController,
-          trashViewModel,
-          groupId);
+      TrashView trashView = new TrashView(trashController, trashViewModel, groupId);
 
       JFrame trashFrame = new JFrame("Trash");
       trashFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -436,7 +415,8 @@ public class AppBuilder {
 
     createGroupView.setOnBack(() -> groupNavigator.navigateTo(DashboardViewModel.VIEW_NAME));
     manageGroupsView.setOnBack(() -> groupNavigator.navigateTo(DashboardViewModel.VIEW_NAME));
-    manageGroupsView.setOnCreateGroup(() -> groupNavigator.navigateTo(createGroupView.getViewName()));
+    manageGroupsView.setOnCreateGroup(() ->
+        groupNavigator.navigateTo(createGroupView.getViewName()));
     dashboardView.setOnAddGroup(() -> {
       GroupState state = groupViewModel.getState();
       state.setUsername(dashboardViewModel.getState().getUsername());
@@ -458,9 +438,7 @@ public class AppBuilder {
 
     manageGroupsView.setOnInvite(groupId -> {
       String usernameToAdd = javax.swing.JOptionPane.showInputDialog(
-          frame,
-          "Enter the username of the person to invite:"
-      );
+          frame, "Enter the username of the person to invite:");
       if (usernameToAdd != null && !usernameToAdd.trim().isEmpty()) {
         String requester = groupViewModel.getState().getUsername();
         groupController.addMember(requester, groupId, usernameToAdd.trim());
@@ -478,26 +456,20 @@ public class AppBuilder {
       }
 
       javax.swing.JPanel membersPanel = new javax.swing.JPanel();
-      membersPanel.setLayout(new javax.swing.BoxLayout(
-          membersPanel, javax.swing.BoxLayout.Y_AXIS
-      ));
+      membersPanel.setLayout(new javax.swing.BoxLayout(membersPanel, javax.swing.BoxLayout.Y_AXIS));
 
       for (String member : group.getMembers()) {
         User user = userDataAccessObject.getByUsername(member);
 
         if (user != null) {
           javax.swing.JPanel memberPanel = new javax.swing.JPanel(
-              new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2)
-          );
+              new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2));
 
           javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
           colorCircle.setOpaque(true);
-          colorCircle.setBackground(
-              java.awt.Color.decode(user.getColor())
-          );
+          colorCircle.setBackground(java.awt.Color.decode(user.getColor()));
 
-          javax.swing.JLabel nameLabel =
-              new javax.swing.JLabel(user.getName());
+          javax.swing.JLabel nameLabel = new javax.swing.JLabel(user.getName());
 
           memberPanel.add(colorCircle);
           memberPanel.add(nameLabel);
@@ -508,9 +480,7 @@ public class AppBuilder {
         }
       }
 
-      javax.swing.JDialog dialog = new javax.swing.JDialog(
-          frame, "Group Members", false
-      );
+      javax.swing.JDialog dialog = new javax.swing.JDialog(frame, "Group Members", false);
 
       dialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
       dialog.add(membersPanel);
@@ -529,6 +499,9 @@ public class AppBuilder {
     viewManagerModel.notifyViewChanged();
   }
 
+  /**
+   * Configures and displays the main application window.
+   */
   public void build() {
     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     frame.setContentPane(views);
