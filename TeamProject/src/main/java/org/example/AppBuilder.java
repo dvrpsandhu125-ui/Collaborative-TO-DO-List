@@ -390,7 +390,7 @@ public class AppBuilder {
 
             state.setMessage("", false);
             attachmentViewModel.fireStateChanged();
-
+            attachmentsPanel.setPreferredSize(new java.awt.Dimension(500, 380));
             javax.swing.JOptionPane.showMessageDialog(
                     frame,
                     attachmentsPanel,
