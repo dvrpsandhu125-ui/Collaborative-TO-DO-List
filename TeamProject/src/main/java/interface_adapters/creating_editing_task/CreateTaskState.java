@@ -1,10 +1,15 @@
 package interface_adapters.creating_editing_task;
 
-import entity.User;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+/**
+ * Represents the current state of the create task view.
+ *
+ * <p>Stores task information entered by the user, available group members,
+ * assigned members, and validation error messages.
+ */
 
 public class CreateTaskState {
 

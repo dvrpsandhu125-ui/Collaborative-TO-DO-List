@@ -4,13 +4,24 @@ import interface_adapters.manage_dashboard.DashboardViewModel;
 import use_case.create_edit_group.add_member.AddMemberOutputBoundary;
 import use_case.create_edit_group.add_member.AddMemberOutputData;
 
+/**
+ * Presents the results of adding members to and leaving groups.
+ *
+ * <p>Updates the group and dashboard view models based on the use case results.
+ */
 public class AddMemberPresenter implements AddMemberOutputBoundary {
   private final GroupViewModel viewModel;
   private final DashboardViewModel dashboardViewModel;
 
+  /**
+   * Constructs a presenter for group membership operations.
+   *
+   * @param viewModel the view model for managing groups
+   * @param dashboardViewModel the view model for the dashboard
+   */
   public AddMemberPresenter(GroupViewModel viewModel, DashboardViewModel dashboardViewModel) {
     this.viewModel = viewModel;
-    this.dashboardViewModel= dashboardViewModel;
+    this.dashboardViewModel = dashboardViewModel;
   }
 
   @Override

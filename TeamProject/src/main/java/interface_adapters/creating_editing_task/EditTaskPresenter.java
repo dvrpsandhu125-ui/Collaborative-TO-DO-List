@@ -1,10 +1,15 @@
 package interface_adapters.creating_editing_task;
 
 import entity.Task;
-import use_case.create_editing_task.editing_task.EditTaskOutputData;
 import use_case.create_editing_task.editing_task.EditTaskOutputBoundary;
+import use_case.create_editing_task.editing_task.EditTaskOutputData;
 
-
+/**
+ * Presents the results of the edit task use case.
+ *
+ * <p>Updates the task table and resets the edit task state upon successful
+ * task modification, or displays an error message if the operation fails.
+ */
 public class EditTaskPresenter implements EditTaskOutputBoundary {
 
   private final TaskTableViewModel taskViewModel;
@@ -12,7 +17,12 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
   private Runnable onSuccess = () -> {
   };
 
-
+  /**
+   * Constructs a presenter for the edit task use case.
+   *
+   * @param taskViewModel the view model for the task table
+   * @param editTaskViewModel the view model for editing tasks
+   */
   public EditTaskPresenter(TaskTableViewModel taskViewModel, EditTaskViewModel editTaskViewModel) {
     this.taskViewModel = taskViewModel;
     this.editTaskViewModel = editTaskViewModel;

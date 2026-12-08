@@ -9,6 +9,11 @@ import use_case.change_password.ChangePasswordInputData;
 public class ChangePasswordController {
   private final ChangePasswordInputBoundary userChangePasswordUseCaseInteractor;
 
+  /**
+   * Constructs a controller for the change password use case.
+   *
+   * @param userChangePasswordUseCaseInteractor the input boundary for changing passwords
+   */
   public ChangePasswordController(ChangePasswordInputBoundary userChangePasswordUseCaseInteractor) {
     this.userChangePasswordUseCaseInteractor = userChangePasswordUseCaseInteractor;
   }
@@ -20,7 +25,8 @@ public class ChangePasswordController {
    * @param username the user whose password to change
    */
   public void execute(String password, String username) {
-    final ChangePasswordInputData changePasswordInputData = new ChangePasswordInputData(username, password);
+    final ChangePasswordInputData changePasswordInputData =
+        new ChangePasswordInputData(username, password);
 
     userChangePasswordUseCaseInteractor.execute(changePasswordInputData);
   }
