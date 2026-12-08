@@ -361,7 +361,7 @@ public class AppBuilder {
                     pollViewModel
             );
 
-            JFrame pollFrame = new JFrame("Availability Polls - " + task.getTask_name());
+            JFrame pollFrame = new JFrame("Availability Polls - " + task.getTaskName());
             pollFrame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
             pollFrame.setSize(500, 400);
             pollFrame.setLocationRelativeTo(frame);
@@ -377,12 +377,12 @@ public class AppBuilder {
             AttachmentState state = attachmentViewModel.getState();
 
             state.setUsername(username);
-            state.setTaskId(task.getTask_id());
+            state.setTaskId(task.getTaskId());
             state.setGroupId(task.getGroupId());
 
             state.getRows().clear();
 
-            for (entity.Attachment attachment : attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTask_id())) {
+            for (entity.Attachment attachment : attachmentDataAccessObject.getByTask(task.getGroupId(), task.getTaskId())) {
 
                 state.getRows().add(
                         new AttachmentState.Row(

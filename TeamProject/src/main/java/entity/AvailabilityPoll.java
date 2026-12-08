@@ -5,11 +5,12 @@ import java.util.List;
 
 /**
  * Represents a poll to determine availability associated with a task.
- * <p>
- * A poll is created by a user and contains multiple date and time options that other users can vote on.
- * Each user can submit one vote, and submitting another vote replaces their previous vote.
- * <p>
- * The poll creator can confirm one of the available options to close the poll.
+ *
+ * <p>A poll is created by a user and contains multiple date and time options
+ * that other users can vote on. Each user can submit one vote, and submitting
+ * another vote replaces their previous vote.
+ *
+ * <p>The poll creator can confirm one of the available options to close the poll.
  * The confirmed date and time is then assigned to the task.
  */
 
@@ -32,8 +33,6 @@ public class AvailabilityPoll {
    * @param creator the user who created the poll
    * @throws IllegalArgumentException if the task or creator is null
    */
-
-
   public AvailabilityPoll(int pollId, String title, Task task, User creator) {
     if (task == null || creator == null) {
       throw new IllegalArgumentException("Task and creator cannot be Null.");
@@ -50,6 +49,8 @@ public class AvailabilityPoll {
   }
 
   /**
+   * Retrieves the poll identifier.
+   *
    * @return the unique identifier of this poll
    */
   public int getPollId() {
@@ -57,6 +58,8 @@ public class AvailabilityPoll {
   }
 
   /**
+   * Retrieves the poll title.
+   *
    * @return the title of this poll
    */
   public String getTitle() {
@@ -64,6 +67,8 @@ public class AvailabilityPoll {
   }
 
   /**
+   * Retrieves the associated task.
+   *
    * @return the task associated with this poll
    */
   public Task getTask() {
@@ -71,6 +76,8 @@ public class AvailabilityPoll {
   }
 
   /**
+   * Retrieves the poll creator.
+   *
    * @return the user who created this poll
    */
   public User getCreator() {
@@ -78,7 +85,9 @@ public class AvailabilityPoll {
   }
 
   /**
-   * @return the list of available poll options
+   * Retrieves the poll creator.
+   *
+   * @return the user who created this poll
    */
   public List<PollOption> getOptions() {
     return new ArrayList<>(options);
@@ -109,6 +118,11 @@ public class AvailabilityPoll {
     options.add(option);
   }
 
+  /**
+   * Closes the poll after validating the requesting user.
+   *
+   * @param user the user requesting to close the poll
+   */
   public void closePoll(User user) {
     validateCanClose(user);
     closed = true;
@@ -128,6 +142,12 @@ public class AvailabilityPoll {
     }
   }
 
+  /**
+   * Confirms a poll option, schedules the associated task, and closes the poll.
+   *
+   * @param user the user confirming the option
+   * @param selectedOption the option selected for confirmation
+   */
   public void confirmOption(User user, PollOption selectedOption) {
     if (closed) {
       throw new IllegalStateException("Poll is already closed.");
@@ -154,13 +174,12 @@ public class AvailabilityPoll {
 
   /**
    * Submits a vote for an option.
-   * <p>
-   * If the user has already voted, their previous vote is replaced.
    *
-   * @param user   the user submitting the vote
+   * <p>If the user has already voted, their previous vote is replaced.
+   *
+   * @param user the user submitting the vote
    * @param option the selected option
    */
-
   public void submitVote(User user, PollOption option) {
     if (closed) {
       throw new IllegalStateException("Poll is closed.");
@@ -181,6 +200,12 @@ public class AvailabilityPoll {
     votes.add(new AvailabilityVote(user, option));
   }
 
+  /**
+   * Retrieves the option selected by a user.
+   *
+   * @param user the user whose vote is requested
+   * @return the selected option, or null if the user has not voted
+   */
   public PollOption getUserVote(User user) {
     for (AvailabilityVote vote : votes) {
       if (vote.getUser().getName().equals(user.getName())) {
@@ -190,6 +215,13 @@ public class AvailabilityPoll {
     return null;
   }
 
+  /**
+   * Counts the votes submitted for a specified poll option.
+   *
+   * @param option the poll option whose votes are counted
+   * @return the number of votes for the option
+   * @throws IllegalArgumentException if the option is null or does not belong to the poll
+   */
   public int getVoteCount(PollOption option) {
     if (option == null || !options.contains(option)) {
       throw new IllegalArgumentException("Invalid poll option");

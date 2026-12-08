@@ -2,50 +2,80 @@ package entity;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * Represents a task associated with a group.
+ *
+ * <p>A task contains its name, description, status, location, deadline,
+ * scheduled date and time, and assigned members.
+ *
+ * <p>Supports soft deletion and restoration.
+ */
 public class Task implements Deletable, Restorable {
   private final String groupId;
-  private final int task_id;
-  private final String task_name;
-  private final String task_description;
-  private final String task_status;
+  private final int taskId;
+  private final String taskName;
+  private final String taskDescription;
+  private final String taskStatus;
   private final String location;
   private final LocalDate deadline;
   private LocalDateTime scheduledDateTime;
   private List<String> assignedMembers;
-  private boolean is_deleted;
+  private boolean isDeleted;
 
-  public Task(String groupId, int id, String name, String description, String status, LocalDate deadline, String location, List<String> assignedMembers) {
+  /**
+   * Constructs a task with the specified task information.
+   *
+   * @param groupId the identifier of the associated group
+   * @param id the unique identifier of the task
+   * @param name the name of the task
+   * @param description the description of the task
+   * @param status the current status of the task
+   * @param deadline the deadline of the task
+   * @param location the location associated with the task
+   * @param assignedMembers the members assigned to the task
+   */
+  public Task(String groupId, int id, String name, String description, String status,
+              LocalDate deadline, String location, List<String> assignedMembers) {
     this.groupId = groupId;
-    this.task_id = id;
-    this.task_name = name;
-    this.task_description = description;
-    this.task_status = status;
+    this.taskId = id;
+    this.taskName = name;
+    this.taskDescription = description;
+    this.taskStatus = status;
     this.location = location;
     this.deadline = deadline;
     this.assignedMembers = assignedMembers;
     this.scheduledDateTime = null;
-    this.is_deleted = false;
+    this.isDeleted = false;
   }
+
+  /**
+   * Constructs a task with default values for optional task information.
+   *
+   * @param id the unique identifier of the task
+   * @param groupId the identifier of the associated group
+   * @param name the name of the task
+   * @param description the description of the task
+   */
 
   public Task(int id, String groupId, String name, String description) {
     this(groupId, id, name, description, "NOT_STARTED", null, null, new ArrayList<>());
   }
 
   public boolean isDeleted() {
-    return is_deleted;
+    return isDeleted;
   }
 
   @Override
   public void delete() {
-    this.is_deleted = true;
+    this.isDeleted = true;
   }
 
   @Override
   public void restore() {
-    this.is_deleted = false;
+    this.isDeleted = false;
   }
 
   public LocalDateTime getScheduledDateTime() {
@@ -56,20 +86,20 @@ public class Task implements Deletable, Restorable {
     this.scheduledDateTime = scheduledDateTime;
   }
 
-  public int getTask_id() {
-    return task_id;
+  public int getTaskId() {
+    return taskId;
   }
 
-  public String getTask_name() {
-    return task_name;
+  public String getTaskName() {
+    return taskName;
   }
 
-  public String getTask_description() {
-    return task_description;
+  public String getTaskDescription() {
+    return taskDescription;
   }
 
-  public String getTask_status() {
-    return task_status;
+  public String getTaskStatus() {
+    return taskStatus;
   }
 
   public String getLocation() {

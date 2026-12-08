@@ -1,7 +1,6 @@
 package interface_adapters.creating_editing_task;
 
 import entity.Task;
-import entity.User;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +24,7 @@ public class TaskTableState {
 
   public void updateTask(Task task) {
     for (int i = 0; i < tasks.size(); i++) {
-      if (tasks.get(i).getTask_id() == task.getTask_id()) {
+      if (tasks.get(i).getTaskId() == task.getTaskId()) {
         tasks.set(i, task);
         return;
       }

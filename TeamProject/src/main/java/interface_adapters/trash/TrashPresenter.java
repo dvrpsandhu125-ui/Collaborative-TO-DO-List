@@ -42,7 +42,7 @@ public class TrashPresenter implements TrashOutputBoundary {
   private List<TrashItem> toItems(List<Task> tasks) {
     List<TrashItem> items = new ArrayList<>();
     for (Task task : tasks) {
-      items.add(new TrashItem(task.getTask_id(), task.getTask_name()));
+      items.add(new TrashItem(task.getTaskId(), task.getTaskName()));
     }
     return items;
   }

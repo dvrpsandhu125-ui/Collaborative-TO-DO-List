@@ -34,13 +34,13 @@ public class CreatingTaskInteractorTest {
         Task task = taskRepository.getTask(1);
 
         assertNotNull(task);
-        assertEquals("cleaning", task.getTask_name());
-        assertEquals("cleaning the bathroom", task.getTask_description());
+        assertEquals("cleaning", task.getTaskName());
+        assertEquals("cleaning the bathroom", task.getTaskDescription());
         assertEquals(null, task.getDeadline());
         assertEquals(null, task.getLocation());
-        assertEquals(null, task.getTask_status());
+        assertEquals(null, task.getTaskStatus());
         assertTrue(task.getAssignedMembers().isEmpty());
-        assertEquals(1, task.getTask_id());
+        assertEquals(1, task.getTaskId());
         assertEquals("1", task.getGroupId());
       }
 

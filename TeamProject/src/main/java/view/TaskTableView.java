@@ -4,14 +4,12 @@ import interface_adapters.creating_editing_task.EditTaskViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModel;
 import interface_adapters.creating_editing_task.TaskTableViewModelListener;
 import interface_adapters.creating_editing_task.CreateTaskViewModel;
-import interface_adapters.creating_editing_task.EditTaskViewModel;
 import interface_adapters.creating_editing_task.CreateTaskState;
 import interface_adapters.creating_editing_task.EditTaskState;
 import entity.Task;
 
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicScrollBarUI;
-import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -170,9 +168,9 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
     row.setPreferredSize(new Dimension(0, 40));
     row.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
 
-    row.add(new JLabel(task.getTask_name()));
-    row.add(new JLabel(task.getTask_description()));
-    row.add(new JLabel(task.getTask_status()));
+    row.add(new JLabel(task.getTaskName()));
+    row.add(new JLabel(task.getTaskDescription()));
+    row.add(new JLabel(task.getTaskStatus()));
 
     row.add(new JLabel(
         task.getDeadline() == null
@@ -228,11 +226,11 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
   private void openEditTask(Task task) {
     EditTaskState state = new EditTaskState();
 
-    state.setTaskId(task.getTask_id());
+    state.setTaskId(task.getTaskId());
     state.setGroupId(task.getGroupId());
-    state.setTaskName(task.getTask_name());
-    state.setDescription(task.getTask_description());
-    state.setStatus(task.getTask_status());
+    state.setTaskName(task.getTaskName());
+    state.setDescription(task.getTaskDescription());
+    state.setStatus(task.getTaskStatus());
     state.setDeadline(task.getDeadline());
     state.setLocation(task.getLocation());
     state.setAvailableMembers(

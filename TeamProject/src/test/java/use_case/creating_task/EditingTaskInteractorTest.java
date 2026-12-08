@@ -53,12 +53,12 @@ public class EditingTaskInteractorTest {
         Task task = taskRepository.getTask(1);
 
         assertNotNull(task);
-        assertEquals(1, task.getTask_id());
+        assertEquals(1, task.getTaskId());
         assertEquals("1", task.getGroupId());
-        assertEquals("Shopping", task.getTask_name());
-        assertEquals("Buy groceries", task.getTask_description());
+        assertEquals("Shopping", task.getTaskName());
+        assertEquals("Buy groceries", task.getTaskDescription());
         assertEquals(LocalDate.of(2026, 12, 5), task.getDeadline());
-        assertEquals("In Progress", task.getTask_status());
+        assertEquals("In Progress", task.getTaskStatus());
         assertEquals("Supermarket", task.getLocation());
         assertTrue(task.getAssignedMembers().isEmpty());
       }
@@ -99,9 +99,9 @@ public class EditingTaskInteractorTest {
         Task task = taskRepository.getTask(1);
 
         assertNotNull(task);
-        assertEquals("Cleaning", task.getTask_name());
-        assertEquals("Clean bathroom", task.getTask_description());
-        assertEquals("Not Started", task.getTask_status());
+        assertEquals("Cleaning", task.getTaskName());
+        assertEquals("Clean bathroom", task.getTaskDescription());
+        assertEquals("Not Started", task.getTaskStatus());
         assertNull(task.getDeadline());
         assertEquals("Home", task.getLocation());
         assertTrue(task.getAssignedMembers().isEmpty());
@@ -139,9 +139,9 @@ public class EditingTaskInteractorTest {
         Task task = taskRepository.getTask(1);
 
         assertNotNull(task);
-        assertEquals("Cleaning", task.getTask_name());
-        assertEquals("Clean bathroom", task.getTask_description());
-        assertEquals("Not Started", task.getTask_status());
+        assertEquals("Cleaning", task.getTaskName());
+        assertEquals("Clean bathroom", task.getTaskDescription());
+        assertEquals("Not Started", task.getTaskStatus());
         assertNull(task.getDeadline());
         assertEquals("Home", task.getLocation());
         assertTrue(task.getAssignedMembers().isEmpty());
@@ -182,9 +182,9 @@ public class EditingTaskInteractorTest {
         Task task = taskRepository.getTask(1);
 
         assertNotNull(task);
-        assertEquals("Cleaning", task.getTask_name());
-        assertEquals("Clean bathroom", task.getTask_description());
-        assertEquals("Not Started", task.getTask_status());
+        assertEquals("Cleaning", task.getTaskName());
+        assertEquals("Clean bathroom", task.getTaskDescription());
+        assertEquals("Not Started", task.getTaskStatus());
         assertNull(task.getDeadline());
         assertEquals("Home", task.getLocation());
         assertTrue(task.getAssignedMembers().isEmpty());
