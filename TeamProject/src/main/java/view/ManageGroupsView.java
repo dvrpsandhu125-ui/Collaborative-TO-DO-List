@@ -27,6 +27,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   };// receives the group id
   private Consumer<String> onOpenTasks = groupId -> {
   };
+  private Consumer<String> onSeeMembers = groupId -> {
+  };
 
   private final JPanel rowsPanel = new JPanel();
   private final Map<String, JTextField> nameFields = new LinkedHashMap<>();
@@ -124,6 +126,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
           });
       JButton invite = new JButton("Add");
       JButton leave = new JButton("Leave");
+      JButton seeMembers = new JButton("See Members");
       JButton openTasks = new JButton("Open Tasks");
       openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
       leave.setEnabled(true);                       // no leave-group use case yet
@@ -133,6 +136,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
             group.getKey()
         );
       });
+      seeMembers.addActionListener(e -> onSeeMembers.accept(group.getKey()));
 
       invite.addActionListener(e -> onInvite.accept(group.getKey()));
 
@@ -140,6 +144,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
       row.add(nameField);
       row.add(invite);
       row.add(leave);
+      row.add(seeMembers);
       row.add(openTasks);
       rowsPanel.add(row);
       nameFields.put(group.getKey(), nameField);
@@ -192,5 +197,8 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
 
   public void setOnOpenTasks(Consumer<String> onOpenTasks) {
     this.onOpenTasks = onOpenTasks;
+  }
+  public void setOnSeeMembers(Consumer<String> onSeeMembers) {
+    this.onSeeMembers = onSeeMembers;
   }
 }

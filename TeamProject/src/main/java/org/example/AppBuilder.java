@@ -71,6 +71,7 @@ import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor
 
 import entity.User;
 import entity.UserFactory;
+import entity.Group;
 
 import view.*;
 import view.trash.TrashView;
@@ -452,6 +453,48 @@ public class AppBuilder {
                     javax.swing.JOptionPane.showMessageDialog(frame, "Member added successfully!");
                 }
             }
+        });
+
+        manageGroupsView.setOnSeeMembers(groupId -> {
+            Group group = groupDataAccessObject.get(groupId);
+
+            if (group == null) {
+                return;
+            }
+
+            javax.swing.JPanel membersPanel = new javax.swing.JPanel();
+            membersPanel.setLayout(new javax.swing.BoxLayout(
+                    membersPanel, javax.swing.BoxLayout.Y_AXIS
+            ));
+
+            for (String member : group.getMembers()) {
+                User user = userDataAccessObject.getByUsername(member);
+
+                if (user != null) {
+                    javax.swing.JPanel memberPanel = new javax.swing.JPanel();
+
+                    javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
+                    colorCircle.setOpaque(true);
+                    colorCircle.setBackground(
+                            java.awt.Color.decode(user.getColor())
+                    );
+
+                    javax.swing.JLabel nameLabel =
+                            new javax.swing.JLabel(user.getName());
+
+                    memberPanel.add(colorCircle);
+                    memberPanel.add(nameLabel);
+
+                    membersPanel.add(memberPanel);
+                }
+            }
+
+            javax.swing.JOptionPane.showMessageDialog(
+                    frame,
+                    membersPanel,
+                    "Group Members",
+                    javax.swing.JOptionPane.PLAIN_MESSAGE
+            );
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
