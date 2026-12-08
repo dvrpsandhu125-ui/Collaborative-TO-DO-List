@@ -269,7 +269,7 @@ Cloudinary.com
 **Documentation:** [Link](https://cloudinary.com/)
 
 **How it is used in the program:**
-When users make tasks in a group, each task has a “Files” button. This opens the attachments window of the user where group members can attach files to a task open them, and download all of the added files as a ZIP. With this, files are uploaded  for Cloudinary where the app stores each file’s name and link.  The Cloudinary key is not in the code as each person sets CLOUDINARY_URL (see setup details) on their own computer. Regardless if implemented, the app will still run.
+When users make tasks in a group, each task has a “Files” button. This opens the attachments window of the user where group members can attach files to a task open them, and download all of the added files as a ZIP. With this, files are uploaded  for Cloudinary where the app stores each file’s name and link.  The Cloudinary key is not in the code as each person sets CLOUDINARY_URL (see setup details) on their own computer.
 
 ---
 ## Design Diagrams
