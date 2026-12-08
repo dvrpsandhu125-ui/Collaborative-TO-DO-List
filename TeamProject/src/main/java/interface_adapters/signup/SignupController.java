@@ -10,6 +10,11 @@ public class SignupController {
 
   private final SignupInputBoundary userSignupUseCaseInteractor;
 
+  /**
+   * Creates a SignupController.
+   *
+   * @param userSignupUseCaseInteractor the interactor that handles signup operations
+   */
   public SignupController(SignupInputBoundary userSignupUseCaseInteractor) {
     this.userSignupUseCaseInteractor = userSignupUseCaseInteractor;
   }

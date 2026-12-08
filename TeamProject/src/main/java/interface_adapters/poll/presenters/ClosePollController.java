@@ -1,10 +1,9 @@
 package interface_adapters.poll.presenters;
 
-import use_case.close_poll.ClosePollInputBoundary;
-import use_case.close_poll.ClosePollInputData;
-
 import entity.PollOption;
 import entity.User;
+import use_case.close_poll.ClosePollInputBoundary;
+import use_case.close_poll.ClosePollInputData;
 
 /**
  * Receives requests to close an availability poll and passes them
@@ -13,6 +12,11 @@ import entity.User;
 public class ClosePollController {
   private final ClosePollInputBoundary interactor;
 
+  /**
+   * Creates a ClosePollController.
+   *
+   * @param interactor the interactor that handles the close poll operation
+   */
   public ClosePollController(ClosePollInputBoundary interactor) {
     this.interactor = interactor;
   }

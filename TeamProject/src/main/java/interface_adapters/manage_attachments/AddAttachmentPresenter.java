@@ -3,9 +3,17 @@ package interface_adapters.manage_attachments;
 import use_case.manage_attachments.add_attachment.AddAttachmentOutputBoundary;
 import use_case.manage_attachments.add_attachment.AddAttachmentOutputData;
 
+/**
+ * Presents the results of the Add Attachment use case.
+ */
 public class AddAttachmentPresenter implements AddAttachmentOutputBoundary {
   private final AttachmentViewModel viewModel;
 
+  /**
+   * Creates an AddAttachmentPresenter.
+   *
+   * @param viewModel the view model used to display attachment information
+   */
   public AddAttachmentPresenter(AttachmentViewModel viewModel) {
     this.viewModel = viewModel;
   }

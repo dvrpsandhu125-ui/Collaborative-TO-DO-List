@@ -3,6 +3,9 @@ package interface_adapters.manage_attachments;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Stores the state of the attachment view.
+ */
 public class AttachmentState {
 
   /**
@@ -12,6 +15,12 @@ public class AttachmentState {
     private final String fileName;
     private final String url;
 
+    /**
+     * Creates an attachment row.
+     *
+     * @param fileName the name of the attached file
+     * @param url the URL of the attached file
+     */
     public Row(String fileName, String url) {
       this.fileName = fileName;
       this.url = url;
@@ -74,6 +83,12 @@ public class AttachmentState {
     return error;
   }
 
+  /**
+   * Sets the message and indicates whether it represents an error.
+   *
+   * @param message the message to display
+   * @param error true if the message represents an error; false otherwise
+   */
   public void setMessage(String message, boolean error) {
     this.message = message == null ? "" : message;
     this.error = error;

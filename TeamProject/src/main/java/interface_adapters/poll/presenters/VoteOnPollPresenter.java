@@ -9,6 +9,11 @@ import use_case.vote_on_poll.VoteOnPollOutputData;
 public class VoteOnPollPresenter implements VoteOnPollOutputBoundary {
   private final PollViewModel viewModel;
 
+  /**
+   * Creates a VoteOnPollPresenter.
+   *
+   * @param viewModel the view model used to display poll information
+   */
   public VoteOnPollPresenter(PollViewModel viewModel) {
     this.viewModel = viewModel;
   }

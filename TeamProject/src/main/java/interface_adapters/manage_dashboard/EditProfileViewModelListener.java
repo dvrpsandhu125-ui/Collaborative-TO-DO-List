@@ -1,5 +1,8 @@
 package interface_adapters.manage_dashboard;
 
+/**
+ * Listens for changes and update notifications from the Edit Profile View Model.
+ */
 public interface EditProfileViewModelListener {
 
   /**
@@ -22,6 +25,9 @@ public interface EditProfileViewModelListener {
    */
   void colorChanged();
 
+  /**
+   * Notifies the view that the edit profile state has been restored through undo.
+   */
   void undoStateChanged();
 
 }

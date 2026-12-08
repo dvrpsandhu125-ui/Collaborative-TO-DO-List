@@ -1,13 +1,11 @@
 package interface_adapters.poll.presenters;
 
-import use_case.create_poll.CreatePollInputBoundary;
-import use_case.create_poll.CreatePollInputData;
-
 import entity.Task;
 import entity.User;
-
 import java.time.LocalDateTime;
 import java.util.List;
+import use_case.create_poll.CreatePollInputBoundary;
+import use_case.create_poll.CreatePollInputData;
 
 /**
  * Receives create poll requests from the view and passes them
@@ -16,6 +14,11 @@ import java.util.List;
 public class CreatePollController {
   private final CreatePollInputBoundary interactor;
 
+  /**
+   * Creates a CreatePollController.
+   *
+   * @param interactor the interactor that handles the create poll operation
+   */
   public CreatePollController(CreatePollInputBoundary interactor) {
     this.interactor = interactor;
   }

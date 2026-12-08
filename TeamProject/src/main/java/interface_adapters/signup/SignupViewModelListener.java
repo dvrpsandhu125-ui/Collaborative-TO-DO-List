@@ -1,5 +1,8 @@
 package interface_adapters.signup;
 
+/**
+ * Listens for changes to the Signup View Model.
+ */
 public interface SignupViewModelListener {
 
   /**

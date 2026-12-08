@@ -1,5 +1,8 @@
 package interface_adapters.login;
 
+/**
+ * Listens for changes to the Login View Model.
+ */
 public interface LoginViewModelListener {
 
   /**

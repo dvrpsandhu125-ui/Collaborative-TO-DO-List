@@ -9,6 +9,11 @@ import use_case.close_poll.ClosePollOutputData;
 public class ClosePollPresenter implements ClosePollOutputBoundary {
   private final PollViewModel viewModel;
 
+  /**
+   * Creates a ClosePollPresenter.
+   *
+   * @param viewModel the view model used to display poll information
+   */
   public ClosePollPresenter(PollViewModel viewModel) {
     this.viewModel = viewModel;
   }

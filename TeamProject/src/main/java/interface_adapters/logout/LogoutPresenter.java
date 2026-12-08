@@ -1,10 +1,10 @@
 package interface_adapters.logout;
 
 import interface_adapters.ViewManagerModel;
-import interface_adapters.logged_in.LoggedInViewModel;
-import interface_adapters.login.LoginViewModel;
-import interface_adapters.login.LoginState;
 import interface_adapters.logged_in.LoggedInState;
+import interface_adapters.logged_in.LoggedInViewModel;
+import interface_adapters.login.LoginState;
+import interface_adapters.login.LoginViewModel;
 import use_case.logout.LogoutOutputBoundary;
 import use_case.logout.LogoutOutputData;
 
@@ -13,10 +13,17 @@ import use_case.logout.LogoutOutputData;
  */
 public class LogoutPresenter implements LogoutOutputBoundary {
 
-  private LoggedInViewModel loggedInViewModel;
-  private ViewManagerModel viewManagerModel;
-  private LoginViewModel loginViewModel;
+  private final LoggedInViewModel loggedInViewModel;
+  private final ViewManagerModel viewManagerModel;
+  private final LoginViewModel loginViewModel;
 
+  /**
+   * Creates a LogoutPresenter.
+   *
+   * @param viewManagerModel manages navigation between views
+   * @param loggedInViewModel stores the state of the logged-in view
+   * @param loginViewModel stores the state of the login view
+   */
   public LogoutPresenter(ViewManagerModel viewManagerModel,
                          LoggedInViewModel loggedInViewModel,
                          LoginViewModel loginViewModel) {

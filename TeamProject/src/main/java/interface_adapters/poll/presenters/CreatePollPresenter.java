@@ -8,8 +8,13 @@ import use_case.create_poll.CreatePollOutputData;
  * the poll view model.
  */
 public class CreatePollPresenter implements CreatePollOutputBoundary {
-  private PollViewModel viewModel;
+  private final PollViewModel viewModel;
 
+  /**
+   * Creates a CreatePollPresenter.
+   *
+   * @param viewModel the view model used to display poll information
+   */
   public CreatePollPresenter(PollViewModel viewModel) {
     this.viewModel = viewModel;
   }

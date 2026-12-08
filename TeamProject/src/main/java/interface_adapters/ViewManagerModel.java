@@ -13,6 +13,12 @@ public class ViewManagerModel {
 
   private String currentViewName = "";
 
+  /**
+   * Returns the name of the currently active view.
+   *
+   * @return the current view name
+   */
+
   public String getCurrentViewName() {
     return this.currentViewName;
   }
@@ -21,10 +27,18 @@ public class ViewManagerModel {
     this.currentViewName = currentViewName;
   }
 
+  /**
+   * Adds a listener to be notified when the active view changes.
+   *
+   * @param listener the listener to add
+   */
   public void addListener(ViewManagerModelListener listener) {
     listeners.add(listener);
   }
 
+  /**
+   * Notifies all listeners that the active view has changed.
+   */
   public void notifyViewChanged() {
     for (ViewManagerModelListener listener : listeners) {
       listener.viewChanged();

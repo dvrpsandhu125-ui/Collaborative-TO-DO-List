@@ -7,8 +7,8 @@ package interface_adapters.manage_dashboard;
  * and color for undo operations.
  */
 public class EditProfileMemento {
-  private String username = "";
-  private String color = "";
+  private final String username;
+  private final String color;
 
   /**
    * Constructs a memento containing a snapshot of the current draft profile.

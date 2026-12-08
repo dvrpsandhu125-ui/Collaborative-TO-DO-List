@@ -1,5 +1,8 @@
 package interface_adapters;
 
+/**
+ * Listens for changes to the View Manager Model.
+ */
 public interface ViewManagerModelListener {
 
   /**

@@ -10,6 +10,11 @@ import use_case.vote_on_poll.VoteOnPollInputData;
 public class VoteOnPollController {
   private final VoteOnPollInputBoundary interactor;
 
+  /**
+   * Creates a VoteOnPollController.
+   *
+   * @param interactor the interactor that handles the vote operation
+   */
   public VoteOnPollController(VoteOnPollInputBoundary interactor) {
     this.interactor = interactor;
   }

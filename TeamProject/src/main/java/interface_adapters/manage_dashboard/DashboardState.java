@@ -1,16 +1,22 @@
 package interface_adapters.manage_dashboard;
 
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Stores the state of the Dashboard view.
+ */
 public class DashboardState {
 
   private String username = "";
   private String color = "";
   private Map<String, String> groups = new LinkedHashMap<>();
 
-
+  /**
+   * Sets the username displayed on the dashboard.
+   *
+   * @param username the username to set
+   */
   // Setters and getters for username and groups
   public void setUsername(String username) {
     this.username = username;
