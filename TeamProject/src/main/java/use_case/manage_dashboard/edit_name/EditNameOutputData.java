@@ -8,6 +8,12 @@ public class EditNameOutputData {
 
   private final String username;
 
+  /**
+   * Creates output data for a successfully updated username.
+   *
+   * @param username the updated username
+   */
+
   public EditNameOutputData(String username) {
     this.username = username;
   }

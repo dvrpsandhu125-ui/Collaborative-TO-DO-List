@@ -28,16 +28,16 @@ public class EditTaskPresenter implements EditTaskOutputBoundary {
     // We need to update/clear edit task view model that state is changed.
     final TaskTableState taskTableState = taskViewModel.getState();
     Task newTask = new Task(
-        response.getGroup_id(),
-        response.getTask_id(),
-        response.getTask_name(),
-        response.getTask_description(),
-        response.getTask_status(),
+        response.getGroupId(),
+        response.getTaskId(),
+        response.getTaskName(),
+        response.getTaskDescription(),
+        response.getTaskStatus(),
         response.getDeadline(),
         response.getLocation(),
         response.getAssignedMembers());
     for (Task oldTask : taskTableState.getTasks()) {
-      if (oldTask.getTask_id() == response.getTask_id()) {
+      if (oldTask.getTask_id() == response.getTaskId()) {
         newTask.setScheduledDateTime(oldTask.getScheduledDateTime());
         break;
       }

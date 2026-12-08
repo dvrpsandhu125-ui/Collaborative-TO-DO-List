@@ -4,33 +4,37 @@ import entity.Task;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 
 /**
- * Create Task Interactor.
+ * Implements the Create Task use case.
  */
 public class CreateTaskInteractor implements CreateTaskInputBoundary {
   private final CreateTaskDataAccessInterface createTaskDataAccessObject;
   private final CreateTaskOutputBoundary createTaskPresenter;
 
-
-  public CreateTaskInteractor(CreateTaskDataAccessInterface createTaskDataAccesObject,
+  /**
+   * Creates a CreateTaskInteractor.
+   *
+   * @param createTaskDataAccessObject provides access to task data
+   * @param createTaskPresenter presents the result of the create task use case
+   */
+  public CreateTaskInteractor(CreateTaskDataAccessInterface createTaskDataAccessObject,
                               CreateTaskOutputBoundary createTaskPresenter) {
-    this.createTaskDataAccessObject = createTaskDataAccesObject;
+    this.createTaskDataAccessObject = createTaskDataAccessObject;
     this.createTaskPresenter = createTaskPresenter;
   }
 
-
   @Override
   public void execute(CreateTaskInputData createTaskInputData) {
-    if (createTaskInputData.getName() == null ||
-        createTaskInputData.getName().isBlank()) {
+    if (createTaskInputData.getName() == null
+            || createTaskInputData.getName().isBlank()) {
       createTaskPresenter.prepareFailView("Task name cannot be empty.");
-    } else if (createTaskInputData.getDescription() == null ||
-        createTaskInputData.getDescription().isBlank()) {
+    } else if (createTaskInputData.getDescription() == null
+            || createTaskInputData.getDescription().isBlank()) {
       createTaskPresenter.prepareFailView("Task description cannot be empty.");
     } else if (createTaskInputData.getDescription().length() > 200) {
       createTaskPresenter.prepareFailView("The description cannot exceed 200 characters.");
     } else {
       int taskId = createTaskDataAccessObject.generateTaskId();
-      final Task task = new Task(createTaskInputData.getGroup_id(),
+      final Task task = new Task(createTaskInputData.getGroupId(),
           taskId,
           createTaskInputData.getName(),
           createTaskInputData.getDescription(),

@@ -1,7 +1,8 @@
 package use_case.manage_dashboard.edit_password;
 
-import use_case.manage_dashboard.edit_name.EditNameOutputData;
-
+/**
+ * Defines the output boundary for the Edit Password use case.
+ */
 public interface EditPasswordOutputBoundary {
   /**
    * Prepares the success view for the Edit Password Use Case.
@@ -9,7 +10,6 @@ public interface EditPasswordOutputBoundary {
    * @param outputData the output data.
    */
   void prepareSuccessView(EditPasswordOutputData outputData);
-
 
   /**
    * Prepares the failure view for the Edit Password Use Case.

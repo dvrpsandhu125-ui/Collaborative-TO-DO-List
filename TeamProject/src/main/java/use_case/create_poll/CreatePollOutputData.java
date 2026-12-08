@@ -24,6 +24,8 @@ public class CreatePollOutputData {
   }
 
   /**
+   * Returns the poll ID.
+   *
    * @return the identifier of the created poll
    */
   public int getPollId() {
@@ -31,6 +33,8 @@ public class CreatePollOutputData {
   }
 
   /**
+   * Returns the poll title.
+   *
    * @return the title of the created poll
    */
   public String getTitle() {
@@ -38,6 +42,8 @@ public class CreatePollOutputData {
   }
 
   /**
+   * Returns the poll options.
+   *
    * @return the options belonging to the created poll
    */
   public List<String> getOptions() {

@@ -29,11 +29,11 @@ public class CreateTaskPresenter implements CreateTaskOutputBoundary {
     // We need to update/clear create task view model that state is changed.
     final TaskTableState taskTableState = taskViewModel.getState();
     Task newTask = new Task(
-        response.getGroup_id(),
-        response.getTask_id(),
-        response.getTask_name(),
-        response.getTask_description(),
-        response.getTask_status(),
+        response.getGroupId(),
+        response.getTaskId(),
+        response.getTaskName(),
+        response.getTaskDescription(),
+        response.getTaskStatus(),
         response.getDeadline(),
         response.getLocation(),
         response.getAssignedMembers());

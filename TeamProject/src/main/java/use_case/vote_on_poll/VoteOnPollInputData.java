@@ -23,23 +23,14 @@ public class VoteOnPollInputData {
     this.user = user;
   }
 
-  /**
-   * @return the identifier of the poll
-   */
   public int getPollId() {
     return pollId;
   }
 
-  /**
-   * @return the identifier of the selected option
-   */
   public int getOptionId() {
     return optionId;
   }
 
-  /**
-   * @return the user submitting the vote
-   */
   public User getUser() {
     return user;
   }

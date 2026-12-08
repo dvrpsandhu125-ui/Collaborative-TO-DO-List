@@ -3,14 +3,12 @@ package use_case.create_poll;
 import data_access.PollDataAccessInterface;
 import entity.AvailabilityPoll;
 import entity.PollOption;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Implements the create poll use case.
- * <p>
  * Validates the supplied poll information, creates an availability poll,
  * saves it through the data access interface, and informs the presenter
  * of the result.
@@ -19,14 +17,21 @@ public class CreatePollInteractor implements CreatePollInputBoundary {
   private final PollDataAccessInterface pollDataAccess;
   private final CreatePollOutputBoundary presenter;
 
-  public CreatePollInteractor(PollDataAccessInterface pollDataAccess, CreatePollOutputBoundary presenter) {
+  /**
+   * Creates a CreatePollInteractor.
+   *
+   * @param pollDataAccess provides access to poll data
+   * @param presenter presents the result of the create poll use case
+   */
+  public CreatePollInteractor(
+          PollDataAccessInterface pollDataAccess,
+          CreatePollOutputBoundary presenter) {
     this.pollDataAccess = pollDataAccess;
     this.presenter = presenter;
   }
 
   /**
    * Creates and saves a new availability poll.
-   * <p>
    * Validates the proposed options and ensures that the poll contains
    * acceptable future date and time options before saving it.
    *
@@ -54,7 +59,11 @@ public class CreatePollInteractor implements CreatePollInputBoundary {
         title = "Poll #" + pollId;
       }
 
-      AvailabilityPoll poll = new AvailabilityPoll(pollId, title, inputData.getTask(), inputData.getCreator());
+      AvailabilityPoll poll = new AvailabilityPoll(
+              pollId,
+              title,
+              inputData.getTask(),
+              inputData.getCreator());
 
       int optionId = 1;
 
@@ -72,7 +81,10 @@ public class CreatePollInteractor implements CreatePollInputBoundary {
         optionStrings.add(option.getDateTime().toString());
       }
 
-      CreatePollOutputData outputData = new CreatePollOutputData(poll.getPollId(), poll.getTitle(), optionStrings);
+      CreatePollOutputData outputData = new CreatePollOutputData(
+              poll.getPollId(),
+              poll.getTitle(),
+              optionStrings);
 
       presenter.prepareSuccessView(outputData);
 

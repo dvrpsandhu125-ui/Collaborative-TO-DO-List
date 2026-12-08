@@ -1,14 +1,22 @@
 package use_case.trash;
 
 import entity.Task;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implements the Trash use case for moving, restoring, and displaying tasks.
+ */
 public class TrashInteractor implements TrashInputBoundary {
   private final TrashDataAccessInterface dataAccess;
   private final TrashOutputBoundary presenter;
 
+  /**
+   * Creates a TrashInteractor.
+   *
+   * @param dataAccess provides access to task data
+   * @param presenter presents the results of trash operations
+   */
   public TrashInteractor(TrashDataAccessInterface dataAccess, TrashOutputBoundary presenter) {
     this.dataAccess = dataAccess;
     this.presenter = presenter;

@@ -12,6 +12,14 @@ public class EditColorInteractor implements EditColorInputBoundary {
   private final EditColorOutputBoundary userPresenter;
   private final UserFactory userFactory;
 
+  /**
+   * Creates an EditColorInteractor.
+   *
+   * @param editColorUserDataAccessInterface provides access to user data
+   * @param userPresenter presents the result of the edit color operation
+   * @param userFactory creates updated User objects
+   */
+
   public EditColorInteractor(EditColorUserDataAccessInterface editColorUserDataAccessInterface,
                              EditColorOutputBoundary userPresenter,
                              UserFactory userFactory) {
@@ -22,31 +30,21 @@ public class EditColorInteractor implements EditColorInputBoundary {
 
   @Override
   public void execute(EditColorInputData editColorInputData) {
-    // final User user = userDataAccessObject.get(editColorInputData.getUsername());
-
-        /*
-        // 1st case: User does not exist
-        if (user == null) {
-            userPresenter.prepareFailView(editColorInputData.getUsername() + ": Account does not exist.");
-        }
-         */
-
-    // 2nd case: No color was selected
     if ("".equals(editColorInputData.getColor())) {
       userPresenter.prepareFailView("No color was ever selected.");
     } else {
       System.out.println("User ID passed to EditColorInteractor: ["
-          + editColorInputData.getUserId() + "]");
+              + editColorInputData.getUserId() + "]");
 
       final User existing = userDataAccessObject.get(editColorInputData.getUserId());
 
       System.out.println("Was user found? " + (existing != null));
 
       final User updated = userFactory.create(
-          existing.getUserId(),
-          existing.getName(),
-          existing.getPassword(),
-          editColorInputData.getColor());
+              existing.getUserId(),
+              existing.getName(),
+              existing.getPassword(),
+              editColorInputData.getColor());
 
       userDataAccessObject.updateColor(updated);
 

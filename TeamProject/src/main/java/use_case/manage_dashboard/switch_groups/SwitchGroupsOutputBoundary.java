@@ -1,5 +1,8 @@
 package use_case.manage_dashboard.switch_groups;
 
+/**
+ * Defines the output boundary for the Switch Groups use case.
+ */
 public interface SwitchGroupsOutputBoundary {
 
   /**

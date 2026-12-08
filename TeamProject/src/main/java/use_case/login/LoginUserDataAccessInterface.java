@@ -30,5 +30,10 @@ public interface LoginUserDataAccessInterface {
    */
   User getByUsername(String username);
 
+  /**
+   * Sets the ID of the currently logged-in user.
+   *
+   * @param userId the ID of the current user
+   */
   void setCurrentUserId(String userId);
 }

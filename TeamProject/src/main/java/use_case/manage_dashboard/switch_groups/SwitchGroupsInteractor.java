@@ -1,18 +1,25 @@
 package use_case.manage_dashboard.switch_groups;
 
 import entity.Group;
-import use_case.manage_dashboard.switch_groups.SwitchGroupsOutputBoundary;
-import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
-
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Implements the Switch Groups use case.
+ */
 public class SwitchGroupsInteractor implements SwitchGroupsInputBoundary {
 
   private final SwitchGroupsUserDataAccessInterface groupDataAccessObject;
   private final SwitchGroupsOutputBoundary groupPresenter;
 
-  public SwitchGroupsInteractor(SwitchGroupsUserDataAccessInterface groupDataAccessObject, SwitchGroupsOutputBoundary groupPresenter) {
+  /**
+   * Creates a SwitchGroupsInteractor.
+   *
+   * @param groupDataAccessObject provides access to group data
+   * @param groupPresenter presents the result of the switch groups operation
+   */
+  public SwitchGroupsInteractor(SwitchGroupsUserDataAccessInterface groupDataAccessObject,
+                                SwitchGroupsOutputBoundary groupPresenter) {
     this.groupDataAccessObject = groupDataAccessObject;
     this.groupPresenter = groupPresenter;
   }

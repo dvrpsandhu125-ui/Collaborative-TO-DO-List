@@ -7,7 +7,7 @@ public interface VoteOnPollInputBoundary {
   /**
    * Executes the vote on poll use case.
    *
-   * @param InputData the information required to submit the vote
+   * @param inputData the information required to submit the vote
    */
-  void vote(VoteOnPollInputData InputData);
+  void vote(VoteOnPollInputData inputData);
 }
