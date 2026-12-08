@@ -218,7 +218,7 @@ public class AppBuilder {
     private final CreateGroupInteractor createGroupInteractor =
             new CreateGroupInteractor(groupDataAccessObject, createGroupPresenter);
 
-    private final AddMemberPresenter addMemberPresenter = new AddMemberPresenter(groupViewModel);
+    private final AddMemberPresenter addMemberPresenter = new AddMemberPresenter(groupViewModel, dashboardViewModel);
     private final AddMemberInteractor addMemberInteractor =
             new AddMemberInteractor(groupDataAccessObject, userDataAccessObject, addMemberPresenter);
 
