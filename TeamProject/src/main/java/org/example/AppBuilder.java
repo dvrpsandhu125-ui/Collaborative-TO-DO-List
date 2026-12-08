@@ -472,7 +472,7 @@ public class AppBuilder {
 
                 if (user != null) {
                     javax.swing.JPanel memberPanel = new javax.swing.JPanel(
-                            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT)
+                            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2)
                     );
 
                     javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
