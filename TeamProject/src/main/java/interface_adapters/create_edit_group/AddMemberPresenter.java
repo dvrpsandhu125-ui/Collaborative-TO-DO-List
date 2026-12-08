@@ -25,4 +25,16 @@ public class AddMemberPresenter implements AddMemberOutputBoundary {
     viewModel.getState().setError(errorMessage);
     viewModel.fireStateChanged();
   }
+
+  @Override
+  public void prepareLeaveSuccessView(String groupId) {
+    final GroupState state = viewModel.getState();
+
+    state.getGroups().remove(groupId);
+    state.getDraftGroupNames().remove(groupId);
+    state.setError("");
+
+    viewModel.clearHistory();
+    viewModel.fireStateChanged();
+  }
 }
