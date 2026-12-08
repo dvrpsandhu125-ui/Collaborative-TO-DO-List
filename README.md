@@ -249,7 +249,7 @@ Extensions:
 | Aretha | Creating Profile and Logging  |
 | Divroop | Creating, Editing a Group and Inviting Member |
 | Veronica | Managing Dashboard and Editing Profile |
-| Ella | Creating and Editing a Task |
+| Egshiglen | Creating and Editing a Task |
 | Mayumi | Deleting a Task and Recovering from Trash |
 
 
