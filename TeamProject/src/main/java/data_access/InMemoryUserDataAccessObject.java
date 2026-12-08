@@ -26,9 +26,7 @@ public class InMemoryUserDataAccessObject implements
     EditNameUserDataAccessInterface {
 
   private final Map<String, User> users = new HashMap<>();
-
   private String currentUserId;
-
 
   @Override
   public void save(User user) {
@@ -53,32 +51,12 @@ public class InMemoryUserDataAccessObject implements
   @Override
   public void setCurrentUserId(String userId) {
     this.currentUserId = userId;
-
   }
 
   @Override
   public String getCurrentUserId() {
     return currentUserId;
   }
-
-    /*
-    @Override
-    public void setCurrentUsername(String name) {
-        currentUsername = name;
-    }
-
-    @Override
-    public String getCurrentUsername() {
-        return currentUsername;
-    }
-
-    @Override
-    public void changePassword(User user) {
-        // Replace the old entry with the new password
-        users.put(user.getName(), user);
-    }
-
-     */
 
   @Override
   public void updateColor(User user) {
@@ -89,7 +67,6 @@ public class InMemoryUserDataAccessObject implements
   public void updatePassword(User user) {
     users.put(user.getUserId(), user);
   }
-
 
   @Override
   public void update(User user) {

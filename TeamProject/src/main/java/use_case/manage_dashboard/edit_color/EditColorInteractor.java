@@ -22,16 +22,6 @@ public class EditColorInteractor implements EditColorInputBoundary {
 
   @Override
   public void execute(EditColorInputData editColorInputData) {
-    // final User user = userDataAccessObject.get(editColorInputData.getUsername());
-
-        /*
-        // 1st case: User does not exist
-        if (user == null) {
-            userPresenter.prepareFailView(editColorInputData.getUsername() + ": Account does not exist.");
-        }
-         */
-
-    // 2nd case: No color was selected
     if ("".equals(editColorInputData.getColor())) {
       userPresenter.prepareFailView("No color was ever selected.");
     } else {

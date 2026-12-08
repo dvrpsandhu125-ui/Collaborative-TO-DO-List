@@ -79,9 +79,6 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
               String.format("header should be%n: %s%n but was:%n%s", HEADER, header));
         }
 
-        // "groupId,task_id,task_name,task_description,task_status,location,deadline,
-        // scheduledDateTime,assignedMembers,is_deleted"
-
         String row;
         while ((row = reader.readLine()) != null) {
           final String[] col = row.split(",");
