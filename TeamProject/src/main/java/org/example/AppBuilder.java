@@ -317,6 +317,7 @@ public class AppBuilder {
         dashboardView.setEditProfileView(editProfileView);
         dashboardView.setSwitchGroupsController(switchGroupsController);
         dashboardView.setOnLogout(() -> logoutController.execute());
+        dashboardView.setOnOpenGroup(groupId -> trashController.showTrash(groupId));
         editProfileView.setEditNameController(editNameController);
         editProfileView.setEditPasswordController(editPasswordController);
         editProfileView.setEditColorController(editColorController);
