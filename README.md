@@ -269,7 +269,16 @@ Cloudinary.com
 **Documentation:** [Link](https://cloudinary.com/)
 
 **How it is used in the program:**
-When users make tasks in a group, each task has a “Files” button. This opens the attachments window of the user where group members can attach files to a task open them, and download all of the added files as a ZIP. With this, files are uploaded  for Cloudinary where the app stores each file’s name and link.  The Cloudinary key is not in the code as each person sets CLOUDINARY_URL (see setup details) on their own computer.
+When users make tasks in a group, each task has a “Files” button. This opens the attachments window of the user where group members can attach files to a task open them, and download all of the added files as a ZIP. With this, files are uploaded  for Cloudinary where the app stores each file’s name and link.  The Cloudinary key is not in the code as each person sets CLOUDINARY_URL (see setup details) on their own computer. 
+
+**Some implementation specifics are:** 
+
++ entity.Attachment holds the file name, link, Cloudinary id, size, task, group and uploader.
++ Use cases add_attachment and export_group_files check group membership, file size and type, duplicates and the per-task limit before anything is uploaded.
++ The use cases depend on an interface, FileStorageGateway. data_access.CloudinaryFileStorage implements it with the Cloudinary Java SDK (it uploads the file and returns its secure link and id).
++ Attachment details are saved in attachments.csv; the files themselves stay in Cloudinary.
++ The ZIP is built in the app: it downloads each file through its link and zips them (HttpFileDownloader).
++ The Swing window (AttachmentsPanel) runs uploads off the UI thread so the app does not freeze.
 
 ---
 ## Design Diagrams
