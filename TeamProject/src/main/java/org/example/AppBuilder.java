@@ -331,7 +331,7 @@ public class AppBuilder {
         editTaskPresenter.setOnSuccess(() -> groupNavigator.navigateTo("task table"));
         taskTableView.setOnCreateTask(() -> groupNavigator.navigateTo("create task"));
         taskTableView.setOnEditTask(() -> groupNavigator.navigateTo("edit task"));
-        taskTableView.setOnBack(() -> groupNavigator.navigateTo("manage groups"));
+        taskTableView.setOnBack(() -> groupNavigator.navigateTo("Dashboard View"));
         attachmentsPanel.setController(attachmentController);
 
 
