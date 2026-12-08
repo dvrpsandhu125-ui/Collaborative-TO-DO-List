@@ -71,6 +71,7 @@ import use_case.manage_attachments.export_group_files.ExportGroupFilesInteractor
 
 import entity.User;
 import entity.UserFactory;
+import entity.Group;
 
 import view.*;
 import view.trash.TrashView;
@@ -452,6 +453,55 @@ public class AppBuilder {
                     javax.swing.JOptionPane.showMessageDialog(frame, "Member added successfully!");
                 }
             }
+        });
+
+        manageGroupsView.setOnSeeMembers(groupId -> {
+            Group group = groupDataAccessObject.get(groupId);
+
+            if (group == null) {
+                return;
+            }
+
+            javax.swing.JPanel membersPanel = new javax.swing.JPanel();
+            membersPanel.setLayout(new javax.swing.BoxLayout(
+                    membersPanel, javax.swing.BoxLayout.Y_AXIS
+            ));
+
+            for (String member : group.getMembers()) {
+                User user = userDataAccessObject.getByUsername(member);
+
+                if (user != null) {
+                    javax.swing.JPanel memberPanel = new javax.swing.JPanel(
+                            new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 12, 2)
+                    );
+
+                    javax.swing.JLabel colorCircle = new javax.swing.JLabel("   ");
+                    colorCircle.setOpaque(true);
+                    colorCircle.setBackground(
+                            java.awt.Color.decode(user.getColor())
+                    );
+
+                    javax.swing.JLabel nameLabel =
+                            new javax.swing.JLabel(user.getName());
+
+                    memberPanel.add(colorCircle);
+                    memberPanel.add(nameLabel);
+
+                    memberPanel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+                    membersPanel.add(memberPanel);
+                    memberPanel.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 35));
+                }
+            }
+
+            javax.swing.JDialog dialog = new javax.swing.JDialog(
+                    frame, "Group Members", false
+            );
+
+            dialog.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            dialog.add(membersPanel);
+            dialog.setSize(300, 250);
+            dialog.setLocationRelativeTo(frame);
+            dialog.setVisible(true);
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
