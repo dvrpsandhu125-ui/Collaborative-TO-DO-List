@@ -4,15 +4,28 @@ import interface_adapters.manage_attachments.AttachmentController;
 import interface_adapters.manage_attachments.AttachmentState;
 import interface_adapters.manage_attachments.AttachmentViewModel;
 import interface_adapters.manage_attachments.AttachmentViewModelListener;
-
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Desktop;
+import java.awt.FlowLayout;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import javax.swing.BoxLayout;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JFileChooser;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
+import javax.swing.SwingWorker;
 
 /**
- * Attachments for one task, plus a "Download group files" button. Swing only.
+ * Displays and manages attachments associated with a task.
+ *
+ * <p>Allows users to upload attachments, open attached files, and download
+ * group files as a ZIP archive.
  */
 public class AttachmentsPanel extends JPanel implements AttachmentViewModelListener {
   private final AttachmentViewModel viewModel;
@@ -25,6 +38,11 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
   private final JButton openButton = new JButton("Open");
   private final JButton exportButton = new JButton("Download group files (ZIP)");
 
+  /**
+   * Constructs the attachments panel and initializes its components.
+   *
+   * @param viewModel the view model responsible for managing attachment state
+   */
   public AttachmentsPanel(AttachmentViewModel viewModel) {
     this.viewModel = viewModel;
     viewModel.addListener(this);
@@ -73,34 +91,36 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
     }
     final File finalDestination = destination;
     runInBackground("Preparing ZIP...",
-        () -> controller.exportGroupFiles(state.getUsername(), state.getGroupId(), finalDestination));
+        () -> controller.exportGroupFiles(state.getUsername(),
+            state.getGroupId(), finalDestination));
   }
 
   private void openSelected() {
-      final AttachmentState.Row row = list.getSelectedValue();
-      if (row == null) {
-          return;
+    final AttachmentState.Row row = list.getSelectedValue();
+    if (row == null) {
+      return;
+    }
+    try {
+      if (!Desktop.isDesktopSupported()
+          || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
+        throw new UnsupportedOperationException();
       }
-      try {
-          if (!Desktop.isDesktopSupported()
-                  || !Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
-              throw new UnsupportedOperationException();
-          }
 
-          Desktop.getDesktop().browse(URI.create(row.getUrl()));
+      Desktop.getDesktop().browse(URI.create(row.getUrl()));
 
-      } catch (IOException | UnsupportedOperationException
-               | IllegalArgumentException e) {
+    } catch (IOException | UnsupportedOperationException
+             | IllegalArgumentException e) {
 
-          messageLabel.setForeground(Color.RED);
-          messageLabel.setText("Could not open the file.");
-      }
+      messageLabel.setForeground(Color.RED);
+      messageLabel.setText("Could not open the file.");
+    }
   }
 
-    
-
   /**
-   * Runs the use case off the Swing thread; presenters fire the listener when it finishes.
+   * Executes a use case on a background thread to avoid blocking the Swing interface.
+   *
+   * @param busyText the message displayed while the operation is running
+   * @param work the operation to execute in the background
    */
   private void runInBackground(String busyText, Runnable work) {
     messageLabel.setForeground(Color.DARK_GRAY);
@@ -119,26 +139,28 @@ public class AttachmentsPanel extends JPanel implements AttachmentViewModelListe
       }
     }.execute();
   }
-      
-    private void setButtonsEnabled(boolean enabled) {
-        attachButton.setEnabled(enabled);
-        openButton.setEnabled(enabled);
-        exportButton.setEnabled(enabled);
-    }
 
-    @Override
-    public void stateChanged() {
-        // Presenters run on the background thread, so hop back to the Swing thread.
-        SwingUtilities.invokeLater(() -> {
-            final AttachmentState state = viewModel.getState();
-            listModel.clear();
-            for (AttachmentState.Row row : state.getRows()) {
-                listModel.addElement(row);
-            }
-            messageLabel.setForeground(state.isError() ? Color.RED : new Color(0, 110, 0));
-            messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
-        });
-    }
+  private void setButtonsEnabled(boolean enabled) {
+    attachButton.setEnabled(enabled);
+    openButton.setEnabled(enabled);
+    exportButton.setEnabled(enabled);
+  }
 
-    public void setController(AttachmentController controller) { this.controller = controller; }
+  @Override
+  public void stateChanged() {
+    // Presenters run on the background thread, so hop back to the Swing thread.
+    SwingUtilities.invokeLater(() -> {
+      final AttachmentState state = viewModel.getState();
+      listModel.clear();
+      for (AttachmentState.Row row : state.getRows()) {
+        listModel.addElement(row);
+      }
+      messageLabel.setForeground(state.isError() ? Color.RED : new Color(0, 110, 0));
+      messageLabel.setText(state.getMessage().isEmpty() ? " " : state.getMessage());
+    });
+  }
+
+  public void setController(AttachmentController controller) {
+    this.controller = controller;
+  }
 }

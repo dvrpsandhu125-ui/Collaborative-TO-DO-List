@@ -4,10 +4,26 @@ import interface_adapters.create_edit_group.GroupController;
 import interface_adapters.create_edit_group.GroupState;
 import interface_adapters.create_edit_group.GroupViewModel;
 import interface_adapters.create_edit_group.GroupViewModelListener;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
-import javax.swing.*;
-import java.awt.*;
-
+/**
+ * Provides the interface for creating a new group.
+ *
+ * <p>Allows users to enter a group name, submit a group creation request,
+ * and receive validation feedback.
+ */
 public class CreateGroupView extends JPanel implements GroupViewModelListener {
   private final String viewName = "create group";
   private final GroupViewModel viewModel;
@@ -17,9 +33,14 @@ public class CreateGroupView extends JPanel implements GroupViewModelListener {
 
   private final JTextField nameField = new JTextField(20);
   private final JLabel errorLabel = new JLabel(" ");
-  private final JButton backButton = new JButton("\u2190 Back");
+  private final JButton backButton = new JButton("← Back");
   private final JButton createButton = new JButton("Create");
 
+  /**
+   * Constructs the create group view and initializes its components.
+   *
+   * @param viewModel the view model responsible for managing group state
+   */
   public CreateGroupView(GroupViewModel viewModel) {
     this.viewModel = viewModel;
     viewModel.addListener(this);
