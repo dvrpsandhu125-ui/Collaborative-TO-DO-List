@@ -1,22 +1,33 @@
 package view;
 
-import java.awt.BorderLayout;
-import java.awt.Dimension;
-import javax.swing.BorderFactory;
 import interface_adapters.create_edit_group.GroupController;
 import interface_adapters.create_edit_group.GroupState;
 import interface_adapters.create_edit_group.GroupViewModel;
 import interface_adapters.create_edit_group.GroupViewModelListener;
-
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Consumer;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
-
+/**
+ * Provides the interface for managing a user's groups.
+ *
+ * <p>Allows users to create groups, edit group names, manage membership,
+ * access group tasks, and undo unsaved changes.
+ */
 public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   private final String viewName = "manage groups";
   private boolean updatingFields = false;
@@ -27,7 +38,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   private Runnable onCreateGroup = () -> {
   };
   private Consumer<String> onInvite = groupId -> {
-  };// receives the group id
+  }; // receives the group id
   private Consumer<String> onOpenTasks = groupId -> {
   };
   private Consumer<String> onSeeMembers = groupId -> {
@@ -37,6 +48,11 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   private final Map<String, JTextField> nameFields = new LinkedHashMap<>();
   private final JLabel errorLabel = new JLabel(" ");
 
+  /**
+   * Constructs the group management view and initializes its components.
+   *
+   * @param viewModel the view model responsible for group management state
+   */
   public ManageGroupsView(GroupViewModel viewModel) {
     this.viewModel = viewModel;
     viewModel.addListener(this);
@@ -46,10 +62,10 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     errorLabel.setForeground(Color.RED);
     rowsPanel.setLayout(new BoxLayout(rowsPanel, BoxLayout.Y_AXIS));
 
-    JButton backButton = new JButton("\u2190 Back");
-    JButton createButton = new JButton("+ Create a group");
-    JButton saveButton = new JButton("Save Changes");
-    JButton undoButton = new JButton("Undo");
+    final JButton backButton = new JButton("← Back");
+    final JButton createButton = new JButton("+ Create a group");
+    final JButton saveButton = new JButton("Save Changes");
+    final JButton undoButton = new JButton("Undo");
 
 
     JPanel top = new JPanel(new BorderLayout());
@@ -64,9 +80,9 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
     top.add(createRow, BorderLayout.CENTER);
     top.add(rightSpacer, BorderLayout.EAST);
 
-    JScrollPane scrollPane = new JScrollPane(rowsPanel);
+    final JScrollPane scrollPane = new JScrollPane(rowsPanel);
 
-    JPanel bottom = new JPanel(new BorderLayout());
+    final JPanel bottom = new JPanel(new BorderLayout());
 
     JPanel buttonsPanel = new JPanel(
         new FlowLayout(FlowLayout.CENTER, 15, 10));
@@ -148,10 +164,10 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
               documentListenerHelper();
             }
           });
-      JButton invite = new JButton("Add");
-      JButton leave = new JButton("Leave");
-      JButton seeMembers = new JButton("See Members");
-      JButton openTasks = new JButton("Open Tasks");
+      final JButton invite = new JButton("Add");
+      final JButton leave = new JButton("Leave");
+      final JButton seeMembers = new JButton("See Members");
+      final JButton openTasks = new JButton("Open Tasks");
       openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
       leave.setEnabled(true);                       // no leave-group use case yet
       leave.addActionListener(e -> {
@@ -226,6 +242,7 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
   public void setOnOpenTasks(Consumer<String> onOpenTasks) {
     this.onOpenTasks = onOpenTasks;
   }
+
   public void setOnSeeMembers(Consumer<String> onSeeMembers) {
     this.onSeeMembers = onSeeMembers;
   }

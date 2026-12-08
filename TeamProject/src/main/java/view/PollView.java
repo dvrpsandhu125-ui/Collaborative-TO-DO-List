@@ -1,17 +1,27 @@
 package view;
 
-import interface_adapters.poll.presenters.VoteOnPollController;
 import entity.AvailabilityPoll;
 import entity.PollOption;
 import entity.User;
-
-import javax.swing.*;
-import java.awt.*;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BoxLayout;
+import javax.swing.ButtonGroup;
+import javax.swing.ButtonModel;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JRadioButton;
+import javax.swing.JScrollPane;
 
 /**
  * Displays the details of an availability poll.
- * <p>
- * Shows the available options and vote counts and allows users
+ *
+ * <p>Shows the available options and vote counts and allows users
  * to submit a vote when the poll is open.
  */
 public class PollView extends JPanel {
@@ -22,6 +32,13 @@ public class PollView extends JPanel {
   private final JPanel optionsPanel;
   private final ButtonGroup buttonGroup;
 
+  /**
+   * Constructs the poll view and initializes its voting components.
+   *
+   * @param poll the availability poll to display
+   * @param user the current user participating in the poll
+   * @param controller the controller responsible for submitting votes
+   */
   public PollView(AvailabilityPoll poll, User user, VoteOnPollController controller) {
     this.poll = poll;
     this.user = user;
@@ -42,7 +59,8 @@ public class PollView extends JPanel {
 
     if (poll.isClosed() && poll.getConfirmedOption() != null) {
       JLabel confirmedLabel = new JLabel(
-              "Confirmed Date & Time: " +
+              "Confirmed Date & Time: "
+                  +
                       poll.getConfirmedOption().getDateTime().toString()
       );
 
@@ -56,7 +74,8 @@ public class PollView extends JPanel {
 
     PollOption previousVote = poll.getUserVote(user);
     for (PollOption option : poll.getOptions()) {
-      JRadioButton radioButton = new JRadioButton(option.getDateTime().toString() + "- Votes: " + poll.getVoteCount(option));
+      JRadioButton radioButton = new JRadioButton(option.getDateTime().toString()
+          + "- Votes: " + poll.getVoteCount(option));
 
       radioButton.setActionCommand(String.valueOf(option.getOptionId()));
 
@@ -119,7 +138,8 @@ public class PollView extends JPanel {
     for (int i = 0; i < options.length; i++) {
       JRadioButton radioButton = (JRadioButton) optionsPanel.getComponent(i);
       PollOption option = options[i];
-      radioButton.setText(option.getDateTime().toString() + " - Votes: " + poll.getVoteCount(option));
+      radioButton.setText(option.getDateTime().toString()
+          + " - Votes: " + poll.getVoteCount(option));
     }
 
     optionsPanel.revalidate();

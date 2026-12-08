@@ -1,6 +1,5 @@
 userId,username,password,color
-467c59a9-599e-4338-95ad-f550052eb348,David,demo123,#000000
-dddec5b9-f84f-4187-8940-4ae7331409ad,Alice,demo123,#1B3A5C
-f52e392b-484a-4cdf-8dfe-d90e39a591a9,Bob,demo123,#000000
-df400fed-551d-43f2-a400-43f5c922f84c,veronica,12345,#2A4D8F
-d395d471-6c2c-4b1b-92e2-a3e6a7eb3330,Charlie,demo123,#000000
+19db2cb0-884d-482b-aeb0-3e295b6a7ccc,Bob,demo123,#000000
+54eb7a07-a03d-4c85-8e0a-400c685ecd7b,Alice,demo123,#000000
+68ec5c15-b98a-4882-8218-0f1d0ffce723,David,demo123,#000000
+e5300785-ce7a-4724-8d29-d26a1ceba647,Charlie,demo123,#000000

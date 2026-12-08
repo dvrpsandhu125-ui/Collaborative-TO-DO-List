@@ -1,24 +1,41 @@
 package view;
 
-import entity.User;
-import interface_adapters.creating_editing_task.*;
-import org.jdatepicker.JDatePicker;
-import org.jdatepicker.LocalDateModel;
-
-import javax.swing.*;
+import interface_adapters.creating_editing_task.EditTaskController;
+import interface_adapters.creating_editing_task.EditTaskState;
+import interface_adapters.creating_editing_task.EditTaskViewModel;
+import interface_adapters.creating_editing_task.EditTaskViewModelListener;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Objects;
+import javax.swing.BorderFactory;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
-import java.util.Objects;
+import org.jdatepicker.JDatePicker;
+import org.jdatepicker.LocalDateModel;
 
-
+/**
+ * Provides the interface for editing an existing task.
+ *
+ * <p>Allows users to modify task details, update assigned members,
+ * undo unsaved changes, and submit task updates.
+ */
 public class EditTaskView extends JPanel implements ActionListener, EditTaskViewModelListener {
 
   private static final Color FIELD_COLOR =
@@ -36,7 +53,7 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
   private final JTextField nameField = new JTextField(20);
   private final JTextArea descriptionField = new JTextArea(5, 20);
   private final JComboBox<String> statusBox =
-      new JComboBox<>(new String[]{
+      new JComboBox<>(new String[] {
           "",
           "Not Started",
           "In Progress",
@@ -53,6 +70,11 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
   private Runnable onCancel;
   private final JButton undoButton = new JButton("Undo");
 
+  /**
+   * Constructs the edit task view and initializes its components.
+   *
+   * @param editTaskViewModel the view model responsible for task editing state
+   */
   public EditTaskView(EditTaskViewModel editTaskViewModel) {
 
     this.editTaskViewModel = editTaskViewModel;
@@ -332,10 +354,10 @@ public class EditTaskView extends JPanel implements ActionListener, EditTaskView
     }
   }
 
+  @Override
   public void actionPerformed(ActionEvent evt) {
     System.out.println("Click " + evt.getActionCommand());
   }
-
 
   @Override
   public void stateChanged() {

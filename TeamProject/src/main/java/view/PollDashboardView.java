@@ -1,19 +1,27 @@
 package view;
 
 import data_access.PollDataAccessInterface;
-import interface_adapters.poll.presenters.CreatePollController;
-import interface_adapters.poll.presenters.VoteOnPollController;
-import interface_adapters.poll.presenters.ClosePollController;
-import interface_adapters.poll.presenters.PollViewModel;
 import entity.AvailabilityPoll;
 import entity.Task;
 import entity.User;
-
+import interface_adapters.poll.presenters.ClosePollController;
+import interface_adapters.poll.presenters.CreatePollController;
+import interface_adapters.poll.presenters.PollViewModel;
+import interface_adapters.poll.presenters.VoteOnPollController;
+import java.awt.BorderLayout;
+import java.awt.Font;
+import java.awt.Window;
 import java.util.ArrayList;
-
-import javax.swing.*;
-import java.awt.*;
 import java.util.List;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.SwingUtilities;
 
 /**
  * Displays the availability polls available to the user.
@@ -34,8 +42,21 @@ public class PollDashboardView extends JPanel {
 
   private List<AvailabilityPoll> polls;
 
-  public PollDashboardView(PollDataAccessInterface dataAccess, CreatePollController createPollController,
-                           VoteOnPollController voteController, ClosePollController closePollController,
+  /**
+   * Constructs the poll dashboard and initializes its components.
+   *
+   * @param dataAccess the data access interface for retrieving polls
+   * @param createPollController the controller for creating polls
+   * @param voteController the controller for voting in polls
+   * @param closePollController the controller for closing polls
+   * @param task the task associated with the availability polls
+   * @param creator the current user accessing the dashboard
+   * @param viewModel the view model responsible for poll state
+   */
+  public PollDashboardView(PollDataAccessInterface dataAccess,
+                           CreatePollController createPollController,
+                           VoteOnPollController voteController,
+                           ClosePollController closePollController,
                            Task task, User creator, PollViewModel viewModel) {
     this.dataAccess = dataAccess;
     this.createPollController = createPollController;
@@ -53,7 +74,7 @@ public class PollDashboardView extends JPanel {
     pollListModel = new DefaultListModel<>();
     pollList = new JList<>(pollListModel);
 
-    JButton refreshButton = new JButton("Refresh");
+    final JButton refreshButton = new JButton("Refresh");
     JButton createPollButton = new JButton("Create Poll");
     JButton closePollButton = new JButton("Close Selected Poll");
     JButton backButton = new JButton("Back");
@@ -142,7 +163,7 @@ public class PollDashboardView extends JPanel {
 
           AvailabilityPoll selectedPoll = polls.get(selectedIndex);
 
-          PollView pollView =
+          final PollView pollView =
               new PollView(selectedPoll, creator, voteController);
 
           JFrame frame = new JFrame(selectedPoll.getTitle());

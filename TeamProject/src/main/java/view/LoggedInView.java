@@ -5,16 +5,23 @@ import interface_adapters.logged_in.LoggedInState;
 import interface_adapters.logged_in.LoggedInViewModel;
 import interface_adapters.logged_in.LoggedInViewModelListener;
 import interface_adapters.logout.LogoutController;
-
-import javax.swing.*;
-import javax.swing.event.DocumentEvent;
-import javax.swing.event.DocumentListener;
-import java.awt.*;
+import java.awt.Component;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
- * The View for when the user is logged into the program.
+ * Provides the interface for a logged-in user.
+ *
+ * <p>Displays the current username and allows the user to change
+ * their password or log out of the application.
  */
 public class LoggedInView extends JPanel implements ActionListener, LoggedInViewModelListener {
 
@@ -30,12 +37,17 @@ public class LoggedInView extends JPanel implements ActionListener, LoggedInView
   private final JTextField passwordInputField = new JTextField(15);
   private final JButton changePassword;
 
+  /**
+   * Constructs the logged-in view and initializes its components.
+   *
+   * @param loggedInViewModel the view model responsible for managing logged-in state
+   */
   public LoggedInView(LoggedInViewModel loggedInViewModel) {
     this.loggedInViewModel = loggedInViewModel;
     this.loggedInViewModel.addListener(this);
 
-        final JLabel title = new JLabel("Logged In");
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+    final JLabel title = new JLabel("Logged In");
+    title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     final LabelTextPanel passwordInfo = new LabelTextPanel(
         new JLabel("Password"), passwordInputField);
