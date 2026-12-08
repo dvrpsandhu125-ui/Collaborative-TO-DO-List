@@ -7,7 +7,10 @@ import java.util.List;
  * Defines the operations required to save, retrieve, and manage availability polls.
  */
 public interface PollDataAccessInterface {
+
   /**
+   * Generates a unique poll identifier.
+   *
    * @return a newly generated unique poll identifier
    */
   int generatePollId();
@@ -28,7 +31,9 @@ public interface PollDataAccessInterface {
   AvailabilityPoll get(int pollId);
 
   /**
-   * @return all availability polls stored by the data access object
+   * Retrieves all stored availability polls.
+   *
+   * @return a list containing all stored availability polls
    */
   List<AvailabilityPoll> getAll();
 }

@@ -1,16 +1,22 @@
 package data_access;
 
 import entity.Group;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
 import use_case.create_edit_group.GroupDataAccessInterface;
 import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterface;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.LinkedHashMap;
-import java.util.ArrayList;
-import java.util.List;
-
-public class InMemoryGroupDataAccessObject implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
+/**
+ * Provides in-memory storage and retrieval of groups.
+ *
+ * <p>Supports saving groups, retrieving groups by identifier,
+ * and finding groups associated with a user.
+ */
+public class InMemoryGroupDataAccessObject
+    implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
   private final Map<String, Group> groups = new HashMap<>();
 
   @Override

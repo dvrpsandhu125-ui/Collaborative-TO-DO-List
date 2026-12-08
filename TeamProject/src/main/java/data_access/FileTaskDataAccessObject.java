@@ -1,5 +1,6 @@
 package data_access;
 
+import data_access.FileUserDataAccessObject;
 import entity.Task;
 import entity.User;
 import java.io.BufferedReader;
@@ -15,7 +16,6 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import data_access.FileUserDataAccessObject;
 import use_case.create_editing_task.CreateTaskDataAccessInterface;
 import use_case.create_editing_task.EditTaskDataAccessInterface;
 import use_case.manage_attachments.add_attachment.TaskLookupInterface;
@@ -174,7 +174,7 @@ public class FileTaskDataAccessObject implements CreateTaskDataAccessInterface,
   @Override
   public List<Task> getTasksByGroup(String groupId) {
     final List<Task> result = new ArrayList<>();
-    for (Task task: tasks.values()) {
+    for (Task task : tasks.values()) {
       if (task.getGroupId().equals(groupId)) {
         result.add(task);
       }

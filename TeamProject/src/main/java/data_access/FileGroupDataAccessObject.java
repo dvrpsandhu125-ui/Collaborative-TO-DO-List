@@ -21,7 +21,8 @@ import use_case.manage_dashboard.switch_groups.SwitchGroupsUserDataAccessInterfa
  * <p>Group objects are reconstructed using current usernames whenever
  * they are retrieved. Changes are persisted only when save is called.
  */
-public class FileGroupDataAccessObject implements GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
+public class FileGroupDataAccessObject implements
+    GroupDataAccessInterface, SwitchGroupsUserDataAccessInterface {
 
   private static final String HEADER = "groupId,groupName,adminId,memberIds";
   private static final String SEPARATOR = ";";
