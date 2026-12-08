@@ -54,4 +54,8 @@ public class Group {
   public void addMember(String username) {
     members.add(username);
   }
+
+  public void removeMember(String username) {
+    members.remove(username);
+  }
 }

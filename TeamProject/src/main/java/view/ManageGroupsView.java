@@ -126,8 +126,13 @@ public class ManageGroupsView extends JPanel implements GroupViewModelListener {
       JButton leave = new JButton("Leave");
       JButton openTasks = new JButton("Open Tasks");
       openTasks.addActionListener(e -> onOpenTasks.accept(group.getKey()));
-      leave.setEnabled(false);                       // no leave-group use case yet
-      leave.setToolTipText("Not available yet");
+      leave.setEnabled(true);                       // no leave-group use case yet
+      leave.addActionListener(e -> {
+        controller.leaveGroup(
+            viewModel.getState().getUsername(),
+            group.getKey()
+        );
+      });
 
       invite.addActionListener(e -> onInvite.accept(group.getKey()));
 
