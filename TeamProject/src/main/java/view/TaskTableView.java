@@ -65,6 +65,7 @@ public class TaskTableView extends JPanel implements TaskTableViewModelListener 
         header.add(new JLabel("Status"));
         header.add(new JLabel("Deadline"));
         header.add(new JLabel("Location"));
+        header.add(new JLabel("Members"));
         header.add(new JLabel("Edit"));
         header.add(new JLabel("Polls"));
         header.add(new JLabel("Attachments"));

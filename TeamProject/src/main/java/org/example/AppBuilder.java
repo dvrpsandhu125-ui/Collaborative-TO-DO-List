@@ -455,10 +455,7 @@ public class AppBuilder {
         });
 
         manageGroupsView.setOnOpenTasks(groupId -> {
-            taskTableViewModel.getState().setGroupId(groupId);
-            taskTableViewModel.notifyStateChanged();
-
-            groupNavigator.navigateTo("task table");
+            switchGroupsController.execute(groupId);
         });
 
         viewManagerModel.setState(LoginViewModel.VIEW_NAME);
