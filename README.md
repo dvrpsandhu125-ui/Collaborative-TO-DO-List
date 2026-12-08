@@ -22,13 +22,17 @@ A collaborative To-Do list where users can add, modify, and update tasks that gr
 
 4. As a group member, I want to manage the groups that I belong to, such as editing group information or leaving a group, so that I can keep my groups organized and relevant to me.
 
-5. As a group member, I want to create a task with a name, description(it has character limit), and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles and task status, so that my group members can view the task details, track deadlines, access relevant resources, and understand who is responsible for the task.
+5. As a group member, I want to create a task with a name, description(it has character limit), and optional features such as a deadline, location, assigned roles, task status, and file attachment, so that my group members can view the task details, track deadlines, access relevant resources, and understand who is responsible for the task.
 
-6. As a group member, I want to edit the task such as name, description, and optional features such as a deadline (including date, an undecided option, and days remaining), location, assigned roles, and task status, so that I can keep the task information up to date and ensure that all group members can see the changes.
+6. As a group member, I want to edit the task such as name, description, and optional features such as a deadline, location, assigned roles, and task status, and file attachment, so that I can keep the task information up to date and ensure that all group members can see the changes.
 
 7. As a group member, I want to delete an existing task, so that the rest of my group can see it is removed from the group list.
 
 8. As a group member, I want to recover a task from trash, so that the rest of my group can see it is back in the group.
+
+9. As a group member, I want to have a poll for deadline, so that we can decide which date is preferable for other group members.
+
+10. As a user, I want to undo my most recent unsaved change so that I can recover from accidental edits without re-entering information.
 
 ---
 ## Use Cases
@@ -71,7 +75,7 @@ Primary Actor: Logged-in user
 
 Preconditions: The user is logged in.
 
-Trigger: The user request to create a group, invite a member, and edit information of the group
+Trigger: The user request to create a group, invite a member, leave a group and edit information of the group
 
 Success outcome: The user created, invited to a group and edited the name of the group.
 
@@ -84,14 +88,19 @@ Main success scenario:
 		5.The system prompts the user to provide the other user’s username.
 		6.The system checks if that username exists.
 		7.The system adds the user.
-		8.The user requests to edit the name of the group.
-		9.The system prompts the user to change the name of the group.
-		10.The system saves the updated information.
+		8.The user prompts the leave the group.
+		9.The system checks the request.
+		10.The system removes the member.
+		11.The user requests to edit the name of the group.
+		12.The system prompts the user to change the name of the group.
+		13.The system saves the updated information.
 	
 Extensions:
 
 		6a. The other user’s username does not exist
 			The system informs the user and asks them try again
+		9a. The admin of the group cannot leave the group
+			The system informs the admin
 	
 
 
@@ -107,20 +116,20 @@ Precondition:
 	The user is logged into the application.
 	The user has created or joined a group.
 	
-Trigger: The user requests to create, edit and delete a group.
+Trigger: The user requests to create and edit a task
 
-Success outcome: User added a new task, edited an existing task, and deleted an existing task.
+Success outcome: User added a new task and edited an existing task.
 
 Main success scenario :
 
 		1.The user requests to create a task.
 		2.The system prompts the user to provide task information.
-		3.The user provides the name and description of the task, and optionally adds a location, deadline date, attaches roles to group members, sorts it by priority and updates task status from ‘not started’, ‘in progress’, and ‘completed’.
+		3.The user provides the name and description of the task, and optionally adds a location, deadline date, attaches roles to group members, attaches file, and updates task status from ‘not started’, ‘in progress’, and ‘completed’.
 		4.The system checks if the request is currently allowed.
 		5.The system creates and saves the task.
 		6.The user requests to edit an existing task
 		7.The system prompts the user to provide current task information.
-		8.The user modifies the name and description of the current task, adds, modifies, or removes the deadline, location, assigned roles, priority level, and task status.
+		8.The user modifies the name and description of the current task, adds, modifies, or removes the deadline, location, assigned roles, attaching file, and task status.
 		9.The system checks if the request is currently allowed.
 		10.The system saves the modified task.
 			
@@ -128,10 +137,9 @@ Extensions:
 
 		4a. Description length is exceeded character limit:
 			 	The system explains it cannot exceed character limit, and asks them to try again.
-		3a. If the deadline is unknown, the group member selects "Undecided."
-		3b. If a deadline is provided, the system calculates and displays the days remaining.
-		3c, 8a. The group member skips any optional feature.
-		12a.The system does not delete a task.
+		3a-8a. The group member skips any optional feature.
+		3b. The user requests undo without saving any changes.
+	
 
 ### Managing Dashboard and Editing Profile
 
@@ -142,21 +150,23 @@ Preconditions:
 	The user logged in
 	The user may be in a group
 	
-Trigger: The user logging in and requesting to go to the dashboard.
+Trigger: The user logging in and requesting to go to the dashboard and edit the profile information
 
 Success Outcome: The user is on the dashboard.
 
 Main Success Scenario:
 
 		1.When the user is logging in, the system shows the dashboard.
-		2.The user requests to go to the dashboard.
-		3.The system checks the request and shows the dashboard.
-		4.The user requests to go to the chosen group.
-		5.The system checks the request and shows the group. 
-		6.The user requests to edit the information of the account such as name, password, and color of the profile.
-		7.The system prompts the user to change the information.
-		8.The system checks if the request is currently allowed.
-		9.The system successfully saves the updated profile.
+		3.The user requests to go to the chosen group.
+		4.The system checks the request and shows the group. 
+		5.The user requests to edit the information of the account such as name, password, and color of the profile.
+		6.The system prompts the user to change the information.
+		7.The system checks if the request is currently allowed.
+		8.The system successfully saves the updated profile.
+
+Extensions:
+
+		5a. The user requests to undo without saving any changes
 
 ### Deleting a Task and Recovering from Trash 
 
@@ -173,14 +183,12 @@ Success Outcome: The task is in trash, or recovered.
 
 Main Success Scenario:
 
-	1. The user opens a group and clicks "Trash"
-	2. The system shows the group's tasks and the tasks in the trash
-	3. The user selects a task and clicks "Move to Trash"
-	4. The system moves the task to the trash, removes it from the group's task list, and shows "Task moved to trash."
-	5. The user selects a trashed task and clicks "Restore"
-	6. The system moves the task back to the group's task list and shows "Task restored."
-
-
+	The user accesses the trash management feature.
+	The system displays the active and trashed tasks.
+	The user requests to move an active task to the trash.
+	The system moves the selected task to the trash and confirms the operation.
+	The user requests to restore a trashed task.
+	The system restores the selected task to its original collection and confirms the operation.
 
 Extensions:
 
@@ -190,6 +198,7 @@ Extensions:
 			The system asks a user to select a task first
 		6a. The user does not confirm
 			The system does not recover the task
+			
 
 ### Manage Availability Poll
 
@@ -221,6 +230,8 @@ Extensions:
 	3a. Invalid date or time is entered.
 		The system informs the user that the date or time is invalid and asks them to correct it.
 
+	4a. The user requests to do undo without saving any changes.
+	
 	6a. The group member has already voted.
 		The system displays their existing vote and allows them to change their selection.
 
