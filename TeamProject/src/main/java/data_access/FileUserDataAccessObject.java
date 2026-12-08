@@ -239,14 +239,14 @@ public class FileUserDataAccessObject implements
 
   @Override
   public String idOf(String username) {
-      final User user = getByUsername(username);
-      return user == null ? null : user.getUserId();
+    final User user = getByUsername(username);
+    return user == null ? null : user.getUserId();
   }
 
   @Override
   public String nameOf(String userId) {
-      final User user = accounts.get(userId);
-      return user == null ? null : user.getName();
+    final User user = accounts.get(userId);
+    return user == null ? null : user.getName();
   }
 
   private void initializeDefaultUsers() {
