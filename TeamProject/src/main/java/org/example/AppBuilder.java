@@ -342,8 +342,8 @@ public class AppBuilder {
 
 
     taskTableView.setOnOpenPolls(task -> {
-      String username = loggedInViewModel.getState().getUsername();
-      User currentUser = userDataAccessObject.getByUsername(username);
+      final String userId = userDataAccessObject.getCurrentUserId();
+      final User currentUser = userDataAccessObject.get(userId);
 
       if (currentUser == null) {
         javax.swing.JOptionPane.showMessageDialog(
@@ -372,8 +372,17 @@ public class AppBuilder {
 
     taskTableView.setOnOpenAttachments(task -> {
 
-      String username =
-          loggedInViewModel.getState().getUsername();
+
+      final String userId = userDataAccessObject.getCurrentUserId();
+      final User currentUser = userDataAccessObject.get(userId);
+
+      if (currentUser == null) {
+        javax.swing.JOptionPane.showMessageDialog(
+            frame, "Could not find the logged-in user.");
+        return;
+      }
+
+      final String username = currentUser.getName();
 
       AttachmentState state = attachmentViewModel.getState();
 

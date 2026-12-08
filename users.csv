@@ -1,10 +1,6 @@
 userId,username,password,color
-467c59a9-599e-4338-95ad-f550052eb348,David,demo123,#000000
-95367fe9-9f35-451b-9f8b-bb37b34d0025,egshi,ella1,#7A2E3A
-dddec5b9-f84f-4187-8940-4ae7331409ad,Alice,demo123,#7A123A
-f52e392b-484a-4cdf-8dfe-d90e39a591a9,Bob,demo123,#8A2F55
-df400fed-551d-43f2-a400-43f5c922f84c,veronica,12345,#2A4D8F
-d395d471-6c2c-4b1b-92e2-a3e6a7eb3330,Charlie,demo123,#000000
-11c7a8bb-a4b9-4345-bd25-23f498c5e99f,Ellahuyg,ella1,#000000
-152f8469-f49c-495f-a67b-ed939dbc89c9,Ella,ella1,#5B3F8C
-f254849a-9670-4186-b111-2fdaf91f5d7a,Egshiglen,ella1,#000000
+7678a74e-5ca3-478b-adf0-8bfd2e63776e,David,demo123,#000000
+41b3ecfd-92e6-493f-8afb-634770f5642a,egshigln,ella1,#0000FF
+74cb1a20-8b5c-415e-93cd-e3b0752f5ac7,Charlie,demo123,#000000
+02a62000-dd83-4c9c-a3a1-83342bd927d2,Alice,demo123,#000000
+50a55edb-38f7-4c9a-9420-35f422f7ef95,Bob,demo123,#000000
